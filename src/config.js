@@ -114,7 +114,8 @@ export function arenaMiles(fromAbbr, toAbbr) {
   return Math.round(R * C);
 }
 
-// Current team captains (2025–26 NHL season) keyed by team abbreviation.
+// Team captains (2026–27 NHL season, per NHL.com's list) keyed by team abbreviation.
+// null = vacant; PlayerCompare falls back to the team's top scorer first anyway.
 // Used as the default left/right players on the Compare page when no IDs
 // are pinned via URL. NHL roster API doesn't expose a captain flag in the
 // public schema we hit, so this is the most reliable path. If a captaincy
@@ -125,34 +126,34 @@ export const TEAM_CAPTAINS = {
   PIT: '8471675', // Sidney Crosby
   WSH: '8471214', // Alex Ovechkin
   BUF: '8480839', // Rasmus Dahlin
-  DET: '8477946', // Dylan Larkin
+  DET: null, // vacant
   TOR: '8479318', // Auston Matthews
   MTL: '8480018', // Nick Suzuki
-  OTT: '8480801', // Brady Tkachuk
-  NYI: '8475314', // Anders Lee
-  NYR: '8475184', // Chris Kreider
+  OTT: '8478469', // Thomas Chabot
+  NYI: '8477500', // Bo Horvat
+  NYR: '8476468', // J.T. Miller
   NJD: '8480002', // Nico Hischier
-  BOS: '8473419', // Brad Marchand
+  BOS: '8477956', // David Pastrnak
   CAR: '8473533', // Jordan Staal
   TBL: '8475167', // Victor Hedman
   FLA: '8477493', // Aleksander Barkov
-  CBJ: '8476432', // Boone Jenner
-  CHI: '8473492', // Nick Foligno
+  CBJ: null, // vacant
+  CHI: '8484144', // Connor Bedard
   NSH: '8474600', // Roman Josi
-  STL: '8475170', // Brayden Schenn
+  STL: '8480023', // Robert Thomas
   WPG: '8476392', // Adam Lowry
   DAL: '8473994', // Jamie Benn
   MIN: '8474716', // Jared Spurgeon
   COL: '8476454', // Gabriel Landeskog
-  VAN: '8480800', // Quinn Hughes
+  VAN: null, // vacant
   SEA: '8474586', // Jordan Eberle
   CGY: '8474150', // Mikael Backlund
   EDM: '8478402', // Connor McDavid
-  LAK: '8471685', // Anze Kopitar
-  SJS: '8474053', // Logan Couture
-  ANA: '8475462', // Radko Gudas
+  LAK: '8474563', // Drew Doughty
+  SJS: '8484801', // Macklin Celebrini
+  ANA: '8475798', // Mikael Granlund
   VGK: '8475913', // Mark Stone
-  UTA: '8478420', // Clayton Keller (Utah Mammoth)
+  UTA: '8479343', // Clayton Keller (Utah Mammoth)
 };
 
 export const OPP_FULL = {

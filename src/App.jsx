@@ -69,6 +69,7 @@ const Records  = lazyPage(() => import('./pages/Records.jsx'),  'Records');
 const Goalies  = lazyPage(() => import('./pages/Goalies.jsx'),  'Goalies');
 const Definitions = lazyPage(() => import('./pages/Definitions.jsx'), 'Definitions');
 const Forecast = lazyPage(() => import('./pages/Forecast.jsx'), 'Forecast');
+const TeamAssessment = lazyPage(() => import('./pages/Analytics.jsx'), 'Analytics');
 
 // Overlay modals are lazy-loaded — none render until the user triggers
 // them (player click, series click, Cmd+K). Saves ~10kB on first paint.
@@ -121,6 +122,7 @@ export default function App() {
       records: 'Records',
       goalies: 'Goalies',
       forecast: 'Forecast',
+      analytics: 'Team Assessment',
       definitions: 'Definitions',
     };
     const prefix = labels[page];
@@ -581,6 +583,7 @@ export default function App() {
                 {page === 'records'   && <Records />}
                 {page === 'goalies'   && <Goalies clubStats={clubStats} schedule={schedule} goalieLeaders={goalieLeaders} />}
                 {page === 'forecast'  && <Forecast standings={standings} />}
+                {page === 'analytics' && <TeamAssessment key={TEAM_ABBR} />}
                 {page === 'definitions' && <Definitions />}
               </Suspense>
             </ErrorBoundary>

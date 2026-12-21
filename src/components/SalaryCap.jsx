@@ -63,7 +63,7 @@ export const SalaryCap = ({ roster }) => {
 
   return (
     <Section
-      title="2025–26 Salary Cap"
+      title={`Salary Cap · ${SNAPSHOT_LABEL} snapshot`}
       action={<span className="text-[10px] font-mono text-white/40 uppercase tracking-wider">via PuckPedia · hand-curated</span>}
     >
       <div className="relative overflow-hidden p-4 space-y-4">

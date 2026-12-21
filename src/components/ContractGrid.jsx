@@ -5,6 +5,7 @@ import { Headshot } from './Headshot.jsx';
 import { PlayerLink } from './PlayerLink.jsx';
 import { getTeamContracts, fmtMillions } from '../data/playerContracts.js';
 import { useTeam } from '../teamContext.jsx';
+import { calendarStartYear } from '../lib/season.js';
 
 // PuckPedia-style year-by-year contract grid for the Roster page.
 // Each row: player ▸ 5 season columns (current + next 4) ▸ expiry
@@ -14,7 +15,12 @@ import { useTeam } from '../teamContext.jsx';
 // Players without a contract on file render with em-dashes so missing
 // data is visually obvious without breaking the table layout.
 
-const FIRST_SEASON = 2025; // current season starts in this calendar year
+// Contract data is a 2025–26 snapshot (see playerContracts.js), so
+// `yearsLeft` counts from 2025. Columns start at the current season and
+// offsets are measured from the snapshot year, so the grid stays correct
+// as seasons roll over (finished deals show as expired, not as paid).
+const SNAPSHOT_SEASON = 2025;
+const FIRST_SEASON = Math.max(SNAPSHOT_SEASON, calendarStartYear());
 
 const seasonHeader = (yearStart) => `${String(yearStart).slice(2)}–${String(yearStart + 1).slice(2)}`;
 
@@ -22,7 +28,7 @@ const seasonHeader = (yearStart) => `${String(yearStart).slice(2)}–${String(ye
 // Returns { kind: 'paid', amount } | { kind: 'expired' } | { kind: 'none' }
 const cellFor = (contract, yearStart) => {
   if (!contract) return { kind: 'none' };
-  const offset = yearStart - FIRST_SEASON;
+  const offset = yearStart - SNAPSHOT_SEASON;
   const left = contract.yearsLeft || 0;
   if (offset < 0 || offset >= left) {
     // Expiry hits in the season immediately after the last paid year.

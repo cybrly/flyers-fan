@@ -1,6 +1,6 @@
 # flyers-fan
 
-`flyers-fan` is a Philadelphia Flyers dashboard built with React, Vite, and Tailwind CSS. It pulls live NHL data through a small Vercel edge proxy and presents it in a fan-focused interface currently centered on the 2025-2026 Flyers season.
+`flyers-fan` is a Philadelphia Flyers dashboard built with React, Vite, and Tailwind CSS. It pulls live NHL data through a small Vercel edge proxy and presents it in a fan-focused interface. The active season rolls forward automatically (see `src/lib/season.js`).
 
 ## What the app includes
 
@@ -9,6 +9,7 @@
 - A standings view focused on the Metropolitan Division and Eastern Conference
 - A "Game Tape" page for the current live game or most recent finished game
 - Adaptive polling that refreshes live games more often than season-long data
+- An Analytics page (`/analytics`) with a team assessment built from MoneyPuck data: process vs. results, finishing and goaltending above expected, a player impact table, line and pair results, goalie GSAx, rolling 10-game trends, and rule-based flags that call out the biggest issues
 - Keyboard shortcuts: `1` dashboard, `2` schedule, `3` standings, `4` game tape
 
 ## How it works
@@ -23,7 +24,18 @@ The frontend does not call the NHL API directly. Browser requests go to `/api/nh
 The app is intentionally Flyers-specific right now. The main hard-coded values live in [src/App.jsx](src/App.jsx):
 
 - `TEAM_ABBR = 'PHI'`
-- `SEASON = '20252026'`
+
+## Analytics data
+
+`/api/analytics?team=PHI` (see [api/analytics.js](api/analytics.js)) downloads MoneyPuck's public season CSVs and the team's game-by-game file, then computes the assessment in [api/_lib/analytics.js](api/_lib/analytics.js). MoneyPuck updates after games finish, so the CDN caches each team's response for 3 hours and serves the cached copy while it rebuilds. No storage or API keys needed.
+
+The flag rules and their thresholds live at the bottom of `api/_lib/analytics.js`. Test against downloaded CSVs with:
+
+```bash
+node api/_lib/analytics.test.mjs path/to/csv-folder
+```
+
+Data credit: [MoneyPuck.com](https://moneypuck.com/data.htm). Check their terms before adding ads or paid features.
 
 ## Tech stack
 

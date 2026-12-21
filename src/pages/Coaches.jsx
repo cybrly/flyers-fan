@@ -4,7 +4,15 @@ import { cx, TEAM_ABBR, OPP_FULL } from '../config.js';
 import { Section, Chip } from '../components/primitives.jsx';
 import { TeamLogo } from '../components/Logo.jsx';
 import { TeamLogoBg } from '../components/Watermark.jsx';
-import { COACHES } from '../data/coaches.js';
+import { COACHES as CURATED } from '../data/coaches.js';
+import { LIVE } from '../data/live.js';
+
+// The nightly job records any bench change it sees in game reports. Show the
+// new name right away and drop the old coach's bio until one is written.
+const COACHES = CURATED.map((c) => {
+  const change = LIVE.coaches?.[c.abbr];
+  return change ? { abbr: c.abbr, team: c.team, name: change.name, hired: change.since, biography: 'New behind the bench this season.' } : c;
+});
 
 // NHL head coaches view — 32 cards in a sortable / searchable grid. The
 // public NHL API doesn't expose coach data, so the underlying source is a
@@ -31,7 +39,7 @@ export const Coaches = () => {
   }, [q, sort]);
 
   const longest = [...COACHES].sort((a, b) => Number(a.hired.slice(0, 4)) - Number(b.hired.slice(0, 4)))[0];
-  const cupWinners = COACHES.filter((c) => c.highlight && /Cup/.test(c.highlight));
+  const cupWinners = COACHES.filter((c) => c.highlight && /Cup(?!.*\(player\))/.test(c.highlight));
 
   return (
     <div className="p-4 md:p-6 space-y-5">
@@ -39,7 +47,7 @@ export const Coaches = () => {
         <div>
           <h1 className="text-[20px] font-semibold tracking-tight">Head Coaches</h1>
           <p className="text-[12px] text-white/45 mt-1 font-mono">
-            All 32 NHL head coaches · {COACHES.length} bench bosses · {cupWinners.length} Stanley Cup winners · 2025–26 snapshot
+            All 32 NHL head coaches · {COACHES.length} bench bosses · {cupWinners.length} Stanley Cup-winning coaches · names checked nightly
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -72,11 +80,10 @@ export const Coaches = () => {
       </div>
 
       {/* Quick-glance stats */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
         <SummaryTile label="Cup Winners" value={cupWinners.length} sub="active head coaches" tone="amber" />
         <SummaryTile label="Longest Tenure" value={longest?.name?.split(' ').slice(-1)[0] || '—'} sub={`${longest?.team} · since ${longest?.hired}`} tone="warm" />
-        <SummaryTile label="First-time HCs" value={COACHES.filter((c) => !c.priorTeams?.length).length} sub="no prior NHL stint" tone="cool" />
-        <SummaryTile label="Mid-Season Hires" value={COACHES.filter((c) => /\d{4}-\d{2}/.test(c.hired)).length} sub="2025–26 season" tone="default" />
+        <SummaryTile label="Hired in 2026" value={COACHES.filter((c) => c.hired.startsWith('2026')).length} sub="including mid-season changes" tone="default" />
       </div>
 
       <Section title="Coaches Directory" action={<span className="text-[10px] font-mono text-white/40">{filtered.length} of {COACHES.length}</span>}>

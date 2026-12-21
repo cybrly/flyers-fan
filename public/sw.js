@@ -3,10 +3,8 @@
 // Strategies:
 //
 //   1. API requests (/api/nhl*, /api/milestones*, /api/shifts*):
-//      Stale-while-revalidate — serve from cache immediately, then update
-//      the cache in the background. If the network fetch fails, the cached
-//      response keeps the app functional offline (stale data beats blank
-//      screens). If nothing is cached yet, fall back to network-only.
+//      Network-first — always ask for current data. If the network fails,
+//      the cached response keeps the app usable offline.
 //
 //   2. Static build assets (/assets/*): cache-first. Vite hashes filenames
 //      so cached assets are immutable and safe to serve forever.
@@ -18,7 +16,7 @@
 //
 // No Workbox — plain service worker API only.
 
-const VERSION = 'v4';
+const VERSION = 'v5';
 const SHELL_CACHE  = `shell-${VERSION}`;
 const ASSET_CACHE  = `assets-${VERSION}`;
 const API_CACHE    = `api-${VERSION}`;
@@ -80,39 +78,22 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
 
-  // ── API: stale-while-revalidate ──────────────────────────────────────
+  // ── API: network-first ───────────────────────────────────────────────
+  // Scores and stats must be current. The saved copy is only for when the
+  // network fails, never a shortcut.
   if (isApiRoute(url.pathname)) {
     event.respondWith((async () => {
       const cache = await caches.open(API_CACHE);
       const key = apiCacheKey(url);
-      const cached = await cache.match(key);
-
-      // Fire off network fetch regardless — it will update the cache.
-      const networkPromise = fetch(req)
-        .then((res) => {
-          if (res.ok) {
-            // Clone before consuming — cache.put reads the body.
-            cache.put(key, res.clone()).catch(() => {});
-          }
-          return res;
-        })
-        .catch((err) => {
-          // Network failed. If we have a cached copy we already returned it
-          // below; if not, there's nothing we can do.
-          if (cached) return null; // swallow — stale copy already served
-          throw err;               // no cache, propagate the error
-        });
-
-      // If we have a cached response, serve it immediately.
-      if (cached) {
-        // Background: don't await, just let the network update the cache.
-        // eslint-disable-next-line no-unused-expressions
-        networkPromise;
-        return cached;
+      try {
+        const res = await fetch(req);
+        if (res.ok) cache.put(key, res.clone()).catch(() => {});
+        return res;
+      } catch (err) {
+        const cached = await cache.match(key);
+        if (cached) return cached;
+        throw err;
       }
-
-      // Nothing cached yet — wait for the network.
-      return networkPromise;
     })());
     return;
   }

@@ -46,8 +46,10 @@ export function useNHL(path, intervalFn) {
       setData(d);
       setLastFetch(Date.now());
       setError(null);
+      return true;
     } catch (e) {
       setError(e.message || 'fetch failed');
+      return false;
     } finally {
       setLoading(false);
     }
@@ -63,14 +65,21 @@ export function useNHL(path, intervalFn) {
 
     let cancelled = false;
     let timer;
+    let failures = 0;
     setLoading(true);
 
     const tick = async () => {
       if (cancelled) return;
       if (document.visibilityState === 'visible') {
-        await fetchOnce();
+        failures = (await fetchOnce()) === false ? failures + 1 : 0;
       }
       if (cancelled) return;
+      // Recover quickly from a failed request instead of waiting out the
+      // normal interval (or forever, for one-shot fetches).
+      if (failures > 0 && failures <= 4) {
+        timer = setTimeout(tick, 2000 * 2 ** (failures - 1));
+        return;
+      }
       const fn = intervalFnRef.current;
       const interval = typeof fn === 'function' ? fn(dataRef.current) : fn;
       if (interval && interval > 0) {

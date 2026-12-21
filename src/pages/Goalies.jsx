@@ -4,6 +4,7 @@ import { Section, Skeleton } from '../components/primitives.jsx';
 import { Headshot } from '../components/Headshot.jsx';
 import { PlayerLink } from '../components/PlayerLink.jsx';
 import { TeamLogo } from '../components/Logo.jsx';
+import { LEAGUE_SV } from '../data/live.js';
 import { useNHL } from '../api.js';
 import { GoalieEdgePanel } from '../components/EdgeStats.jsx';
 
@@ -68,9 +69,9 @@ const GoalieRow = ({ goalie, seasonStr }) => {
   }).filter((v) => v != null), [log]);
 
   // Quality starts: save % at or above this season's league average, which the
-  // NHL Edge feed reports. The fallback is the average on Dec 21, 2026.
+  // NHL Edge feed reports. The fallback is refreshed nightly.
   const { data: edgeRaw } = useNHL(goalie.id ? `v1/edge/goalie-detail/${goalie.id}/${SEASON}/2` : null, 0);
-  const leagueSv = edgeRaw?.shotLocationSummary?.find((s) => s.locationCode === 'all')?.savePctgLeagueAvg ?? 0.892;
+  const leagueSv = edgeRaw?.shotLocationSummary?.find((s) => s.locationCode === 'all')?.savePctgLeagueAvg ?? LEAGUE_SV;
   const qualityStarts = useMemo(() => {
     const qs = savePctSeries.filter((sv) => sv >= leagueSv).length;
     return { qs, total: savePctSeries.length, pct: savePctSeries.length > 0 ? (qs / savePctSeries.length * 100).toFixed(0) : '—' };

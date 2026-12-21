@@ -1,0 +1,47 @@
+# Refreshes src/data/live.json and audits the site every morning. A failed run
+# means something needs a person; GitHub emails the owner. Details are in the
+# run summary.
+name: Nightly data refresh and audit
+on:
+  schedule:
+    - cron: '17 10 * * *' # 5:17 am Eastern (6:17 in summer), after West Coast games
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: nightly
+jobs:
+  nightly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - name: Unit tests
+        run: node --test src/lib/*.test.mjs
+      - name: Refresh facts and audit feeds
+        id: audit
+        continue-on-error: true
+        run: node scripts/nightly.mjs
+      - name: Build
+        run: npm run build
+      - name: Check every page in a browser
+        run: |
+          npm install --no-save --no-audit --no-fund playwright
+          npx playwright install --with-deps chromium-headless-shell
+          node scripts/check-pages.mjs
+      - name: Publish refreshed facts
+        run: |
+          if git diff --quiet -- src/data/live.json; then echo "No changes"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/live.json
+          git commit -m "Nightly data refresh"
+          git push
+      - name: Report problems
+        if: steps.audit.outcome == 'failure'
+        run: |
+          echo "The audit found problems. See the summary for this run."
+          exit 1

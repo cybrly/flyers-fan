@@ -1,3 +1,4 @@
+import { LEAGUE_SV, LEAGUE_GAA, LEAGUE_SH } from '../data/live.js';
 import { useMemo, useState } from 'react';
 import { Search, BookOpen } from 'lucide-react';
 import { cx } from '../config.js';
@@ -29,7 +30,7 @@ const CATEGORIES = [
       { term: 'Points',          abbr: 'PTS / P', desc: 'Goals + assists. The headline production number for a skater.', where: 'Roster · Player · Compare · Trends' },
       { term: 'Plus / Minus',    abbr: '+/–',   desc: '+1 every time the player is on the ice for an even-strength or shorthanded goal scored by their team, –1 every time the other team scores in the same situation. Power-play goals don\'t count, but empty-net goals do.', where: 'Game Tape · Roster · Player', note: 'Context-light — strong teams inflate it, weak teams deflate it.' },
       { term: 'Shots on Goal',   abbr: 'SOG / S', desc: 'Shots the player put on net (saved or scored). Misses and blocks are tracked separately and are not counted here.', where: 'Game Tape · Roster · Player' },
-      { term: 'Shooting %',      abbr: 'S%',    desc: 'Goals divided by shots on goal. League average is around 11% this season.', where: 'Roster · Player · Trends' },
+      { term: 'Shooting %',      abbr: 'S%',    desc: `Goals divided by shots on goal. League average is ${(LEAGUE_SH * 100).toFixed(1)}% this season.`, where: 'Roster · Player · Trends' },
       { term: 'Hits',            abbr: 'HIT',   desc: 'Body checks credited by the in-arena scorer. NHL hit counts are a notoriously noisy stat — home scorers tend to over-credit their team.', where: 'Game Tape · Roster · Player' },
       { term: 'Blocked Shots',   abbr: 'BLK',   desc: 'Opponent shot attempts the player blocked before they reached the net.', where: 'Game Tape · Roster · Player' },
       { term: 'Penalty Minutes', abbr: 'PIM',   desc: 'Total minutes the player has been assessed in penalties. A 5-minute fighting major counts more than the actual on-ice damage.', where: 'Game Tape · Roster · Player' },
@@ -59,8 +60,8 @@ const CATEGORIES = [
       { term: 'Saves',               abbr: 'SV',    desc: 'Shots on goal the goalie stopped.', where: 'Game Tape · Goalies' },
       { term: 'Shots Against',       abbr: 'SA',    desc: 'Shots on goal the goalie faced (saves + goals against).', where: 'Game Tape · Goalies' },
       { term: 'Goals Against',       abbr: 'GA',    desc: 'Goals scored against the goalie while on the ice.', where: 'Game Tape · Goalies' },
-      { term: 'Goals-Against Avg',   abbr: 'GAA',   desc: 'Goals against per 60 minutes played. Lower is better; the league average is about 2.95 this season.', where: 'Goalies · Compare', note: 'Formula: (GA × 60) / minutes played.' },
-      { term: 'Save %',              abbr: 'SV%',   desc: 'Saves divided by shots against. League average is about .892 this season; .910+ is strong.', where: 'Game Tape · Goalies · Compare' },
+      { term: 'Goals-Against Avg',   abbr: 'GAA',   desc: `Goals against per 60 minutes played. Lower is better; the league average is ${LEAGUE_GAA.toFixed(2)} this season.`, where: 'Goalies · Compare', note: 'Formula: (GA × 60) / minutes played.' },
+      { term: 'Save %',              abbr: 'SV%',   desc: `Saves divided by shots against. League average is ${LEAGUE_SV.toFixed(3).slice(1)} this season.`, where: 'Game Tape · Goalies · Compare' },
       { term: 'Shutouts',            abbr: 'SO',    desc: 'Games the goalie played the entire 60 minutes and gave up zero goals.', where: 'Goalies · Compare' },
       { term: 'Quality Start %',     abbr: 'QS%',   desc: 'Share of starts where the goalie\'s save percentage matched or beat league-average. Better signal than W/L because team scoring doesn\'t skew it.', where: 'Goalies · Compare' },
       { term: 'Goals Saved Above Expected', abbr: 'GSAx / GSAE', desc: 'How many goals a goalie has prevented compared to a league-average netminder facing the same shots. Positive = above average. Built off the lightweight xG model.', where: 'Goalies · Trends', note: 'Requires shot location data; absent on partial-game feeds.' },

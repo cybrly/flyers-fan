@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Play, RotateCcw } from 'lucide-react';
-import { cx, SEASON, TEAM_ABBR, API } from '../config.js';
+import { cx, SEASON, SEASON_GAMES, TEAM_ABBR, API } from '../config.js';
 import { Section, Skeleton, Chip } from '../components/primitives.jsx';
 import { TeamLogo, FlyersMark } from '../components/Logo.jsx';
 import { TeamLogoBg } from '../components/Watermark.jsx';
@@ -443,10 +443,11 @@ const PointsHistogram = ({ us }) => {
     buckets.push({ p, count: dist.get(p) || 0 });
   }
   const peak = Math.max(1, ...buckets.map((b) => b.count));
-  const PLAYOFF_PT = 95;
+  // 95 points over 82 games, scaled to this season's length.
+  const PLAYOFF_PT = Math.round((95 / 82) * SEASON_GAMES);
 
   return (
-    <Section title="Final Points Distribution" action={<span className="text-[10px] font-mono text-white/40">{entries.length}-pt range across {total.toLocaleString()} sims</span>}>
+    <Section title="Final Points Distribution" action={<span className="text-[10px] font-mono text-white/40">{maxPts - minPts}-pt range across {total.toLocaleString()} sims</span>}>
       <div className="p-4">
         <div className="relative h-32 flex items-end gap-px">
           {buckets.map((b) => {
@@ -479,7 +480,7 @@ const PointsHistogram = ({ us }) => {
         </div>
         <div className="flex items-center justify-between mt-2 text-[10px] font-mono text-white/40 tabular-nums">
           <span>{minPts}</span>
-          <span className="text-emerald-400/70">95 pts · typical WC cutoff</span>
+          <span className="text-emerald-400/70">{PLAYOFF_PT} pts · typical WC cutoff</span>
           <span>{maxPts}</span>
         </div>
       </div>

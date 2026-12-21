@@ -5,6 +5,7 @@ import { MiniBar } from '../components/charts.jsx';
 import { FlyersMark, TeamLogo } from '../components/Logo.jsx';
 import { TeamLogoBg } from '../components/Watermark.jsx';
 import { tiebreakReason } from '../lib/stats.js';
+import { recordStr, pointsBehindLeader } from '../lib/hockey.js';
 import { ShareButton } from '../components/SharePanel.jsx';
 
 const clinchChip = (c) => {
@@ -70,10 +71,10 @@ export const Standings = ({ standings, offseason }) => {
               <span className="text-[38px] font-semibold tabular-nums tracking-tight text-[var(--team-accent)]">#{us.divRank}</span>
               <span className="text-[11px] font-mono text-white/50">of {standings.metro.length}</span>
             </div>
-            <div className="relative mt-2 text-[11px] font-mono text-white/55">{us.w}–{us.l} · {us.pts} pts</div>
+            <div className="relative mt-2 text-[11px] font-mono text-white/55">{recordStr(us)} · {us.pts} pts</div>
             <div className="relative mt-3 pt-3 border-t border-white/[0.08] flex items-center justify-between text-[10px] font-mono">
-              <span className="text-white/40">GAMES BACK FROM #1</span>
-              <span className="text-white/80 tabular-nums">{standings.metro[0].pts - us.pts}</span>
+              <span className="text-white/40">POINTS BEHIND #1</span>
+              <span className="text-white/80 tabular-nums">{pointsBehindLeader(us, standings.all) ?? '—'}</span>
             </div>
           </div>
 
@@ -202,7 +203,7 @@ export const Standings = ({ standings, offseason }) => {
                   )}>{t.pts}</span>
                 </div>
                 <div className="flex items-center gap-3 pl-[34px] text-[11px] font-mono text-white/55 tabular-nums">
-                  <span>{t.w}–{t.l}{t.ot ? `–${t.ot}` : ''}</span>
+                  <span>{recordStr(t)}</span>
                   <span className="text-white/40">{(t.pct * 100).toFixed(1)}%</span>
                   <span className={cx(
                     t.diff > 0 ? 'text-emerald-400' : t.diff < 0 ? 'text-red-400' : 'text-white/40'

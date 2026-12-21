@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { cx, OPP_FULL, TEAM_ABBR, arenaMiles, fmtTime } from '../config.js';
+import { gamesRecord, recordStr } from '../lib/hockey.js';
 import { Label, Section, Skeleton } from '../components/primitives.jsx';
 import { TeamLogo } from '../components/Logo.jsx';
 import { TeamLogoBg } from '../components/Watermark.jsx';
@@ -11,10 +12,9 @@ function fatigueScore(restDays, travelMiles) {
   const miles = travelMiles || 0;
   if (restDays === 0 && miles >= 500) return 5;
   if (restDays === 0)                 return 4;
-  if (restDays === 1)                 return 3;
-  if (restDays === 2 && miles < 1000) return 2;
-  if (restDays >= 3  && miles < 500)  return 1;
-  return 2; // fallback: 2+ rest, 1000+ miles
+  // One day off is the normal NHL rhythm; only a long trip makes it tiring.
+  if (restDays === 1)                 return miles >= 1000 ? 3 : 2;
+  return miles < 500 ? 1 : 2; // 2+ full days off
 }
 const FATIGUE_LABEL = { 1: 'Fresh', 2: 'Normal', 3: 'Tired', 4: 'Exhausted', 5: 'Brutal' };
 const FATIGUE_COLOR = { 1: 'text-emerald-400', 2: 'text-emerald-400', 3: 'text-amber-400', 4: 'text-red-400', 5: 'text-red-400' };
@@ -28,7 +28,8 @@ function enrich(games) {
     const prev = arr[i + 1];
     if (!prev) return { ...g, restDays: null, travelMiles: null, fatigue: null, threeInFour: false };
     const ms = new Date(g.date).getTime() - new Date(prev.date).getTime();
-    const restDays = Math.max(0, Math.floor(ms / 86400000));
+    // Full days off between games: consecutive nights = 0 (a back-to-back).
+    const restDays = Math.max(0, Math.round(ms / 86400000) - 1);
     const fromArena = prev.home ? TEAM_ABBR : prev.opp;
     const toArena   = g.home    ? TEAM_ABBR : g.opp;
     const travelMiles = arenaMiles(fromArena, toArena);
@@ -61,7 +62,6 @@ export const Schedule = ({ schedule, monthSchedule, onOpenGame, scoreboard, stan
   });
 
   const { gf, ga } = filtered.reduce((a, g) => ({ gf: a.gf + g.us, ga: a.ga + g.them }), { gf: 0, ga: 0 });
-  const wins = filtered.filter((g) => g.w).length;
 
   const FILTERS = [
     { id: 'all', label: 'All' }, { id: 'wins', label: 'Wins' }, { id: 'losses', label: 'Losses' },
@@ -75,7 +75,7 @@ export const Schedule = ({ schedule, monthSchedule, onOpenGame, scoreboard, stan
           <h1 className="text-[20px] font-semibold tracking-tight">Schedule</h1>
           <p className="text-[12px] text-white/45 mt-1 font-mono">{view === 'calendar' ? 'Calendar · current month' : `Game log · ${scope === 'l20' ? 'last 20 games' : `full season (${all.length})`}`} · live data</p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center flex-wrap gap-2">
           <div className="flex items-center gap-0.5 p-0.5 border border-white/[0.08] rounded-md bg-white/[0.02]">
             {[
               { id: 'table',    l: 'Table' },
@@ -117,7 +117,7 @@ export const Schedule = ({ schedule, monthSchedule, onOpenGame, scoreboard, stan
       <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
         {[
           { l: 'Games', v: filtered.length },
-          { l: 'Record', v: `${wins}–${filtered.length - wins}` },
+          { l: 'Record', v: recordStr(gamesRecord(filtered)) },
           { l: 'Goals For', v: gf, sub: filtered.length ? (gf / filtered.length).toFixed(2) + ' /gm' : '', tone: 'orange' },
           { l: 'Goals Ag.', v: ga, sub: filtered.length ? (ga / filtered.length).toFixed(2) + ' /gm' : '' },
           { l: 'Diff', v: `${gf - ga >= 0 ? '+' : ''}${gf - ga}`, tone: gf - ga >= 0 ? 'up' : 'down' },
@@ -467,10 +467,10 @@ const TravelSummary = ({ games }) => {
   const b2b = games.filter((g) => g.restDays === 0);
   const restedPlus = games.filter((g) => g.restDays != null && g.restDays >= 2);
   const longTravel = games.filter((g) => (g.travelMiles || 0) >= 1500);
-  const b2bRecord = `${b2b.filter((g) => g.w).length}–${b2b.filter((g) => !g.w).length}`;
-  const restedRecord = `${restedPlus.filter((g) => g.w).length}–${restedPlus.filter((g) => !g.w).length}`;
+  const b2bRecord = recordStr(gamesRecord(b2b));
+  const restedRecord = recordStr(gamesRecord(restedPlus));
   const threeInFourGames = games.filter((g) => g.threeInFour);
-  const threeInFourRecord = `${threeInFourGames.filter((g) => g.w).length}–${threeInFourGames.filter((g) => !g.w).length}`;
+  const threeInFourRecord = recordStr(gamesRecord(threeInFourGames));
   // Win% by fatigue level (1-5).
   const byFatigue = [1, 2, 3, 4, 5].map((lvl) => {
     const g = games.filter((x) => x.fatigue === lvl);

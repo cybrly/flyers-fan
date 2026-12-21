@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { cx, OPP_FULL, TEAM_ABBR, fmtTime, fmtDateFull } from '../config.js';
+import { recordStr } from '../lib/hockey.js';
 import { useScoreBurst } from '../api.js';
 import { Chip } from './primitives.jsx';
 import { FlyersMark, TeamLogo } from './Logo.jsx';
@@ -342,7 +343,7 @@ const HeroLive = ({ liveGame, liveDetail, liveSnap, oppFull, recentGames, oppRow
           tone="muted"
           sub={oppRow && (
             <span className="text-[10px] font-mono text-white/45 tabular-nums">
-              {oppRow.w}–{oppRow.l}{oppRow.ot ? `–${oppRow.ot}` : ''}
+              {recordStr(oppRow)}
             </span>
           )}
         />
@@ -436,7 +437,7 @@ const HeroNext = ({ nextGame, oppFull, recentGames, oppRow }) => {
       <div className="flex items-center gap-2 flex-wrap">
         <Chip tone="orange">NEXT GAME</Chip>
         <span className="text-[11px] font-mono text-white/55 uppercase tracking-wider">
-          {fmtDateFull(nextGame.startUTC)} · {fmtTime(nextGame.startUTC)} · {nextGame.venue || (nextGame.home ? 'Wells Fargo Center' : 'Away')}
+          {fmtDateFull(nextGame.startUTC)} · {fmtTime(nextGame.startUTC)} · {nextGame.venue || (nextGame.home ? 'Home' : 'Away')}
         </span>
         {nextGame.gameType === 3 && <Chip tone="amber">PLAYOFFS</Chip>}
       </div>
@@ -456,7 +457,7 @@ const HeroNext = ({ nextGame, oppFull, recentGames, oppRow }) => {
           tone="muted"
           sub={oppRow && (
             <span className="text-[10px] font-mono text-white/45 tabular-nums">
-              {oppRow.w}–{oppRow.l}{oppRow.ot ? `–${oppRow.ot}` : ''}
+              {recordStr(oppRow)}
             </span>
           )}
         />
@@ -515,7 +516,7 @@ const HeroLatest = ({ lastResult, oppFull, recentGames, oppRow }) => (
         tone="muted"
         sub={oppRow && (
           <span className="text-[10px] font-mono text-white/45 tabular-nums">
-            {oppRow.w}–{oppRow.l}{oppRow.ot ? `–${oppRow.ot}` : ''}
+            {recordStr(oppRow)}
           </span>
         )}
       />
@@ -641,7 +642,7 @@ export const Hero = ({ liveGame, liveDetail, liveSnap, nextGame, lastResult, us,
 
         {us && (
           <div className="relative mt-6 pt-5 border-t border-white/[0.06] grid grid-cols-2 sm:grid-cols-4 gap-4">
-            <HeroStat label="Record" value={`${us.w}–${us.l}${us.ot ? `–${us.ot}` : ''}`} />
+            <HeroStat label="Record" value={recordStr(us)} />
             <HeroStat label="Points" value={us.pts} accent="warm" />
             <HeroStat
               label="Goal Diff"

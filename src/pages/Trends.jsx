@@ -1,11 +1,11 @@
 import { useMemo, useState, useRef } from 'react';
-import { cx, SEASON, teamIdFor, franchiseIdFor } from '../config.js';
+import { cx, SEASON, SEASON_GAMES, teamIdFor, franchiseIdFor } from '../config.js';
 import { useTeam } from '../teamContext.jsx';
 import { Section, Chip, Label } from '../components/primitives.jsx';
 import { useNHL, useRecords } from '../api.js';
 import { navigate, gameHref } from '../router.js';
 import { rollingWindow } from '../lib/stats.js';
-import { cumulativePoints } from '../lib/hockey.js';
+import { cumulativePoints, wentExtra, gamesRecord, recordStr } from '../lib/hockey.js';
 import { adaptSchedule } from '../adapters.js';
 import { adaptRecords } from '../lib/records.js';
 import { adaptTeamEdge } from '../adapters-edge.js';
@@ -23,8 +23,8 @@ const STRIP_H = 8; // W/L color strip height
 const PLOT_W = W - PAD.left - PAD.right;
 const PLOT_H = H - PAD.top - PAD.bottom;
 
-const PLAYOFF_LINE = 95;   // typical wild-card threshold for a full 82-game season
-const SEASON_GAMES = 82;
+// Typical wild-card threshold: 95 points over 82 games, scaled to this season.
+const PLAYOFF_LINE = Math.round((95 / 82) * SEASON_GAMES);
 
 const SERIES = {
   diff: { label: 'Goal Diff (running)', color: 'var(--team-primary)', accent: true },
@@ -159,12 +159,12 @@ export const Trends = ({ schedule, standings, roster, clubStats }) => {
   // Show the overlay control whenever we have notable seasons to offer.
   const teamScope = notableSeasons.length > 0;
 
-  // Projected pace — extend cumulative points to game 82 using the current
+  // Projected pace — extend cumulative points to the final game using the current
   // points-per-game rate. Drawn as a faint dashed extension of the pts line.
   const pace = useMemo(() => {
     if (N === 0) return null;
     const ppg = series.pts[N - 1] / N;
-    return { ppg, projected82: Math.round(ppg * SEASON_GAMES) };
+    return { ppg, projected: Math.round(ppg * SEASON_GAMES) };
   }, [series.pts, N]);
 
   const yScales = useMemo(() => {
@@ -176,7 +176,7 @@ export const Trends = ({ schedule, standings, roster, clubStats }) => {
     if (playerSeries) cumulative.push(...playerSeries);
     if (histSeason) cumulative.push(...histSeason.pts);
     // If pts is active, extend the y-axis to fit projected pace + threshold.
-    if (active.pts && pace) cumulative.push(pace.projected82, PLAYOFF_LINE);
+    if (active.pts && pace) cumulative.push(pace.projected, PLAYOFF_LINE);
     if (cumulative.length === 0) cumulative.push(0, 1);
     const cumMin = Math.min(0, ...cumulative);
     const cumMax = Math.max(1, ...cumulative);
@@ -206,10 +206,11 @@ export const Trends = ({ schedule, standings, roster, clubStats }) => {
   // up record + GF + GA + diff so we can show "where are the points coming
   // from" instead of just season totals.
   const splits = useMemo(() => {
-    const empty = () => ({ n: 0, w: 0, gf: 0, ga: 0 });
+    const empty = () => ({ n: 0, w: 0, otl: 0, gf: 0, ga: 0 });
     const accumulate = (b, g) => {
       b.n++;
       if (g.w) b.w++;
+      else if (wentExtra(g)) b.otl++;
       b.gf += g.us;
       b.ga += g.them;
     };
@@ -327,13 +328,13 @@ export const Trends = ({ schedule, standings, roster, clubStats }) => {
   const thresholdY = yForCum(PLAYOFF_LINE, yScales.cum);
   const showThreshold = active.pts && PLAYOFF_LINE >= yScales.cum.min && PLAYOFF_LINE <= yScales.cum.max;
 
-  // Build a virtual extended pts line from the last actual game out to game 82.
-  // Uses an extended x-axis where game 82 sits at the right edge.
+  // Build a virtual extended pts line from the last actual game out to the final game.
+  // Uses an extended x-axis where the final game sits at the right edge.
   const extPts = active.pts && pace ? (() => {
     if (N >= SEASON_GAMES) return null;
     const lastVal = series.pts[N - 1];
     const lastX = xForIndex(N - 1, N);
-    // Map "future" games onto remaining space proportionally to N→82.
+    // Map "future" games onto remaining space proportionally to N→season end.
     const scaleX = (gameNum) => PAD.left + (gameNum / (N - 1)) * PLOT_W;
     // We'll project across the full plot width by interpreting indices >N-1
     // as a continuation of the same per-index step.
@@ -363,7 +364,7 @@ export const Trends = ({ schedule, standings, roster, clubStats }) => {
           <h1 className="text-[20px] font-semibold tracking-tight">Trends</h1>
           <p className="text-[12px] text-white/45 mt-1 font-mono">
             Season trajectory · {N} games · cumulative + rolling form
-            {pace && active.pts && <> · projected <span className="text-[#FFA85C]">{pace.projected82} pts</span></>}
+            {pace && active.pts && <> · projected <span className="text-[#FFA85C]">{pace.projected} pts</span></>}
           </p>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
@@ -479,7 +480,6 @@ export const Trends = ({ schedule, standings, roster, clubStats }) => {
             ref={svgRef}
             viewBox={`0 0 ${W} ${H}`}
             width="100%"
-            height="auto"
             className="block cursor-crosshair"
             onMouseMove={handleMove}
             onMouseLeave={handleLeave}
@@ -833,7 +833,7 @@ export const Trends = ({ schedule, standings, roster, clubStats }) => {
           <Section title={`Last ${last10.n} Games`} action={<span className="text-[10px] font-mono text-white/40">rolling window</span>}>
             <div className="grid grid-cols-3 gap-px bg-white/[0.04]">
               {[
-                { l: 'Record',  v: `${last10.w}-${last10.l}`,                             tone: last10.w >= last10.l ? '#10B981' : '#EF4444' },
+                { l: 'Record',  v: recordStr(gamesRecord(games.slice(-10))),                             tone: last10.w >= last10.l ? '#10B981' : '#EF4444' },
                 { l: 'Points',  v: `${last10.points} · ${last10.pace}-pt pace`,           tone: '#FFA85C' },
                 { l: 'Goal Diff', v: `${last10.diff > 0 ? '+' : ''}${last10.diff}`,       tone: last10.diff >= 0 ? '#10B981' : '#EF4444' },
                 { l: 'Goals For',  v: `${last10.gf} · ${(last10.gf / Math.max(1, last10.n)).toFixed(1)}/g`, tone: '#10B981' },
@@ -895,7 +895,8 @@ export const Trends = ({ schedule, standings, roster, clubStats }) => {
 const SplitCard = ({ label, sub, b }) => {
   const tot = b?.n || 0;
   const w = b?.w || 0;
-  const l = tot - w;
+  const otl = b?.otl || 0;
+  const l = tot - w - otl;
   const gf = b?.gf || 0;
   const ga = b?.ga || 0;
   const diff = gf - ga;
@@ -912,6 +913,8 @@ const SplitCard = ({ label, sub, b }) => {
         <span className="text-[#10B981]">{w}</span>
         <span className="text-white/30 mx-1">–</span>
         <span className="text-[#EF4444]">{l}</span>
+        <span className="text-white/30 mx-1">–</span>
+        <span className="text-white/55">{otl}</span>
       </div>
       {sub && <div className="text-[9px] font-mono text-white/35 mt-0.5">{sub}</div>}
       <div className="mt-2 h-1 w-full bg-white/[0.04] rounded-full overflow-hidden">
@@ -999,16 +1002,16 @@ const SituationalSplits = ({ splits, clubStats }) => {
 
       <Section title="Venue Split" action={<span className="text-[10px] font-mono text-white/40">home vs road</span>}>
         <div className="p-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <SplitCard label="Home" sub="at WFC" b={home} />
+          <SplitCard label="Home" sub="on home ice" b={home} />
           <SplitCard label="Away" sub="on the road" b={away} />
         </div>
       </Section>
 
-      <Section title="Rest Day Split" action={<span className="text-[10px] font-mono text-white/40">days since last game</span>}>
+      <Section title="Rest Day Split" action={<span className="text-[10px] font-mono text-white/40">days off before the game</span>}>
         <div className="p-3 grid grid-cols-1 sm:grid-cols-3 gap-3">
-          <SplitCard label="Back-to-back" sub="0–1 day rest" b={restB2B} />
-          <SplitCard label="Standard" sub="2–3 days rest" b={restStd} />
-          <SplitCard label="Rested" sub="4+ days rest" b={restLong} />
+          <SplitCard label="Back-to-back" sub="played the night before" b={restB2B} />
+          <SplitCard label="Standard" sub="1–2 days off" b={restStd} />
+          <SplitCard label="Rested" sub="3+ days off" b={restLong} />
         </div>
       </Section>
 
@@ -1029,7 +1032,7 @@ const SituationalSplits = ({ splits, clubStats }) => {
               </thead>
               <tbody className="divide-y divide-white/[0.04]">
                 {months.map((m) => {
-                  const l = m.n - m.w;
+                  const l = m.n - m.w - m.otl;
                   const diff = m.gf - m.ga;
                   const wPct = m.n ? Math.round((m.w / m.n) * 100) : 0;
                   return (
@@ -1040,6 +1043,8 @@ const SituationalSplits = ({ splits, clubStats }) => {
                         <span className="text-[#10B981]">{m.w}</span>
                         <span className="text-white/25">–</span>
                         <span className="text-[#EF4444]">{l}</span>
+                        <span className="text-white/25">–</span>
+                        <span className="text-white/55">{m.otl}</span>
                       </td>
                       <td className="px-2 text-right text-[11px] font-mono tabular-nums text-[#10B981]">{m.gf}</td>
                       <td className="px-2 text-right text-[11px] font-mono tabular-nums text-[#EF4444]">{m.ga}</td>

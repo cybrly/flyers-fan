@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { TEAM_ABBR, cx } from '../config.js';
+import { shotTeamId } from '../lib/hockey.js';
 import { Section, Chip } from './primitives.jsx';
 
 // Live rolling shot ticker — pulls shots out of the play-by-play feed
@@ -61,10 +62,7 @@ export const LiveShotTicker = ({ pbpRaw, isLive, oppAbbr }) => {
     for (const p of pbpRaw.plays) {
       if (!SHOT_KINDS.has(p.typeDescKey)) continue;
       const det = p.details || {};
-      let teamId = det.eventOwnerTeamId;
-      if (p.typeDescKey === 'blocked-shot') {
-        teamId = teamId === homeId ? awayId : homeId;
-      }
+      const teamId = shotTeamId(p, pbpRaw.rosterSpots);
       const isUs = teamId === usTeamId;
 
       // Mirror to attacker's offensive zone (+x).

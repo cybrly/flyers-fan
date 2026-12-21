@@ -57,13 +57,8 @@ function normalizeShots(plays, teamIds, usTeamId, players) {
     const det = p.details || {};
     if (det.xCoord == null || det.yCoord == null) continue;
 
-    let teamId = det.eventOwnerTeamId;
-    // Blocked shots: details.eventOwnerTeamId is the *blocking* team, but the
-    // shot itself originated from the other team. Flip so we plot against the
-    // shooting team.
-    if (p.typeDescKey === 'blocked-shot') {
-      teamId = teamId === teamIds.home ? teamIds.away : teamIds.home;
-    }
+    // Plot against the shooting team, including for blocked shots.
+    const teamId = players[det.scoringPlayerId ?? det.shootingPlayerId]?.teamId ?? det.eventOwnerTeamId;
 
     // Mirror shots so attacking direction is always +x.
     let { xCoord: x, yCoord: y } = det;
@@ -138,7 +133,6 @@ const RinkSVG = ({ children, ariaLabel }) => (
   <svg
     viewBox={`0 0 ${SVG_W} ${SVG_H}`}
     width="100%"
-    height="auto"
     role="img"
     aria-label={ariaLabel}
     className="block"

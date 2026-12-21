@@ -37,8 +37,8 @@ const seriesOdds = (s) => {
   }
   // Seed adjustment only when the series hasn't started — once games are in,
   // the score itself carries the information. Roughly 3 points per seed gap.
-  if (tw === 0 && bw === 0 && s.top.rank && s.bottom.rank) {
-    const seedDiff = s.bottom.rank - s.top.rank;
+  if (tw === 0 && bw === 0 && s.top.seed && s.bottom.seed) {
+    const seedDiff = s.bottom.seed - s.top.seed;
     topProb = 0.5 + Math.max(-0.2, Math.min(0.2, seedDiff * 0.03));
   }
   const top = Math.round(topProb * 100);
@@ -232,6 +232,9 @@ export const Playoffs = ({ bracket, onOpenSeries }) => {
   const r3 = split(2);
   const scf = bracket.rounds[3]?.[0] || null;
 
+  // Before the playoffs start the feed returns a "if the season ended today" bracket.
+  const projected = !bracket.rounds.some((arr) => arr.some((s) => s.top.wins + s.bottom.wins > 0));
+
   const hasAny = bracket.rounds.some((arr) => arr.length > 0);
 
   return (
@@ -240,7 +243,7 @@ export const Playoffs = ({ bracket, onOpenSeries }) => {
         <div>
           <h1 className="text-[20px] font-semibold tracking-tight">Playoffs</h1>
           <p className="text-[12px] text-white/45 mt-1 font-mono">
-            {bracket.title || `${PLAYOFF_YEAR} Stanley Cup Playoffs`} · live
+            {bracket.title || `${PLAYOFF_YEAR} Stanley Cup Playoffs`} · {projected ? 'projected from current standings' : 'live'}
           </p>
         </div>
         <div className="flex items-center gap-3 text-[10px] font-mono text-white/40">

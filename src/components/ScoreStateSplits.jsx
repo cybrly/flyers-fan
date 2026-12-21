@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { TEAM_ABBR, cx } from '../config.js';
+import { shotTeamId } from '../lib/hockey.js';
 import { Section } from './primitives.jsx';
 
 // Score-state splits — for a single game's play-by-play, walk events in
@@ -74,11 +75,7 @@ export const ScoreStateSplits = ({ pbpRaw }) => {
       const det = p.details || {};
       const ownerId = det.eventOwnerTeamId;
       if (SHOT_KINDS.has(p.typeDescKey) && ownerId) {
-        // Blocked-shot's eventOwnerTeamId is the BLOCKING team — flip.
-        const shooterId = p.typeDescKey === 'blocked-shot'
-          ? (ownerId === homeId ? awayId : homeId)
-          : ownerId;
-        const isUsShot = (shooterId === homeId) === usIsHome;
+        const isUsShot = (shotTeamId(p, pbpRaw.rosterSpots) === homeId) === usIsHome;
         if (isUsShot) acc[lastState].shotsFor++;
         else acc[lastState].shotsAg++;
 

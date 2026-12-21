@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { cx } from '../config.js';
+import { cx, TEAM_ABBR } from '../config.js';
 import { useShifts } from '../api.js';
 import { Section, Skeleton, Chip } from './primitives.jsx';
 import { Headshot } from './Headshot.jsx';
@@ -241,8 +241,10 @@ const TeamTable = ({ skaters, liveShifts, accentColor, header }) => {
   }, [skaters, liveShifts]);
 
   return (
-    <div>
+    <div className="min-w-0">
       {header}
+      <div className="overflow-x-auto">
+      <div className="min-w-[520px]">
       <div className="grid grid-cols-[44px_36px_minmax(120px,1fr)_56px_56px_44px_44px_44px] gap-2 items-center px-3 h-7 text-[9px] font-mono text-white/30 uppercase tracking-wider border-b border-white/[0.04]">
         <span className="text-center">On</span>
         <span></span>
@@ -257,6 +259,8 @@ const TeamTable = ({ skaters, liveShifts, accentColor, header }) => {
         {sorted.map((p) => (
           <SkaterRow key={p.id} p={p} liveShift={liveShifts[p.id]} accentColor={accentColor} />
         ))}
+      </div>
+      </div>
       </div>
     </div>
   );
@@ -330,7 +334,7 @@ const TrackerHeader = ({ periodLabel, periodElapsed, onIceCount, oppOnIceCount, 
     </div>
     {isLiveGame && (
       <span className="text-[11px] font-mono tabular-nums">
-        <span className="text-[var(--team-accent)]">{onIceCount} PHI</span>
+        <span className="text-[var(--team-accent)]">{onIceCount} {TEAM_ABBR}</span>
         <span className="text-white/25 mx-2">vs</span>
         <span className="text-white/85">{oppOnIceCount} {oppAbbr || 'OPP'}</span>
       </span>

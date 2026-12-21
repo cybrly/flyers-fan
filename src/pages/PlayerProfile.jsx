@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { ArrowLeft, AlertCircle } from 'lucide-react';
-import { cx, fmtDate, SEASON, SEASON_LABEL, NAME_TO_ABBR } from '../config.js';
+import { cx, fmtDate, SEASON, SEASON_GAMES, SEASON_LABEL, NAME_TO_ABBR } from '../config.js';
 import { useNHL } from '../api.js';
 import { Section, Skeleton, Chip, Label } from '../components/primitives.jsx';
 import { TeamLogo } from '../components/Logo.jsx';
@@ -270,7 +270,7 @@ export const PlayerProfile = ({ playerId }) => {
                 <StatCell label="OTG"  value={sub.otGoals} />
                 <StatCell label="FO%"  value={sub.faceoffWinningPctg != null ? `${(sub.faceoffWinningPctg * 100).toFixed(1)}%` : '—'} />
                 <StatCell label="ATOI" value={sub.avgToi || '—'} />
-                <StatCell label="GP/82" value={sub.gamesPlayed && sub.points != null ? ((sub.points / sub.gamesPlayed) * 82).toFixed(0) : '—'} sub="P pace" />
+                <StatCell label={`Per ${SEASON_GAMES}`} value={sub.gamesPlayed && sub.points != null ? ((sub.points / sub.gamesPlayed) * SEASON_GAMES).toFixed(0) : '—'} sub="P pace" />
               </>
             ) : (
               <>
@@ -625,7 +625,7 @@ const CareerArc = ({ seasons, isSkater }) => {
       action={<span className="text-[10px] font-mono text-white/40">{isSkater ? 'goals · assists · points' : 'save % per season'}</span>}
     >
       <div className="p-3 relative">
-        <svg viewBox={`0 0 ${W} ${H}`} width="100%" height="auto" className="block">
+        <svg viewBox={`0 0 ${W} ${H}`} width="100%" className="block">
           {/* Y grid + labels */}
           {ticksY.map((t) => (
             <g key={t}>

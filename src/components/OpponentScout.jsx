@@ -93,11 +93,14 @@ export const OpponentScout = ({ nextGame }) => {
       };
     });
     // Rest situation — days since opponent's last game
-    const oppLastGameDate = finished.length ? new Date(finished[0].gameDate) : null;
-    const restDays = oppLastGameDate ? Math.floor((Date.now() - oppLastGameDate.getTime()) / 86400000) : null;
+    // Full days off before the upcoming game (consecutive nights = 0).
+    const gapMs = finished.length && nextGame?.date
+      ? new Date(nextGame.date).getTime() - new Date(finished[0].gameDate).getTime()
+      : null;
+    const restDays = gapMs != null ? Math.max(0, Math.round(gapMs / 86400000) - 1) : null;
 
     return { n: slice.length, w, l: slice.length - w, gf, ga, decisions, restDays };
-  }, [oppSchedRaw.data, opp]);
+  }, [oppSchedRaw.data, opp, nextGame?.date]);
 
   if (!opp) return null;
 

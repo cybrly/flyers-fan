@@ -23,7 +23,7 @@ export const fmtMillions = (dollars) => {
 
 export const fmtCapPct = (pct) => {
   if (pct == null) return '—';
-  return `${typeof pct === "number" ? pct.toFixed(1) : pct}%`;
+  return `${typeof pct === "number" ? (pct * 100).toFixed(1) : pct}%`;
 };
 
 export const fmtFullDollars = (dollars) => {
@@ -269,6 +269,10 @@ export const getTeamContracts = (abbr) => {
     return true;
   });
 };
+
+// The snapshot only covers a handful of players per team. Team-wide cap totals
+// are meaningless until most of the active roster (20 dressed) is on file.
+export const hasFullContracts = (abbr) => getTeamContracts(abbr).length >= 18;
 
 // Legacy: lookup by NHL player ID (matches by name+number from roster).
 // For backward compat with the old PLAYER_CONTRACTS[playerId] pattern.

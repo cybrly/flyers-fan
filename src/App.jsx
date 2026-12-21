@@ -457,7 +457,6 @@ export default function App() {
     <div
       className="min-h-screen bg-[#0A0A0A] text-white/90 relative"
       style={{
-        '--header-offset': schedule.liveGame && page !== 'game' ? '84px' : '48px',
         '--team-primary': teamColors.primary,
         '--team-accent': teamColors.accent,
       }}
@@ -513,9 +512,10 @@ export default function App() {
           100% { transform: scale(1); }
         }
         .score-flash { animation: scoreFlash 0.7s ease-out; }
-        /* Sticky table headers sit just below the Topbar. The offset is
-           48px (Topbar) by default, 84px when the LiveRibbon is showing. */
-        thead.sticky th { position: sticky; top: var(--header-offset, 48px); background: rgba(10,10,12,0.92); z-index: 1; backdrop-filter: blur(6px); }
+        /* These tables sit in overflow-x-auto wrappers, which are their own
+           scroll containers, so the offset is relative to the wrapper. Any
+           other value pushes the header down over the first row. */
+        thead.sticky th { position: sticky; top: 0; background: rgba(10,10,12,0.92); z-index: 1; backdrop-filter: blur(6px); }
         /* A11y — visible focus ring for keyboard nav, mouse clicks stay clean. */
         :focus { outline: none; }
         :focus-visible { outline: 2px solid var(--team-accent); outline-offset: 2px; border-radius: 3px; }
@@ -581,7 +581,7 @@ export default function App() {
                 {page === 'coaches'   && <Coaches />}
                 {page === 'draft'     && <Draft rankings={draftRankings} loading={drNAS.loading} />}
                 {page === 'records'   && <Records />}
-                {page === 'goalies'   && <Goalies clubStats={clubStats} schedule={schedule} goalieLeaders={goalieLeaders} />}
+                {page === 'goalies'   && <Goalies clubStats={clubStats} roster={roster} schedule={schedule} goalieLeaders={goalieLeaders} />}
                 {page === 'forecast'  && <Forecast standings={standings} />}
                 {page === 'analytics' && <TeamAssessment key={TEAM_ABBR} />}
                 {page === 'definitions' && <Definitions />}

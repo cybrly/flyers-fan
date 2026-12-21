@@ -1,6 +1,7 @@
 // Constants, formatters, and tiny utilities. No React, no fetch — pure.
 
 import { makeSeasonId, seasonLabel, calendarStartYear } from './lib/season.js';
+import { seasonGames } from './lib/hockey.js';
 
 // Active team — mutable at runtime. When the user picks a different team
 // from the sidebar dropdown, setActiveTeam() updates this and App re-renders,
@@ -17,6 +18,8 @@ export const setActiveTeam = (abbr) => { TEAM_ABBR = abbr; };
 // build the initial schedule fetch path.
 const _seasonStartYear = calendarStartYear();
 export const SEASON = makeSeasonId(_seasonStartYear);
+// Regular-season games per team this season (84 from 2026–27, 82 before).
+export const SEASON_GAMES = seasonGames(SEASON);
 export const SEASON_LABEL = seasonLabel(SEASON);
 export const SEASON_LABEL_FULL = seasonLabel(SEASON, { full: true });
 // The season after the current one. Used as the roll-forward probe target and
@@ -195,15 +198,18 @@ export const isLive = (s) => GAME_LIVE_STATES.includes(s);
 export const isFinal = (s) => GAME_FINAL_STATES.includes(s);
 export const isFuture = (s) => GAME_FUTURE_STATES.includes(s);
 
+// Bare "YYYY-MM-DD" values are calendar dates, not instants. JS parses them as
+// UTC midnight, which shows the previous day anywhere west of Greenwich.
+const dateZone = (iso) => (/^\d{4}-\d{2}-\d{2}$/.test(iso) ? { timeZone: 'UTC' } : {});
 export const fmtDate = (iso) => {
   if (!iso) return '—';
   const d = new Date(iso);
-  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', ...dateZone(iso) });
 };
 export const fmtDateFull = (iso) => {
   if (!iso) return '—';
   const d = new Date(iso);
-  return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+  return d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', ...dateZone(iso) });
 };
 export const fmtTime = (iso) => {
   if (!iso) return '—';

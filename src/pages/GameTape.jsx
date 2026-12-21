@@ -59,7 +59,7 @@ const CompareRow = ({ label, us, them, higherBetter = true, suffix = '', format 
     const isLeft = side === 'left';
     return (
       <div className={cx(
-        'flex items-baseline gap-1.5 tabular-nums w-[72px]',
+        'flex items-baseline gap-1.5 tabular-nums w-[56px] sm:w-[72px]',
         isLeft ? 'justify-end' : 'justify-start',
       )}>
         {isLeft && isWinner && <ChevronGlyph dir="right" />}
@@ -78,7 +78,7 @@ const CompareRow = ({ label, us, them, higherBetter = true, suffix = '', format 
   };
 
   return (
-    <div className="grid grid-cols-[1fr_72px_140px_72px_1fr] items-center gap-4 h-14 px-5 transition-colors hover:bg-white/[0.015] border-b border-white/[0.04] last:border-b-0">
+    <div className="grid grid-cols-[1fr_56px_110px_56px_1fr] sm:grid-cols-[1fr_72px_140px_72px_1fr] items-center gap-1 sm:gap-4 h-14 px-3 sm:px-5 transition-colors hover:bg-white/[0.015] border-b border-white/[0.04] last:border-b-0">
       {/* Outer bar — left side, anchored to the right edge of its cell so
           it grows toward the row edge as PHI's share increases. */}
       <div className="min-w-0">
@@ -275,6 +275,13 @@ const GoalieRow = ({ g, isUs, teamAbbr }) => (
 );
 
 export const GameTape = ({ game, loading, pbp, pbpRaw, liveSnap, liveConnected, boxscoreLastFetch, schedule, standings, customGameId, onClearCustom }) => {
+  // Hooks run before the loading/empty returns so their order never changes.
+  const [kioskOpen, setKioskOpen] = useState(false);
+  // NHL official game story — only fetch for finished games.
+  const gameFinished = game?.state === 'FINAL' || game?.state === 'OFF';
+  const storyPath = gameFinished && game?.id ? `v1/wsc/game-story/${game.id}` : null;
+  const { data: storyData } = useNHL(storyPath, 0);
+
   if (loading && !game) {
     return (
       <div className="p-4 md:p-6 space-y-5">
@@ -300,13 +307,6 @@ export const GameTape = ({ game, loading, pbp, pbpRaw, liveSnap, liveConnected, 
 
   const liveNow = isLive(game.state);
   const periods = Object.keys(game.periods).map(Number).sort((a, b) => a - b);
-  const [kioskOpen, setKioskOpen] = useState(false);
-
-  // NHL official game story — only fetch for finished games.
-  const gameFinished = game.state === 'FINAL' || game.state === 'OFF';
-  const storyPath = gameFinished && game.id ? `v1/wsc/game-story/${game.id}` : null;
-  const { data: storyData } = useNHL(storyPath, 0);
-
   // SSE overlay — when the live stream has emitted a fresh snapshot
   // (<6s old) prefer its score/period/clock so the header updates in
   // ~2s instead of waiting on the 5s polled boxscore. Falls back to
@@ -485,7 +485,7 @@ export const GameTape = ({ game, loading, pbp, pbpRaw, liveSnap, liveConnected, 
           {/* Header uses the same 5-column template as the rows so the
               center axis lines up exactly. Team identity blocks span the
               left two and right two columns respectively. */}
-          <div className="grid grid-cols-[1fr_72px_140px_72px_1fr] items-center gap-4 h-16 px-5 border-b border-white/[0.05] bg-gradient-to-b from-white/[0.015] to-transparent">
+          <div className="grid grid-cols-[1fr_56px_110px_56px_1fr] sm:grid-cols-[1fr_72px_140px_72px_1fr] items-center gap-1 sm:gap-4 h-16 px-3 sm:px-5 border-b border-white/[0.05] bg-gradient-to-b from-white/[0.015] to-transparent">
             <div className="col-span-2 flex items-center justify-end gap-3">
               <div className="text-right">
                 <div className="text-[18px] font-semibold tracking-tight text-[var(--team-accent)] leading-none">{TEAM_ABBR}</div>

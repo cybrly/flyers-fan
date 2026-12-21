@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { cx, OPP_FULL, TEAM_ABBR, fmtDate, fmtDateFull, fmtTime, SEASON_LABEL } from '../config.js';
+import { cx, OPP_FULL, TEAM_ABBR, fmtDate, fmtDateFull, fmtTime, SEASON_LABEL, SEASON_GAMES } from '../config.js';
+import { recordStr, gamesRecord } from '../lib/hockey.js';
 import { Chip, Section, SectionBand, CollapsibleBand, Skeleton } from '../components/primitives.jsx';
 import { GoalDiffBars, FormDots, MiniBar } from '../components/charts.jsx';
 import { FlyersMark, TeamLogo } from '../components/Logo.jsx';
@@ -96,7 +97,7 @@ export const Dashboard = ({ schedule, standings, scoreboard, clubStats, roster, 
   const nextGame = schedule?.nextGame;
   const liveGame = schedule?.liveGame;
   const lastResult = games[0];
-  const pace = us?.gp ? Math.round((us.pts / us.gp) * 82) : null;
+  const pace = us?.gp ? Math.round((us.pts / us.gp) * SEASON_GAMES) : null;
   let ranks = null;
   let narrative = '';
   let raceNarrative = '';
@@ -193,7 +194,7 @@ export const Dashboard = ({ schedule, standings, scoreboard, clubStats, roster, 
       </CollapsibleBand>
 
       {/* ─── BAND · SEASON OVERVIEW ───────────────────────────────────────── */}
-      <CollapsibleBand id="season-overview" label="Season Overview" color="warm" sub={`${SEASON_LABEL} · all 82`}>
+      <CollapsibleBand id="season-overview" label="Season Overview" color="warm" sub={`${SEASON_LABEL} · all ${SEASON_GAMES}`}>
 
       <div className="flex items-center justify-between flex-wrap gap-3">
         <div className="flex items-center gap-2 flex-wrap">
@@ -205,7 +206,7 @@ export const Dashboard = ({ schedule, standings, scoreboard, clubStats, roster, 
           {us?.clinched === 'z' && <Chip tone="amber">● {offseason ? 'Won the Conference' : 'Clinched Conference'}</Chip>}
           {us?.clinched === 'p' && <Chip tone="orange">● {offseason ? 'Made the Playoffs' : 'Playoff Bound'}</Chip>}
           {us?.clinched === 'e' && <Chip tone="red">● {offseason ? 'Missed the Playoffs' : 'Eliminated'}</Chip>}
-          {us && <span className="text-[13px] text-white/45 font-mono">{offseason ? `Final · ${SEASON_LABEL}` : `${us.gp} of 82 games · ${SEASON_LABEL}`}</span>}
+          {us && <span className="text-[13px] text-white/45 font-mono">{offseason ? `Final · ${SEASON_LABEL}` : `${us.gp} of ${SEASON_GAMES} games · ${SEASON_LABEL}`}</span>}
         </div>
         <div className="flex items-center gap-2 text-[12px] font-mono text-white/40">
           <span>good</span><span className="w-2 h-2 bg-emerald-400 rounded-full" />
@@ -223,7 +224,7 @@ export const Dashboard = ({ schedule, standings, scoreboard, clubStats, roster, 
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
         <KPI
           label="Record"
-          value={us ? `${us.w}–${us.l}${us.ot ? `–${us.ot}` : ''}` : '—'}
+          value={us ? recordStr(us) : '—'}
           sub={us ? `${us.gp} GP` : ''}
           sparkData={running.winPctArr}
           tone={recordTone(us)}
@@ -249,7 +250,7 @@ export const Dashboard = ({ schedule, standings, scoreboard, clubStats, roster, 
         />
         <KPI
           label="Last 10"
-          value={games.length ? `${l10Record.w}–${l10Record.l}` : '—'}
+          value={games.length ? recordStr(gamesRecord(l10)) : '—'}
           sub="recent"
           sparkData={l10.map((g) => g.w ? 1 : 0).reverse()}
           tone={games.length ? l10Tone(l10Record.w, l10Record.l) : 'default'}
@@ -260,7 +261,7 @@ export const Dashboard = ({ schedule, standings, scoreboard, clubStats, roster, 
       {/* Secondary stat strip — supporting metrics in a denser row. */}
       <div className="grid grid-cols-3 gap-4">
         <SecondaryStat
-          label="82-game Pace"
+          label={`${SEASON_GAMES}-game Pace`}
           value={pace ?? '—'}
           sub="pts projected"
           tone={pace ? paceTone(pace) : 'default'}
@@ -674,7 +675,7 @@ const SECONDARY_TONE = {
 const SecondaryStat = ({ label, value, sub, tone = 'default' }) => {
   const t = SECONDARY_TONE[tone] || SECONDARY_TONE.default;
   return (
-    <div className={cx('flex items-baseline justify-between gap-3 px-3.5 h-10 rounded-md border', t)}>
+    <div className={cx('flex items-baseline justify-between flex-wrap gap-x-3 px-3.5 py-2 min-h-10 rounded-md border', t)}>
       <span className="text-[10px] font-mono text-white/45 uppercase tracking-wider whitespace-nowrap">{label}</span>
       <div className="flex items-baseline gap-1.5 tabular-nums">
         <span className="text-[16px] font-semibold tracking-tight">{value}</span>
@@ -1049,7 +1050,7 @@ const StandingsPanel = ({ standings }) => {
                 color={t.us ? 'var(--team-primary)' : inPlayoffs ? '#10B981' : outOfPlayoffs ? '#EF4444' : '#666'}
                 h={3}
               />
-              <span className="text-[12px] font-mono tabular-nums text-white/60 shrink-0">{t.w}–{t.l}</span>
+              <span className="text-[12px] font-mono tabular-nums text-white/60 shrink-0">{recordStr(t)}</span>
             </div>
           );
         })}

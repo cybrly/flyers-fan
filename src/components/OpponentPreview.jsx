@@ -15,7 +15,6 @@ const isFinalState = (s) => s === 'OFF' || s === 'FINAL';
 
 export const OpponentPreview = ({ nextGame, standings }) => {
   const opp = nextGame?.opp;
-  if (!opp) return null;
 
   const oppFull = OPP_FULL[opp] || opp;
   const oppRow = standings?.all?.find((t) => t.abbr === opp);
@@ -51,11 +50,14 @@ export const OpponentPreview = ({ nextGame, standings }) => {
         gp: g.gamesPlayed || 0,
         w: g.wins || 0,
         l: g.losses || 0,
-        svPct: g.savePctg,
+        otl: g.overtimeLosses || 0,
+        svPct: g.savePercentage,
         gaa: g.goalsAgainstAverage,
         headshot: g.headshot,
       }));
   }, [oppStatsRaw]);
+
+  if (!opp) return null;
 
   return (
     <Section
@@ -136,7 +138,7 @@ export const OpponentPreview = ({ nextGame, standings }) => {
             <div className="space-y-1.5">
               {oppScorers.map((p) => (
                 <div key={p.id} className="flex items-center gap-2.5 px-2 py-1.5 rounded-md hover:bg-white/[0.02]">
-                  <Headshot playerId={p.id} size={24} />
+                  <Headshot src={p.headshot} size={24} />
                   <span className="text-[12px] text-white/80 flex-1 truncate">
                     {p.id ? <PlayerLink playerId={p.id}>{p.name}</PlayerLink> : p.name}
                   </span>
@@ -156,11 +158,11 @@ export const OpponentPreview = ({ nextGame, standings }) => {
             <div className="space-y-2">
               {oppGoalies.map((g) => (
                 <div key={g.id} className="flex items-center gap-3 px-2 py-2 rounded-md bg-white/[0.015] border border-white/[0.05]">
-                  <Headshot playerId={g.id} size={32} />
+                  <Headshot src={g.headshot} size={32} />
                   <div className="flex-1 min-w-0">
                     <div className="text-[12px] text-white/80 truncate">{g.name}</div>
                     <div className="text-[10px] font-mono text-white/40 mt-0.5">
-                      {g.gp} GP · {g.w}–{g.l}
+                      {g.gp} GP · {g.w}–{g.l}–{g.otl}
                     </div>
                   </div>
                   <div className="text-right">

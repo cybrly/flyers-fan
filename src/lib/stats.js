@@ -238,8 +238,8 @@ export function rollingPointsPct(games, windowSize) {
  * NHL tiebreaker order (2024–25 rules):
  * 1. Points (higher is better)
  * 2. Fewer games played (more efficient point accumulation)
- * 3. Regulation + OT wins (ROW) (higher is better)
- * 4. Regulation wins (RW) (higher is better)
+ * 3. Regulation wins (RW) (higher is better)
+ * 4. Regulation + OT wins (ROW) (higher is better)
  * 5. Total wins (higher is better)
  * 6. Points earned in head-to-head (not available without H2H schedule data)
  * 7. Goal differential (higher is better)
@@ -253,10 +253,10 @@ export function tiebreaker(a, b) {
   if (a.pts !== b.pts) return b.pts - a.pts;
   // 2. Fewer GP (ascending — more points in fewer games is better)
   if (a.gp !== b.gp) return a.gp - b.gp;
-  // 3. ROW (descending)
-  if ((a.row ?? 0) !== (b.row ?? 0)) return (b.row ?? 0) - (a.row ?? 0);
-  // 4. Regulation wins (descending)
+  // 3. Regulation wins (descending)
   if ((a.rw ?? 0) !== (b.rw ?? 0)) return (b.rw ?? 0) - (a.rw ?? 0);
+  // 4. ROW (descending)
+  if ((a.row ?? 0) !== (b.row ?? 0)) return (b.row ?? 0) - (a.row ?? 0);
   // 5. Total wins (descending)
   if (a.w !== b.w) return b.w - a.w;
   // 6. Goal differential (descending)
@@ -273,8 +273,8 @@ export function tiebreaker(a, b) {
 export function tiebreakReason(a, b) {
   if (a.pts !== b.pts) return null; // not tied
   if (a.gp !== b.gp) return `Fewer GP (${Math.min(a.gp, b.gp)} vs ${Math.max(a.gp, b.gp)})`;
-  if ((a.row ?? 0) !== (b.row ?? 0)) return `ROW (${a.row ?? 0} vs ${b.row ?? 0})`;
   if ((a.rw ?? 0) !== (b.rw ?? 0)) return `Regulation wins (${a.rw ?? 0} vs ${b.rw ?? 0})`;
+  if ((a.row ?? 0) !== (b.row ?? 0)) return `ROW (${a.row ?? 0} vs ${b.row ?? 0})`;
   if (a.w !== b.w) return `Total wins (${a.w} vs ${b.w})`;
   if ((a.diff ?? 0) !== (b.diff ?? 0)) return `Goal diff (${a.diff > 0 ? '+' : ''}${a.diff} vs ${b.diff > 0 ? '+' : ''}${b.diff})`;
   return 'Identical record';

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ChevronRight, ChevronLeft, Flame, RefreshCw, X } from 'lucide-react';
 import { cx, fmtRelative, connStatus, SEASON_LABEL } from '../config.js';
+import { recordStr } from '../lib/hockey.js';
 import { Kbd, Chip, Label, Skeleton } from './primitives.jsx';
 import { FlyersMark, TeamLogo } from './Logo.jsx';
 import { NAV_ITEMS, NAV_GROUPS } from './nav.js';
@@ -214,7 +215,7 @@ export const Sidebar = ({ page, setPage, team, liveGame, metro, roster, lastFetc
                   t.us ? 'text-white' : 'text-white/70'
                 )}>{t.abbr}</span>
                 <span className="flex-1 text-right text-[10px] font-mono tabular-nums text-white/40">
-                  {t.w}–{t.l}
+                  {recordStr(t)}
                 </span>
               </div>
             )) : (
@@ -377,7 +378,7 @@ const SidebarTeamSelector = ({ team }) => {
             ))}
           </select>
           <div className="text-[10px] text-white/40 font-mono">
-            {team ? `${team.w}–${team.l} · ${team.division || 'Metro'} #${team.divRank}` : <span className="text-white/30">loading…</span>}
+            {team ? `${recordStr(team)} · ${team.division || 'Metro'} #${team.divRank}` : <span className="text-white/30">loading…</span>}
           </div>
         </div>
         <ChevronRight size={12} className="text-white/30 shrink-0" />

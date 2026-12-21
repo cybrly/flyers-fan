@@ -2,8 +2,8 @@
 // for the Dashboard hero, GameTape post-game recap, and weekly digests.
 // Template-based — no LLM calls, just data-driven sentence construction.
 
-import { TEAM_ABBR, OPP_FULL, fmtDate } from '../config.js';
-import { pct } from './hockey.js';
+import { TEAM_ABBR, OPP_FULL, SEASON_GAMES } from '../config.js';
+import { playoffPicture } from './hockey.js';
 
 const teamShort = () => { const full = OPP_FULL[TEAM_ABBR] || TEAM_ABBR; return full.split(' ').pop() || TEAM_ABBR; };
 
@@ -144,21 +144,24 @@ export function postGameRecap({ game, topScorer, xg }) {
 export function playoffRaceNarrative(us, east) {
   if (!us || !east?.length) return '';
 
-  const playoffLine = east.filter((t) => t.confRank <= 8);
-  const lastIn = playoffLine[playoffLine.length - 1];
-  const firstOut = east.find((t) => t.confRank === 9);
+  const picture = playoffPicture(us, east);
+  if (!picture) return '';
+  const { isIn, target, gap } = picture;
 
-  if (us.confRank <= 8) {
-    const cushion = firstOut ? us.pts - firstOut.pts : 0;
-    if (cushion > 6) return `${TEAM_ABBR} has a comfortable ${plural(cushion, 'point')} cushion over the playoff cutline.`;
-    if (cushion > 0) return `${TEAM_ABBR} sits ${plural(cushion, 'point')} above the cutline — not safe yet.`;
+  if (isIn) {
+    if (gap > 6) return `${TEAM_ABBR} has a comfortable ${gap}-point cushion over the playoff cutline.`;
+    if (gap > 0) return `${TEAM_ABBR} sits ${plural(gap, 'point')} above the cutline — not safe yet.`;
     return `${TEAM_ABBR} is on the bubble, level with the cutline team on points.`;
-  } else {
-    const deficit = lastIn ? lastIn.pts - us.pts : 0;
-    if (deficit <= 3) return `${TEAM_ABBR} is ${plural(deficit, 'point')} out — still very much alive.`;
-    if (deficit <= 8) return `${TEAM_ABBR} trails by ${deficit} points — a tough climb, but not impossible with games in hand.`;
-    return `${TEAM_ABBR} is ${deficit} points out of a playoff spot. The math is getting grim.`;
   }
+  if (gap === 0) return `${TEAM_ABBR} is level on points with the cutline but on the wrong side of the tiebreaker.`;
+  if (gap <= 3) return `${TEAM_ABBR} is ${plural(gap, 'point')} out — still very much alive.`;
+  if (gap <= 8) {
+    // Only claim games in hand when there actually are some.
+    const inHand = target ? target.gp - us.gp : 0;
+    const tail = inHand > 0 ? ` with ${plural(inHand, 'game')} in hand` : '';
+    return `${TEAM_ABBR} trails by ${gap} points — a tough climb, but not impossible${tail}.`;
+  }
+  return `${TEAM_ABBR} is ${gap} points out of a playoff spot. The math is getting grim.`;
 }
 
 /* ═══════════════════════════════════════════════════════════════
@@ -175,7 +178,7 @@ export function playerNarrative(player, context = 'season') {
   if (!player) return '';
   const ppg = player.gp > 0 ? (player.points / player.gp).toFixed(2) : '0.00';
   const pace = context === 'season' && player.gp > 20
-    ? ` On pace for ${Math.round((player.points / player.gp) * 82)} points over 82 games.`
+    ? ` On pace for ${Math.round((player.points / player.gp) * SEASON_GAMES)} points over ${SEASON_GAMES} games.`
     : '';
   return `${player.fullName}: ${player.goals}G, ${player.assists}A (${player.points}P in ${player.gp} GP, ${ppg} P/G).${pace}`;
 }

@@ -77,7 +77,8 @@ export function adaptStandings(raw) {
     const place = t.placeName?.default || '';
     const common = t.teamCommonName?.default || '';
     const fallback = t.teamName?.default || '';
-    const teamStr = `${place} ${common}`.trim() || fallback || t.teamAbbrev?.default || '—';
+    // placeName is "NY Rangers" for the New York clubs, so prefer the full name.
+    const teamStr = fallback || `${place} ${common}`.trim() || t.teamAbbrev?.default || '—';
     return {
     team: teamStr,
     abbr: t.teamAbbrev?.default,
@@ -87,6 +88,8 @@ export function adaptStandings(raw) {
     gp: t.gamesPlayed,
     pts: t.points,
     pct: t.pointPctg,
+    rw: t.regulationWins,
+    row: t.regulationPlusOtWins,
     gf: t.goalFor,
     ga: t.goalAgainst,
     diff: t.goalDifferential,
@@ -412,6 +415,10 @@ export function adaptPlayByPlay(raw) {
       summary,
       sortOrder: p.sortOrder,
       shotType: det.shotType || null,
+      // Raw rink coordinates for the xG model. It measures to the nearest net,
+      // so drop shots from the shooter's own zone rather than misread them.
+      x: det.zoneCode === 'D' ? null : det.xCoord ?? null,
+      y: det.zoneCode === 'D' ? null : det.yCoord ?? null,
       distance: sq?.distance ?? null,
       angle: sq?.angle ?? null,
       danger: sq?.danger ?? null,
@@ -467,12 +474,14 @@ export function adaptBracket(raw) {
         abbr: top.abbrev,
         name: top.commonName?.default || top.abbrev,
         rank: s.topSeedRankAbbrev,
+        seed: s.topSeedRank,
         wins: s.topSeedWins ?? 0,
       },
       bottom: {
         abbr: bot.abbrev,
         name: bot.commonName?.default || bot.abbrev,
         rank: s.bottomSeedRankAbbrev,
+        seed: s.bottomSeedRank,
         wins: s.bottomSeedWins ?? 0,
       },
       winningTeamId: s.winningTeamId,

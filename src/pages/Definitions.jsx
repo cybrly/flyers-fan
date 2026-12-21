@@ -72,8 +72,8 @@ const CATEGORIES = [
     title: 'Team & Standings',
     color: 'amber',
     items: [
-      { term: 'Games Played',  abbr: 'GP',    desc: 'Games the team has played in the regular season so far. The schedule is 82.', where: 'Standings · Dashboard' },
-      { term: 'Record',        abbr: 'W–L–OT', desc: 'Wins, regulation/OT losses, and overtime/shootout losses. Each W = 2 points, each OT loss = 1 point, regulation L = 0.', where: 'Dashboard · Standings · Hero' },
+      { term: 'Games Played',  abbr: 'GP',    desc: 'Games the team has played in the regular season so far. The schedule is 84 games as of 2026–27 (82 before that).', where: 'Standings · Dashboard' },
+      { term: 'Record',        abbr: 'W–L–OT', desc: 'Wins, regulation losses, and overtime/shootout losses. Each W = 2 points, each OT loss = 1 point, regulation L = 0.', where: 'Dashboard · Standings · Hero' },
       { term: 'Points',        abbr: 'PTS',   desc: 'Total standings points. The number that actually decides who makes the playoffs.', where: 'Dashboard · Standings' },
       { term: 'Points %',      abbr: 'P%',    desc: 'Points earned divided by max possible (GP × 2). Better than raw points when teams have played different numbers of games.', where: 'Standings · Dashboard' },
       { term: 'Goals For',     abbr: 'GF',    desc: 'Total goals the team has scored.', where: 'Standings · Dashboard' },

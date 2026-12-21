@@ -242,10 +242,9 @@ export const TeamEdgePanel = () => {
           )}
           {edge.shotDifferential && (
             <EdgeTile
-              label="SOG Diff %"
+              label="SOG Diff / Game"
               value={edge.shotDifferential.sogDiff != null ? `${edge.shotDifferential.sogDiff >= 0 ? '+' : ''}${edge.shotDifferential.sogDiff}` : null}
-              unit="%"
-              sub={edge.shotDifferential.shotAttemptDiff != null ? `attempt diff ${edge.shotDifferential.shotAttemptDiff >= 0 ? '+' : ''}${edge.shotDifferential.shotAttemptDiff}%` : undefined}
+              sub={edge.shotDifferential.shotAttemptDiff != null ? `attempt diff ${edge.shotDifferential.shotAttemptDiff >= 0 ? '+' : ''}${edge.shotDifferential.shotAttemptDiff} / game` : undefined}
               tone={edge.shotDifferential.sogDiff >= 0 ? 'green' : undefined}
             />
           )}
@@ -332,12 +331,12 @@ export const GoalieEdgePanel = ({ playerId, gameType = 2 }) => {
 
   return (
     <Section
-      title="NHL Edge · Goalie Tracking"
+      title={`NHL Edge · ${edge.player.name || 'Goalie Tracking'}`}
       action={<Chip tone="orange">NHL EDGE</Chip>}
     >
       <div className="p-4 space-y-4">
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <EdgeTile label="Games Above .900" value={edge.gamesAbove900} sub={edge.gamesAbove900Pct != null ? `${edge.gamesAbove900Pct}% of starts` : undefined} tone="green" />
+          <EdgeTile label="Games Above .900" value={edge.gamesAbove900Pct} unit="%" sub="share of games" tone="green" />
           <EdgeTile label="Goal Diff / 60" value={edge.goalDiffPer60?.toFixed(2)} tone={edge.goalDiffPer60 > 0 ? 'green' : undefined} />
           <EdgeTile label="Avg Goal Support" value={edge.goalSupportAvg?.toFixed(2)} sub="goals per game from team" />
           <EdgeTile label="Point %" value={edge.pointPct} unit="%" tone="orange" />

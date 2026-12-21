@@ -93,7 +93,7 @@ const GoalieRow = ({ goalie, seasonStr }) => {
               {goalie.name || '—'}
             </PlayerLink>
             <div className="text-[10px] font-mono text-white/40 mt-0.5">
-              #{goalie.num || '?'} · {goalie.gp} GP · {goalie.w}-{goalie.l}-{goalie.otl}
+              {goalie.num != null ? `#${goalie.num} · ` : ''}{goalie.gp} GP · {goalie.w}-{goalie.l}-{goalie.otl}
             </div>
             <div className="grid grid-cols-4 gap-3 mt-2 text-[11px] font-mono tabular-nums">
               <div>
@@ -266,8 +266,10 @@ const LeaderboardColumn = ({ title, sub, list, accent, formatVal, valueLabel, lo
   );
 };
 
-export const Goalies = ({ clubStats, schedule, goalieLeaders }) => {
-  const goalies = clubStats?.goalies || [];
+export const Goalies = ({ clubStats, roster, schedule, goalieLeaders }) => {
+  // club-stats has no sweater numbers; take them from the roster.
+  const nums = new Map((roster?.goalies || []).map((g) => [g.id, g.num]));
+  const goalies = (clubStats?.goalies || []).map((g) => ({ ...g, num: g.num ?? nums.get(g.id) }));
   const seasonStr = useMemo(() => SEASON_FROM_DATE(schedule?.games?.[0]?.date), [schedule]);
 
   // Goalie-stats-leaders endpoint returns 'savePctg', 'goalsAgainstAverage',

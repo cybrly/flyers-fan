@@ -40,7 +40,7 @@ export function MomentumChart({ events, isHome, mode: initialMode, periods = 3 }
       const state = parseStrengthState(e.situationCode, isHome);
 
       if (mode === 'xg') {
-        const xg = computeXG({ x: e.xCoord ?? 0, y: e.yCoord ?? 0, shotType: e.shotType, emptyNet: e.emptyNet, isRebound: e.isRebound, isRush: e.isRush });
+        const xg = computeXG({ x: e.x, y: e.y, shotType: e.shotType, emptyNet: e.emptyNet, isRebound: e.isRebound, isRush: e.isRush });
         cumDiff += e.us ? xg : -xg;
       } else {
         cumDiff += e.us ? 1 : -1;

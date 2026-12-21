@@ -139,3 +139,58 @@ export function scheduleLooksOffseason(schedule, now = Date.now()) {
   if (last.gameType === 3 && last.w) return false; // won last playoff game, awaiting next round
   return isStaleAsOf(last.startUTC, now);
 }
+
+// "W–L–OTL" for a standings row ({ w, l, ot }). NHL records always carry the
+// overtime/shootout-loss column; dropping it understates games played.
+export const recordStr = (t) => (t ? `${t.w}–${t.l}–${t.ot || 0}` : '—');
+
+// "W–L–OTL" for a list of finished schedule games.
+export function gamesRecord(games) {
+  let w = 0, l = 0, otl = 0;
+  for (const g of games || []) {
+    if (g.w) w += 1;
+    // Playoff overtime losses are plain losses.
+    else if (g.gameType !== 3 && wentExtra(g)) otl += 1;
+    else l += 1;
+  }
+  return { w, l, ot: otl };
+}
+
+// Regular-season length. The NHL moved from 82 to 84 games in 2026–27.
+export const seasonGames = (seasonId) => (Number(String(seasonId).slice(0, 4)) >= 2026 ? 84 : 82);
+
+// Points gap to the division leader. Hockey standings are tracked in points,
+// not games: a 21-point gap is 10.5 games.
+export function pointsBehindLeader(us, all) {
+  if (!us || !all?.length) return null;
+  const leader = all.find((t) => t.division === us.division && t.divRank === 1);
+  return leader ? leader.pts - us.pts : null;
+}
+
+// Where a team stands against the real NHL cutline: top 3 in each division
+// plus two wild cards per conference — not simply the top 8 by points.
+// `conf` is every standings row in the team's conference.
+export function playoffPicture(us, conf) {
+  if (!us || !conf?.length) return null;
+  const inTop3 = (t) => t.divRank <= 3;
+  const pool = conf.filter((t) => !inTop3(t)).sort((a, b) => a.confRank - b.confRank);
+  const [wc1 = null, wc2 = null, firstOut = null] = pool;
+  const isIn = inTop3(us) || us.abbr === wc1?.abbr || us.abbr === wc2?.abbr;
+  const divThird = conf.find((t) => t.division === us.division && t.divRank === 3) || null;
+  // Outside: chase whichever spot is closest. Inside: watch the first team out.
+  const target = isIn
+    ? firstOut
+    : [wc2, divThird].filter(Boolean).sort((a, b) => a.pts - b.pts)[0] || null;
+  const gap = target ? Math.abs(us.pts - target.pts) : 0;
+  return { isIn, inDivisionTop3: inTop3(us), wc1, wc2, firstOut, target, gap };
+}
+
+// Team that took a shot attempt. The feed has credited blocked shots to both
+// the blocking and the shooting team over the years, so trust the shooter's
+// roster entry and only fall back to the event owner.
+export function shotTeamId(play, rosterSpots) {
+  const det = play?.details || {};
+  const shooterId = det.scoringPlayerId ?? det.shootingPlayerId;
+  const spot = shooterId != null && (rosterSpots || []).find((r) => r.playerId === shooterId);
+  return spot?.teamId ?? det.eventOwnerTeamId;
+}

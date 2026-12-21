@@ -94,9 +94,9 @@ export function adaptTeamEdge(raw) {
         : null,
     },
     skatingSpeed: {
-      top: imperial(raw.skatingSpeedDetails?.topSkatingSpeed),
-      topPlayer: raw.skatingSpeedDetails?.topSkatingSpeed?.overlay?.player
-        ? `${raw.skatingSpeedDetails.topSkatingSpeed.overlay.player.firstName?.default || ''} ${raw.skatingSpeedDetails.topSkatingSpeed.overlay.player.lastName?.default || ''}`.trim()
+      top: imperial(raw.skatingSpeedDetails?.maxSkatingSpeed),
+      topPlayer: raw.skatingSpeedDetails?.maxSkatingSpeed?.overlay?.player
+        ? `${raw.skatingSpeedDetails.maxSkatingSpeed.overlay.player.firstName?.default || ''} ${raw.skatingSpeedDetails.maxSkatingSpeed.overlay.player.lastName?.default || ''}`.trim()
         : null,
     },
     skatingDistance: raw.skatingDistanceDetails ? {
@@ -121,9 +121,10 @@ export function adaptTeamEdge(raw) {
       acc[t.locationCode] = { sog: t.sog, goals: t.goals, pct: t.shootingPctg != null ? +(t.shootingPctg * 100).toFixed(1) : null };
       return acc;
     }, {}),
+    // Per-game differentials (shots, not percentages).
     shotDifferential: raw.shotDifferential ? {
-      shotAttemptDiff: raw.shotDifferential.shotAttemptDifferential != null ? +(raw.shotDifferential.shotAttemptDifferential * 100).toFixed(1) : null,
-      sogDiff: raw.shotDifferential.sogDifferential != null ? +(raw.shotDifferential.sogDifferential * 100).toFixed(1) : null,
+      shotAttemptDiff: raw.shotDifferential.shotAttemptDifferential != null ? +raw.shotDifferential.shotAttemptDifferential.toFixed(1) : null,
+      sogDiff: raw.shotDifferential.sogDifferential != null ? +raw.shotDifferential.sogDifferential.toFixed(1) : null,
     } : null,
   };
 }
@@ -135,6 +136,8 @@ export function adaptTeamEdge(raw) {
 /**
  * Adapt /v1/edge/goalie-detail/{id}/{season}/{gameType} response.
  */
+const GOALIE_ZONE_LABEL = { all: 'All shots', high: 'High danger', mid: 'Mid-range', long: 'Long range' };
+
 export function adaptGoalieEdge(raw) {
   if (!raw) return null;
 
@@ -146,15 +149,14 @@ export function adaptGoalieEdge(raw) {
       number: raw.player?.sweaterNumber,
       team: raw.player?.team?.abbrev,
     },
-    gaa: raw.goalsAgainstAverage ?? null,
-    gamesAbove900: raw.gamesAbove900 ?? null,
-    gamesAbove900Pct: raw.gamesAbove900Pctg != null ? Math.round(raw.gamesAbove900Pctg * 100) : null,
-    goalDiffPer60: raw.goalDifferentialPer60 ?? null,
-    goalSupportAvg: raw.avgGoalSupport ?? null,
-    pointPct: raw.pointPctg != null ? Math.round(raw.pointPctg * 100) : null,
-    shotLocationSummary: (raw.sogSummary || raw.shotLocationSummary || []).map((s) => ({
-      zone: s.label?.default || s.label || '—',
-      sa: s.shotsAgainst ?? 0,
+    gaa: raw.stats?.goalsAgainstAvg?.value ?? null,
+    gamesAbove900Pct: raw.stats?.gamesAbove900?.value != null ? Math.round(raw.stats.gamesAbove900.value * 100) : null,
+    goalDiffPer60: raw.stats?.goalDifferentialPer60?.value ?? null,
+    goalSupportAvg: raw.stats?.goalSupportAvg?.value ?? null,
+    pointPct: raw.stats?.pointPctg?.value != null ? Math.round(raw.stats.pointPctg.value * 100) : null,
+    shotLocationSummary: (raw.shotLocationSummary || []).map((s) => ({
+      zone: GOALIE_ZONE_LABEL[s.locationCode] || s.locationCode || '—',
+      sa: (s.saves ?? 0) + (s.goalsAgainst ?? 0),
       saves: s.saves ?? 0,
       ga: s.goalsAgainst ?? 0,
       svPct: s.savePctg != null ? +(s.savePctg * 100).toFixed(1) : null,

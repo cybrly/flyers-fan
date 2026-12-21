@@ -12,7 +12,7 @@ import { PlayerLink } from '../components/PlayerLink.jsx';
 import { SeriesTracker } from '../components/SeriesTracker.jsx';
 import { HeadToHead } from '../components/HeadToHead.jsx';
 import { LeagueLeaders } from '../components/LeagueLeaders.jsx';
-import { ThreeStarsPanel, AwardWatchPanel, RecordsTrackerPanel } from '../components/EngagementPanels.jsx';
+import { ThreeStarsPanel, RecordsTrackerPanel } from '../components/EngagementPanels.jsx';
 import { InjuryWatch } from '../components/InjuryWatch.jsx';
 import { SpecialTeams } from '../components/SpecialTeams.jsx';
 import { FaceoffSpecialists } from '../components/FaceoffSpecialists.jsx';
@@ -444,7 +444,7 @@ export const Dashboard = ({ schedule, standings, scoreboard, clubStats, roster, 
       {/* ─── BAND · OFFENSE & SCORING ─────────────────────────────────────── */}
       <CollapsibleBand id="offense" label="Offense & Scoring" color="orange" sub="rate · top scorers · goals" defaultCollapsed>
 
-      <ScoringPanel games={games} us={us} />
+      <ScoringPanel games={(schedule?.games || []).filter((g) => g.gameType === 2)} us={us} />
 
       <SpecialTeams clubStats={clubStats} ranks={ranks} />
 
@@ -544,8 +544,6 @@ export const Dashboard = ({ schedule, standings, scoreboard, clubStats, roster, 
       <InjuryWatch lastGame={lastGame} />
 
       <RecordsTrackerPanel clubStats={clubStats} />
-
-      <AwardWatchPanel />
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         <YoungGunsPanel roster={roster} clubStats={clubStats} />
@@ -1195,8 +1193,8 @@ const ScoringPanel = ({ games, us }) => {
   const gpa = (ga / games.length).toFixed(2);
   const shutoutsFor = games.filter((g) => g.them === 0).length;
   const shutoutsAg  = games.filter((g) => g.us === 0).length;
-  const blowouts    = games.filter((g) => Math.abs(g.us - g.them) >= 3).length;
-  const comebacks   = games.filter((g) => g.w && g.them >= 3).length;
+  const bigWins     = games.filter((g) => g.us - g.them >= 3).length;
+  const bigLosses   = games.filter((g) => g.them - g.us >= 3).length;
 
   const tiles = [
     { l: 'GF / Game',      v: gpf,                                       color: '#10B981' },
@@ -1205,8 +1203,8 @@ const ScoringPanel = ({ games, us }) => {
     { l: 'Points %',       v: us ? `${(us.pct * 100).toFixed(1)}%` : '—',  color: us ? (us.pct >= 0.6 ? '#10B981' : us.pct >= 0.5 ? 'var(--team-primary)' : us.pct >= 0.4 ? '#F59E0B' : '#EF4444') : '#888' },
     { l: 'Shutouts For',   v: shutoutsFor,                               color: '#10B981' },
     { l: 'Shutouts Ag.',   v: shutoutsAg,                                color: '#EF4444' },
-    { l: '3+ Goal Wins',   v: blowouts,                                  color: 'var(--team-accent)' },
-    { l: 'Comebacks',      v: comebacks, sub: 'won down 3+',             color: '#A78BFA' },
+    { l: '3+ Goal Wins',   v: bigWins,                                   color: 'var(--team-accent)' },
+    { l: '3+ Goal Losses', v: bigLosses,                                 color: '#EF4444' },
   ];
   return (
     <Section title="Scoring & Rate Stats" action={<span className="text-[10px] font-mono text-white/40">season</span>}>

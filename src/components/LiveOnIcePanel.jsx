@@ -282,7 +282,7 @@ const MatchupSide = ({ skaters, label, logo, accent, abbr, side }) => (
       <div className="relative space-y-1.5">
         {skaters.map((p) => (
           <div key={p.id} className="flex items-center gap-2 px-2 py-1 rounded bg-white/[0.02] border border-white/[0.04]">
-            <Headshot playerId={p.id} num={p.num} size={28} />
+            <Headshot playerId={p.id} teamAbbrev={abbr} num={p.num} size={28} />
             <div className="min-w-0 flex-1">
               <div className="flex items-center gap-1.5 min-w-0">
                 <span className="text-[10px] font-mono text-white/35 tabular-nums shrink-0">#{p.num}</span>

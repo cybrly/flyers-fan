@@ -147,7 +147,6 @@ export const TEAM_CAPTAINS = {
   WPG: '8476392', // Adam Lowry
   DAL: '8473994', // Jamie Benn
   MIN: '8474716', // Jared Spurgeon
-  COL: '8476454', // Gabriel Landeskog
   VAN: null, // vacant
   SEA: '8474586', // Jordan Eberle
   CGY: '8474150', // Mikael Backlund

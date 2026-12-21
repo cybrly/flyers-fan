@@ -4,7 +4,7 @@
 import React, { useMemo, useId } from 'react';
 import { cx, TEAM_ABBR } from '../config.js';
 import { Section, Label, Chip } from './primitives.jsx';
-import { cumulativeXG, tagShotContext, sumXG, computeXG } from '../lib/xg.js';
+import { cumulativeXG } from '../lib/xg.js';
 
 /**
  * XGSummary — compact xG comparison bar (inline, no chart).
@@ -13,7 +13,7 @@ export function XGSummary({ events, isHome }) {
   const xg = useMemo(() => {
     if (!events?.length) return null;
     const chrono = [...events].reverse();
-    const tagged = tagShotContext(chrono);
+    const tagged = chrono;
     return cumulativeXG(tagged, TEAM_ABBR);
   }, [events]);
 
@@ -55,7 +55,7 @@ export function XGChart({ events, oppAbbr = 'OPP', actualGoalsUs, actualGoalsThe
   const { usLine, themLine, totalUs, totalThem } = useMemo(() => {
     if (!events?.length) return { usLine: [], themLine: [], totalUs: 0, totalThem: 0 };
     const chrono = [...events].reverse();
-    const tagged = tagShotContext(chrono);
+    const tagged = chrono;
     const result = cumulativeXG(tagged, TEAM_ABBR);
 
     const toLine = (arr) => arr.map((e) => {

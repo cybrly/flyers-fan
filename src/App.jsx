@@ -331,7 +331,15 @@ export default function App() {
   const roster = useMemo(() => adaptRoster(rosterRaw.data), [rosterRaw.data]);
   const clubStatsPath = (page === 'roster' || page === 'dashboard' || page === 'goalies') ? `v1/club-stats/${TEAM_ABBR}/now` : null;
   const clubStatsRaw = useNHL(clubStatsPath, POLL.standings);
-  const clubStats = useMemo(() => adaptClubStats(clubStatsRaw.data), [clubStatsRaw.data]);
+  const clubStats = useMemo(() => {
+    const stats = adaptClubStats(clubStatsRaw.data);
+    if (!stats) return stats;
+    // club-stats has no sweater numbers; fill them in from the roster.
+    const all = [...(roster?.forwards || []), ...(roster?.defense || []), ...(roster?.goalies || [])];
+    const nums = new Map(all.map((p) => [p.id, p.num]));
+    const withNum = (p) => ({ ...p, num: p.num ?? nums.get(p.id) });
+    return { skaters: stats.skaters.map(withNum), goalies: stats.goalies.map(withNum) };
+  }, [clubStatsRaw.data, roster]);
 
   // League leaders — split across multiple categories so we paginate each
   // and merge. Pulled on Dashboard only. Updates slowly, so the standings
@@ -581,7 +589,7 @@ export default function App() {
                 {page === 'coaches'   && <Coaches />}
                 {page === 'draft'     && <Draft rankings={draftRankings} loading={drNAS.loading} />}
                 {page === 'records'   && <Records />}
-                {page === 'goalies'   && <Goalies clubStats={clubStats} roster={roster} schedule={schedule} goalieLeaders={goalieLeaders} />}
+                {page === 'goalies'   && <Goalies clubStats={clubStats} schedule={schedule} goalieLeaders={goalieLeaders} />}
                 {page === 'forecast'  && <Forecast standings={standings} />}
                 {page === 'analytics' && <TeamAssessment key={TEAM_ABBR} />}
                 {page === 'definitions' && <Definitions />}

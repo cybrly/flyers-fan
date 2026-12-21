@@ -1,3 +1,4 @@
+import { playXG } from './lib/xg.js';
 import { TEAM_ABBR, isLive, isFinal, isFuture, fmtDate, fmtDateFull } from './config.js';
 
 // schedule → array of games (newest first), Flyers perspective
@@ -227,7 +228,7 @@ export function adaptGame(boxscore, rightRail, landing) {
   // The right-rail payload nests these under `gameInfo`; each entry is a
   // localized name struct ({ default: 'Name' }) which we flatten to strings.
   const gi = rightRail?.gameInfo || {};
-  const flatten = (n) => (typeof n === 'string' ? n : n?.default || '');
+  const flatten = (n) => (typeof n === 'string' ? n : n?.fullName?.default || n?.default || '');
   const officials = {
     referees: (gi.referees || []).map(flatten).filter(Boolean),
     linesmen: (gi.linesmen || []).map(flatten).filter(Boolean),
@@ -419,6 +420,7 @@ export function adaptPlayByPlay(raw) {
       // so drop shots from the shooter's own zone rather than misread them.
       x: det.zoneCode === 'D' ? null : det.xCoord ?? null,
       y: det.zoneCode === 'D' ? null : det.yCoord ?? null,
+      xg: playXG(p),
       distance: sq?.distance ?? null,
       angle: sq?.angle ?? null,
       danger: sq?.danger ?? null,
@@ -474,14 +476,12 @@ export function adaptBracket(raw) {
         abbr: top.abbrev,
         name: top.commonName?.default || top.abbrev,
         rank: s.topSeedRankAbbrev,
-        seed: s.topSeedRank,
         wins: s.topSeedWins ?? 0,
       },
       bottom: {
         abbr: bot.abbrev,
         name: bot.commonName?.default || bot.abbrev,
         rank: s.bottomSeedRankAbbrev,
-        seed: s.bottomSeedRank,
         wins: s.bottomSeedWins ?? 0,
       },
       winningTeamId: s.winningTeamId,

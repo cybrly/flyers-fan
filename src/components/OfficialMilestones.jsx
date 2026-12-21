@@ -35,22 +35,23 @@ function useMilestones(type) {
   return { data, error, loading };
 }
 
-// Normalize a single milestone entry from the API response. The NHL
-// milestones endpoint returns objects with properties like:
-//   { playerId, firstName, lastName, teamAbbrev, headshot,
-//     milestoneStatName, currentStatValue, milestoneValue, ... }
+// Which counter on the row each milestone type refers to.
+const MILESTONE_FIELD = {
+  'Goals': 'goals', 'Assists': 'assists', 'Points': 'points',
+  'Games Played': 'gamesPlayed', 'Wins': 'wins', 'Shutouts': 'so',
+};
+
 function normalizeMilestone(m) {
+  const current = m[MILESTONE_FIELD[m.milestone]];
+  const target = m.milestoneAmount;
   return {
-    id: m.playerId ?? m.id,
-    name: [m.firstName?.default ?? m.firstName, m.lastName?.default ?? m.lastName]
-      .filter(Boolean).join(' ') || '—',
-    team: m.teamAbbrevs ?? m.teamAbbrev ?? m.team ?? '',
-    headshot: m.headshot ?? null,
-    num: m.sweaterNumber ?? null,
-    stat: m.milestoneStatName ?? m.statName ?? m.description ?? '—',
-    current: m.currentStatValue ?? m.currentValue ?? 0,
-    target: m.milestoneValue ?? m.targetValue ?? 0,
-    away: (m.milestoneValue ?? m.targetValue ?? 0) - (m.currentStatValue ?? m.currentValue ?? 0),
+    id: m.playerId,
+    name: m.playerFullName || '—',
+    team: m.teamAbbrev || '',
+    stat: `${m.gameTypeId === 3 ? 'playoff' : 'career'} ${(m.milestone || '').toLowerCase()}`,
+    current,
+    target,
+    away: current != null && target != null ? target - current : 0,
   };
 }
 
@@ -125,7 +126,7 @@ export const OfficialMilestones = () => {
                 }`}
               >
                 <span className="flex items-center gap-2 min-w-0">
-                  <Headshot src={m.headshot} num={m.num} size={20} />
+                  <Headshot playerId={m.id} teamAbbrev={m.team} size={20} />
                   <PlayerLink playerId={m.id}>
                     <span className={`text-[13px] truncate ${isPhi ? 'text-[var(--team-accent)]' : ''}`}>{m.name}</span>
                   </PlayerLink>

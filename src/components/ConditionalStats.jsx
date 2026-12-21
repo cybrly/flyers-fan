@@ -70,7 +70,7 @@ const PlayerSplits = ({ player, games }) => {
           <PlayerLink playerId={player.id} className="text-[13px] font-medium text-white/90 hover:text-white truncate">
             {player.name}
           </PlayerLink>
-          <span className="text-[10px] font-mono text-white/35">#{player.num} · {player.pos}</span>
+          <span className="text-[10px] font-mono text-white/35">{player.num != null ? `#${player.num}` : ''} · {player.pos}</span>
           <span className="text-[10px] font-mono text-[var(--team-accent)] tabular-nums ml-auto sm:ml-0">{player.pts} pts</span>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-2">

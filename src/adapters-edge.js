@@ -6,6 +6,8 @@
 // PHI team ID for Edge endpoints (team IDs differ from abbreviations).
 export const PHI_TEAM_ID = 4;
 
+const ZONE_LABEL = { all: 'All shots', high: 'High danger', mid: 'Mid-range', long: 'Long range' };
+
 /* ═══════════════════════════════════════════════════════════════
    SKATER EDGE DATA
    ═══════════════════════════════════════════════════════════════ */
@@ -41,9 +43,8 @@ export function adaptSkaterEdge(raw) {
       max: imperial(raw.skatingSpeed?.speedMax),
       maxPercentile: pctile(raw.skatingSpeed?.speedMax),
       maxLeagueAvg: leagueAvg(raw.skatingSpeed?.speedMax),
-      bursts22: raw.skatingSpeed?.burstsOver22?.count ?? null,
-      bursts22Percentile: pctile(raw.skatingSpeed?.burstsOver22),
-      bursts20: raw.skatingSpeed?.burstsFrom20to22?.count ?? null,
+      bursts20: raw.skatingSpeed?.burstsOver20?.value ?? null,
+      bursts20Percentile: pctile(raw.skatingSpeed?.burstsOver20),
       unit: 'mph',
     },
     distance: {
@@ -60,7 +61,7 @@ export function adaptSkaterEdge(raw) {
       defensive: raw.zoneTimeDetails.defensiveZonePctg != null ? Math.round(raw.zoneTimeDetails.defensiveZonePctg * 100) : null,
     } : null,
     sogSummary: (raw.sogSummary || []).filter((s) => s.locationCode !== 'all').map((s) => ({
-      label: s.locationCode || '—',
+      label: ZONE_LABEL[s.locationCode] || s.locationCode || '—',
       sog: s.shots ?? 0,
       goals: s.goals ?? 0,
       shootingPct: s.shootingPctg != null ? +(s.shootingPctg * 100).toFixed(1) : null,
@@ -136,8 +137,6 @@ export function adaptTeamEdge(raw) {
 /**
  * Adapt /v1/edge/goalie-detail/{id}/{season}/{gameType} response.
  */
-const GOALIE_ZONE_LABEL = { all: 'All shots', high: 'High danger', mid: 'Mid-range', long: 'Long range' };
-
 export function adaptGoalieEdge(raw) {
   if (!raw) return null;
 
@@ -155,7 +154,7 @@ export function adaptGoalieEdge(raw) {
     goalSupportAvg: raw.stats?.goalSupportAvg?.value ?? null,
     pointPct: raw.stats?.pointPctg?.value != null ? Math.round(raw.stats.pointPctg.value * 100) : null,
     shotLocationSummary: (raw.shotLocationSummary || []).map((s) => ({
-      zone: GOALIE_ZONE_LABEL[s.locationCode] || s.locationCode || '—',
+      zone: ZONE_LABEL[s.locationCode] || s.locationCode || '—',
       sa: (s.saves ?? 0) + (s.goalsAgainst ?? 0),
       saves: s.saves ?? 0,
       ga: s.goalsAgainst ?? 0,

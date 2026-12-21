@@ -5,7 +5,6 @@
 import React, { useMemo, useId } from 'react';
 import { cx, TEAM_ABBR } from '../config.js';
 import { Section, Label } from './primitives.jsx';
-import { computeXG, tagShotContext } from '../lib/xg.js';
 import { parseStrengthState } from '../lib/stats.js';
 
 const SHOT_KINDS = new Set(['shot-on-goal', 'goal', 'missed-shot', 'blocked-shot']);
@@ -27,7 +26,7 @@ export function MomentumChart({ events, isHome, mode: initialMode, periods = 3 }
   const data = useMemo(() => {
     if (!events?.length) return [];
     const chrono = [...events].reverse();
-    const tagged = tagShotContext(chrono);
+    const tagged = chrono;
 
     const kinds = mode === 'xg' ? XG_KINDS : SHOT_KINDS;
     let cumDiff = 0;
@@ -40,7 +39,7 @@ export function MomentumChart({ events, isHome, mode: initialMode, periods = 3 }
       const state = parseStrengthState(e.situationCode, isHome);
 
       if (mode === 'xg') {
-        const xg = computeXG({ x: e.x, y: e.y, shotType: e.shotType, emptyNet: e.emptyNet, isRebound: e.isRebound, isRush: e.isRush });
+        const xg = (e.xg ?? 0);
         cumDiff += e.us ? xg : -xg;
       } else {
         cumDiff += e.us ? 1 : -1;

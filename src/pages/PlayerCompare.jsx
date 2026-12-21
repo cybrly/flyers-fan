@@ -293,13 +293,15 @@ export const PlayerCompare = ({ schedule }) => {
     // defaults, so we don't prematurely fall back to the stale captain map.
     const usReady = usStatsRaw.data || usStatsRaw.error;
     if (!urlA && !urlB && !usReady) return;
+    // Same for the opponent, or slot B locks in empty.
+    if (!urlB && oppAbbr && !(oppStatsRaw.data || oppStatsRaw.error)) return;
     setIds((prev) => ({
       ...prev,
       a: urlA || prev.a || topScorerId(usStatsRaw.data) || TEAM_CAPTAINS[TEAM_ABBR] || null,
       b: urlB || prev.b || (oppAbbr ? (topScorerId(oppStatsRaw.data) || TEAM_CAPTAINS[oppAbbr]) : null) || null,
     }));
     setDidDefault(true);
-  }, [schedule, oppAbbr, didDefault, usStatsRaw.data, usStatsRaw.error, oppStatsRaw.data]);
+  }, [schedule, oppAbbr, didDefault, usStatsRaw.data, usStatsRaw.error, oppStatsRaw.data, oppStatsRaw.error]);
 
   // Reflect selections to URL.
   useEffect(() => {
@@ -446,14 +448,13 @@ export const PlayerCompare = ({ schedule }) => {
                     <StatRow label="Wins"            values={subs.map((s) => s.wins)} />
                     <StatRow label="Losses"          values={subs.map((s) => s.losses)} higherBetter={false} />
                     <StatRow label="Save %"
-                      values={subs.map((s) => s.savePercentage != null ? +(s.savePercentage * 100).toFixed(2) : null)}
+                      values={subs.map((s) => s.savePctg != null ? +(s.savePctg * 100).toFixed(2) : null)}
                       fmt={(v) => `${v}%`} />
                     <StatRow label="GAA"
-                      values={subs.map((s) => s.goalsAgainstAverage)}
+                      values={subs.map((s) => s.goalsAgainstAvg)}
                       higherBetter={false}
                       fmt={(v) => v?.toFixed?.(2) ?? v} />
                     <StatRow label="Shutouts"        values={subs.map((s) => s.shutouts)} />
-                    <StatRow label="Saves"           values={subs.map((s) => s.saves)} />
                   </>
                 );
               })()}
@@ -493,10 +494,10 @@ export const PlayerCompare = ({ schedule }) => {
                       <StatRow label="Wins"            values={cars.map((c) => c.wins)} />
                       <StatRow label="Losses"          values={cars.map((c) => c.losses)} higherBetter={false} />
                       <StatRow label="Save %"
-                        values={cars.map((c) => c.savePercentage != null ? +(c.savePercentage * 100).toFixed(2) : null)}
+                        values={cars.map((c) => c.savePctg != null ? +(c.savePctg * 100).toFixed(2) : null)}
                         fmt={(v) => `${v}%`} />
                       <StatRow label="GAA"
-                        values={cars.map((c) => c.goalsAgainstAverage)}
+                        values={cars.map((c) => c.goalsAgainstAvg)}
                         higherBetter={false}
                         fmt={(v) => v?.toFixed?.(2) ?? v} />
                       <StatRow label="Shutouts"        values={cars.map((c) => c.shutouts)} />

@@ -126,8 +126,8 @@ export const PlayerModal = ({ playerId, onClose }) => {
                       <StatCell label="GP"  value={sub.gamesPlayed} />
                       <StatCell label="W"   value={sub.wins} />
                       <StatCell label="L"   value={sub.losses} />
-                      <StatCell label="SV%" value={sub.savePercentage != null ? `${(sub.savePercentage * 100).toFixed(1)}%` : '—'} />
-                      <StatCell label="GAA" value={sub.goalsAgainstAverage != null ? sub.goalsAgainstAverage.toFixed(2) : '—'} />
+                      <StatCell label="SV%" value={sub.savePctg != null ? `${(sub.savePctg * 100).toFixed(1)}%` : '—'} />
+                      <StatCell label="GAA" value={sub.goalsAgainstAvg != null ? sub.goalsAgainstAvg.toFixed(2) : '—'} />
                       <StatCell label="SO"  value={sub.shutouts} />
                     </>
                   )}
@@ -187,7 +187,7 @@ export const PlayerModal = ({ playerId, onClose }) => {
                           </>
                         ) : (
                           <>
-                            <td className="py-1.5 text-right text-[11px] font-mono tabular-nums">{g.savePercentage != null ? (g.savePercentage * 100).toFixed(1) + '%' : '—'}</td>
+                            <td className="py-1.5 text-right text-[11px] font-mono tabular-nums">{g.savePctg != null ? (g.savePctg * 100).toFixed(1) + '%' : '—'}</td>
                             <td className="py-1.5 text-right text-[11px] font-mono tabular-nums text-white/65">{g.shotsAgainst ?? '—'}</td>
                             <td className="py-1.5 text-right text-[11px] font-mono tabular-nums">{g.goalsAgainst ?? '—'}</td>
                             <td className="py-1.5 text-right text-[11px] font-mono tabular-nums text-white/55">{g.toi || '—'}</td>
@@ -217,7 +217,7 @@ export const PlayerModal = ({ playerId, onClose }) => {
                     <>
                       <span>·</span><span>{career.wins}W</span>
                       <span>·</span><span>{career.losses}L</span>
-                      {career.savePercentage != null && <><span>·</span><span>{(career.savePercentage * 100).toFixed(1)}% SV</span></>}
+                      {career.savePctg != null && <><span>·</span><span>{(career.savePctg * 100).toFixed(1)}% SV</span></>}
                       {career.shutouts != null && <><span>·</span><span>{career.shutouts} SO</span></>}
                     </>
                   )}

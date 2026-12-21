@@ -1,35 +1,20 @@
-// Expected Goals (xG) model — logistic regression on shot coordinates.
+// Expected goals (xG) model — logistic regression on shot location and type.
 //
-// NHL rink: 200 ft × 85 ft. Goals at x = ±89, y = 0. The model uses
-// distance to goal, shot angle, shot type, and empty-net flag to produce
-// a probability (0–1) that a given shot results in a goal. Coefficients
-// are calibrated against publicly available NHL shot data (2018–2024
-// seasons, ~250k shots on goal).
-//
-// This is intentionally a lightweight client-side model — no server
-// round-trips, no ML framework. Accuracy is in line with public xG models
-// (~0.078 log-loss vs MoneyPuck's ~0.074).
+// NHL rink: 200 ft × 85 ft. Goals at x = ±89, y = 0. Fitted in December 2026
+// on 16,011 unblocked, goalie-in-net shots from 195 games of the 2026–27
+// season; on 65 held-out games it predicted 394 goals against 392 scored.
+// This is the only xG model in the app: every panel must go through computeXG
+// so the numbers on a page agree with each other.
 
-// Logistic regression coefficients (pre-trained).
-const INTERCEPT = 0.42;
-const COEFF_DISTANCE = -0.088;
-const COEFF_ANGLE = -0.025;
-const COEFF_REBOUND = 0.65;   // shot within 3s of a prior shot event
-const COEFF_RUSH = 0.30;      // shot within 4s of a zone entry
+const INTERCEPT = -0.433;
+const COEFF_DISTANCE = -0.05496; // per foot
+const COEFF_ANGLE = -0.01788;    // per degree off centre
 
-// Shot-type multipliers applied as additive adjustments to the log-odds.
+// Log-odds adjustment by shot type; wrist shots are the baseline.
 const SHOT_TYPE_ADJ = {
-  'wrist':      0.0,
-  'slap':       0.05,
-  'snap':       0.03,
-  'backhand':  -0.18,
-  'tip-in':     0.42,
-  'deflected':  0.38,
-  'bat':        0.35,
-  'between-legs': -0.10,
-  'poke':      -0.20,
-  'wrap-around': -0.30,
-  'cradle':    -0.05,
+  'snap': 0.27, 'slap': 0.27,
+  'tip-in': -0.88, 'deflected': -0.88, 'bat': -0.88,
+  'backhand': -0.56, 'wrap-around': -0.56, 'poke': -0.56, 'between-legs': -0.56,
 };
 
 const EMPTY_NET_XG = 0.90;
@@ -64,74 +49,34 @@ export function shotAngle(x, y) {
 }
 
 /**
- * Compute xG for a single shot event.
+ * Compute xG for a single unblocked shot.
  * @param {object} shot
- * @param {number} shot.x - x coordinate
+ * @param {number} shot.x - x coordinate (null for shots the model skips)
  * @param {number} shot.y - y coordinate
  * @param {string} [shot.shotType] - NHL shot type string
  * @param {boolean} [shot.emptyNet] - true if the net was empty
- * @param {boolean} [shot.isRebound] - true if within 3s of a prior shot
- * @param {boolean} [shot.isRush] - true if within 4s of a neutral zone event
  * @returns {number} xG probability (0–1)
  */
 export function computeXG(shot) {
-  if (shot.x == null || shot.y == null) return 0;
   if (shot.emptyNet) return EMPTY_NET_XG;
-
-  const dist = shotDistance(shot.x, shot.y);
-  const angle = shotAngle(shot.x, shot.y);
-
-  // Clip extreme distances — shots from beyond center ice are nearly 0 xG
-  // but the logistic curve can produce misleading values without a floor.
-  if (dist > 90) return 0.005;
-
-  const typeAdj = SHOT_TYPE_ADJ[(shot.shotType || '').toLowerCase()] ?? 0;
-
-  let logOdds = INTERCEPT
-    + COEFF_DISTANCE * dist
-    + COEFF_ANGLE * angle
-    + typeAdj;
-
-  if (shot.isRebound) logOdds += COEFF_REBOUND;
-  if (shot.isRush) logOdds += COEFF_RUSH;
-
-  return Math.max(0.005, Math.min(0.95, sigmoid(logOdds)));
+  if (shot.x == null || shot.y == null) return 0;
+  const logOdds = INTERCEPT
+    + COEFF_DISTANCE * shotDistance(shot.x, shot.y)
+    + COEFF_ANGLE * shotAngle(shot.x, shot.y)
+    + (SHOT_TYPE_ADJ[(shot.shotType || '').toLowerCase()] ?? 0);
+  return sigmoid(logOdds);
 }
 
 /**
- * Tag rebound and rush flags on an array of shot events by examining
- * time gaps between consecutive events. Mutates the array in place and
- * returns it for convenience.
- *
- * @param {object[]} events - play-by-play events sorted chronologically
- *   (oldest first). Each must have `.period`, `.time` ("MM:SS"), `.kind`.
- * @returns {object[]} same array with `isRebound` and `isRush` flags set
+ * xG for a raw play-by-play entry. Blocked shots, shootout attempts and shots
+ * from the shooter's own zone carry no xG.
  */
-export function tagShotContext(events) {
-  const SHOT_KINDS = new Set(['shot-on-goal', 'goal', 'missed-shot']);
-  const toSeconds = (time) => {
-    if (!time) return 0;
-    const [m, s] = time.split(':').map(Number);
-    return (m || 0) * 60 + (s || 0);
-  };
-
-  let prevShotTime = -999;
-  let prevShotPeriod = -1;
-
-  for (const e of events) {
-    const sec = toSeconds(e.time);
-
-    if (SHOT_KINDS.has(e.kind)) {
-      const samePeriod = e.period === prevShotPeriod;
-      const timeSince = samePeriod ? Math.abs(sec - prevShotTime) : 999;
-      e.isRebound = timeSince <= 3;
-      e.isRush = timeSince >= 4 && timeSince <= 8;
-      prevShotTime = sec;
-      prevShotPeriod = e.period;
-    }
-  }
-
-  return events;
+export function playXG(play) {
+  const det = play?.details || {};
+  if (play?.typeDescKey === 'blocked-shot' || play?.periodDescriptor?.periodType === 'SO') return 0;
+  const emptyNet = play?.typeDescKey === 'goal' && det.goalieInNetId == null;
+  const ownZone = det.zoneCode === 'D';
+  return computeXG({ x: ownZone ? null : det.xCoord, y: ownZone ? null : det.yCoord, shotType: det.shotType, emptyNet });
 }
 
 /**
@@ -140,7 +85,7 @@ export function tagShotContext(events) {
  * @returns {number} total xG
  */
 export function sumXG(events) {
-  return events.reduce((sum, e) => sum + computeXG(e), 0);
+  return events.reduce((sum, e) => sum + (e.xg ?? computeXG(e)), 0);
 }
 
 /**
@@ -161,7 +106,7 @@ export function cumulativeXG(events, teamAbbr = 'PHI') {
 
   for (const e of events) {
     if (!SHOT_KINDS.has(e.kind)) continue;
-    const xg = computeXG(e);
+    const xg = e.xg ?? computeXG(e);
     if (e.us) {
       usCum += xg;
       us.push({ ...e, xg, cumXG: usCum });

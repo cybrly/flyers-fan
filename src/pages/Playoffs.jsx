@@ -4,21 +4,17 @@ import { Chip, Section, Skeleton } from '../components/primitives.jsx';
 import { TeamLogo } from '../components/Logo.jsx';
 import { useTeam } from '../teamContext.jsx';
 
-// Historical NHL best-of-7 series-win probability conditional on current
-// series score. Numbers come from publicly-cited NHL splits (3-0 leads have
-// almost never been blown, 2-2 series are coin flips, etc.). When the series
-// hasn't started, we fall through to a seed-based estimate. This is a
-// transparent heuristic — not a betting line — and labelled as such in the UI.
+// Exact best-of-7 series-win probability from the current score, treating every
+// remaining game as a coin flip. Labelled that way in the UI.
 const SERIES_PROB_TABLE = {
-  '0-0': 0.50,
-  '1-0': 0.66, '0-1': 0.34,
-  '2-0': 0.81, '0-2': 0.19,
+  '1-0': 0.656, '0-1': 0.344,
+  '2-0': 0.8125, '0-2': 0.1875,
   '1-1': 0.50,
-  '2-1': 0.65, '1-2': 0.35,
-  '3-0': 0.96, '0-3': 0.04,
-  '3-1': 0.84, '1-3': 0.16,
+  '2-1': 0.6875, '1-2': 0.3125,
+  '3-0': 0.9375, '0-3': 0.0625,
+  '3-1': 0.875, '1-3': 0.125,
   '2-2': 0.50,
-  '3-2': 0.70, '2-3': 0.30,
+  '3-2': 0.75, '2-3': 0.25,
 };
 
 // Returns { top, bottom } as integer percentages summing to 100.
@@ -31,15 +27,11 @@ const seriesOdds = (s) => {
   const tw = s.top.wins ?? 0;
   const bw = s.bottom.wins ?? 0;
   let topProb = SERIES_PROB_TABLE[`${tw}-${bw}`];
+  // Nothing played yet: there is no basis for a number.
+  if (tw === 0 && bw === 0) return null;
   if (topProb == null) {
     // Defensive fallback — shouldn't be reached for a real best-of-7.
     topProb = tw === bw ? 0.5 : tw > bw ? 0.6 : 0.4;
-  }
-  // Seed adjustment only when the series hasn't started — once games are in,
-  // the score itself carries the information. Roughly 3 points per seed gap.
-  if (tw === 0 && bw === 0 && s.top.seed && s.bottom.seed) {
-    const seedDiff = s.bottom.seed - s.top.seed;
-    topProb = 0.5 + Math.max(-0.2, Math.min(0.2, seedDiff * 0.03));
   }
   const top = Math.round(topProb * 100);
   return { top, bottom: 100 - top };
@@ -99,7 +91,7 @@ const SeriesCell = ({ s, onOpen }) => {
               s.complete ? (topWon ? 'text-emerald-400' : 'text-white/35')
                 : odds.top >= 60 ? 'text-[var(--team-accent)]' : odds.top <= 40 ? 'text-white/45' : 'text-white/65'
             )}>{odds.top}%</span>
-            <span className="text-white/35">{s.complete ? 'final' : 'series odds'}</span>
+            <span className="text-white/35">{s.complete ? 'final' : 'odds if evenly matched'}</span>
             <span className={cx('tabular-nums',
               s.complete ? (botWon ? 'text-emerald-400' : 'text-white/35')
                 : odds.bottom >= 60 ? 'text-[var(--team-accent)]' : odds.bottom <= 40 ? 'text-white/45' : 'text-white/65'

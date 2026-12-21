@@ -59,6 +59,12 @@ const EdgeBar = ({ label, value, percentile, leagueAvg, unit = '' }) => {
   );
 };
 
+const ordinal = (n) => {
+  const v = n % 100;
+  const suffix = v >= 11 && v <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th');
+  return `${n}${suffix}`;
+};
+
 const EdgeTile = ({ label, value, sub, unit = '', tone }) => (
   <div className="border border-white/[0.06] rounded-md p-3 bg-white/[0.01]">
     <Label>{label}</Label>
@@ -109,20 +115,20 @@ export const SkaterEdgePanel = ({ playerId, gameType = 2 }) => {
             label="Top Shot Speed"
             value={edge.topShotSpeed.value?.toFixed(1)}
             unit=" mph"
-            sub={edge.topShotSpeed.percentile != null ? `${edge.topShotSpeed.percentile}th percentile` : undefined}
+            sub={edge.topShotSpeed.percentile != null ? `${ordinal(edge.topShotSpeed.percentile)} percentile` : undefined}
             tone="orange"
           />
           <EdgeTile
             label="Max Skating Speed"
             value={edge.skatingSpeed.max?.toFixed(1)}
             unit=" mph"
-            sub={edge.skatingSpeed.maxPercentile != null ? `${edge.skatingSpeed.maxPercentile}th percentile` : undefined}
+            sub={edge.skatingSpeed.maxPercentile != null ? `${ordinal(edge.skatingSpeed.maxPercentile)} percentile` : undefined}
             tone="sky"
           />
           <EdgeTile
-            label="22+ mph Bursts"
-            value={edge.skatingSpeed.bursts22}
-            sub={edge.skatingSpeed.bursts22Percentile != null ? `${edge.skatingSpeed.bursts22Percentile}th percentile` : undefined}
+            label="20+ mph Bursts"
+            value={edge.skatingSpeed.bursts20}
+            sub={edge.skatingSpeed.bursts20Percentile != null ? `${ordinal(edge.skatingSpeed.bursts20Percentile)} percentile` : undefined}
             tone="green"
           />
           <EdgeTile

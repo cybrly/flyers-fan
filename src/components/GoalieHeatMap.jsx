@@ -86,11 +86,10 @@ export const GoalieHeatMap = ({ pbpRaw }) => {
     let goalsBehind = 0; // OPP goals from beyond all zones (e.g. empty net)
 
     for (const p of pbpRaw.plays) {
-      if (!GOAL_KINDS.has(p.typeDescKey)) continue;
+      if (!GOAL_KINDS.has(p.typeDescKey) || p.periodDescriptor?.periodType === 'SO') continue;
       const det = p.details || {};
       let teamId = det.eventOwnerTeamId;
       if (teamId === usTeamId) continue; // shot BY us, not against
-      if (det.xCoord == null || det.yCoord == null) continue;
 
       // Mirror so opponent's offensive zone is +x.
       let { xCoord: x, yCoord: y } = det;
@@ -98,20 +97,21 @@ export const GoalieHeatMap = ({ pbpRaw }) => {
       const ownerIsHome = teamId === homeId;
       const ownerAttacksRight = ownerIsHome ? !homeDefendsRight : homeDefendsRight;
       if (!ownerAttacksRight) { x = -x; y = -y; }
-      if (x < 25) continue; // not in offensive zone — skip
-
       const isGoal = p.typeDescKey === 'goal';
       totalSA++;
       if (isGoal) totalGA++;
 
       const goalieId = det.goalieInNetId ?? null;
+      if (!goalieId) { totalSA--; if (isGoal) totalGA--; } // empty net: not on the goalie
       if (goalieId) {
         const g = goalies[goalieId] || (goalies[goalieId] = { id: goalieId, name: players[goalieId] || '—', sa: 0, ga: 0 });
         g.sa++;
         if (isGoal) g.ga++;
       }
 
-      const zone = ZONES.find((z) => z.test(x, y));
+      // Totals count every shot on goal so they match the boxscore; only shots
+      // with a known offensive-zone location are placed on the map.
+      const zone = x != null && y != null && ZONES.find((z) => z.test(x, y));
       if (!zone) {
         if (isGoal) goalsBehind++;
         continue;

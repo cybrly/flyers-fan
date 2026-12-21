@@ -56,7 +56,7 @@ export const FaceoffSpecialists = ({ clubStats }) => {
                 <PlayerLink playerId={p.id} className="text-[12px] truncate hover:text-white text-white/85">
                   {p.name}
                 </PlayerLink>
-                <span className="text-[9px] font-mono text-white/30 shrink-0">#{p.num}</span>
+                <span className="text-[9px] font-mono text-white/30 shrink-0">{p.num != null ? `#${p.num}` : ''}</span>
               </div>
               <div className="h-1.5 bg-white/[0.05] rounded-full overflow-hidden relative">
                 {/* 50% gridline as the visual anchor */}

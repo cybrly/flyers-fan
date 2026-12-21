@@ -990,11 +990,13 @@ const SituationalSplits = ({ splits, clubStats }) => {
                 <div className="text-[18px] font-semibold tabular-nums mt-1 text-[#8AB4FF]">{strengthSplit.shG}</div>
                 <div className="text-[9px] font-mono text-white/35 mt-0.5">{strengthSplit.shG} SHG scored</div>
               </div>
+              {strengthSplit.ppPts > 0 && (
               <div className="border border-white/[0.06] rounded-md p-3 bg-white/[0.01]">
                 <div className="text-[10px] font-mono text-white/40 uppercase tracking-wider">PP Points</div>
                 <div className="text-[18px] font-semibold tabular-nums mt-1 text-[var(--team-accent)]">{strengthSplit.ppPts}</div>
                 <div className="text-[9px] font-mono text-white/35 mt-0.5">goals + assists on PP</div>
               </div>
+              )}
             </div>
           </div>
         </Section>

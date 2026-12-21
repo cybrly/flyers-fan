@@ -410,21 +410,23 @@ const IceTimeLeaderboard = ({ skaters }) => {
     .slice(0, 18);
   if (!rows.length) return null;
   const maxToi = rows[0].avgToi;
+  // The NHL club-stats feed doesn't always include the EV/PP/SH breakdown.
+  const hasSplit = rows.some((p) => p.avgEvToi != null);
   return (
     <Section
       title="Ice Time Leaders"
-      action={<span className="text-[10px] font-mono text-white/40">avg per game · EV · PP · SH</span>}
+      action={<span className="text-[10px] font-mono text-white/40">avg per game{hasSplit ? ' · EV · PP · SH' : ''}</span>}
     >
       <div className="px-4 py-2 grid grid-cols-[24px_2fr_1fr_180px_64px] gap-3 text-[9px] font-mono text-white/35 uppercase tracking-wider border-b border-white/[0.05]">
         <span>#</span>
         <span>Player</span>
         <span>Pos</span>
-        <span>Ice time split</span>
+        <span>{hasSplit ? 'Ice time split' : 'Ice time'}</span>
         <span className="text-right">ATOI</span>
       </div>
       <div className="divide-y divide-white/[0.04]">
         {rows.map((p, i) => {
-          const ev = p.avgEvToi || 0;
+          const ev = hasSplit ? p.avgEvToi || 0 : p.avgToi;
           const pp = p.avgPpToi || 0;
           const sh = p.avgShToi || 0;
           const total = ev + pp + sh || p.avgToi || 1;
@@ -458,11 +460,13 @@ const IceTimeLeaderboard = ({ skaters }) => {
           );
         })}
       </div>
+      {hasSplit && (
       <div className="px-4 py-2 flex items-center gap-4 text-[10px] font-mono text-white/45 border-t border-white/[0.04]">
         <span className="flex items-center gap-1.5"><span className="w-2 h-2 bg-sky-500/70 rounded-sm" /> Even strength</span>
         <span className="flex items-center gap-1.5"><span className="w-2 h-2 bg-[var(--team-primary)]/80 rounded-sm" /> Power play</span>
         <span className="flex items-center gap-1.5"><span className="w-2 h-2 bg-amber-500/80 rounded-sm" /> Shorthanded</span>
       </div>
+      )}
     </Section>
   );
 };

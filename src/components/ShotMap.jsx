@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import { TEAM_ABBR, cx } from '../config.js';
+import { playXG } from '../lib/xg.js';
 
 // NHL play coordinates use x ∈ [-100, 100], y ∈ [-42.5, 42.5], origin at
 // center ice. Goals sit at x = ±89, y = 0. Each play tells us which side the
@@ -53,7 +54,7 @@ function buildPlayerMap(rosterSpots) {
 function normalizeShots(plays, teamIds, usTeamId, players) {
   const out = [];
   for (const p of plays || []) {
-    if (!SHOT_KINDS.has(p.typeDescKey)) continue;
+    if (!SHOT_KINDS.has(p.typeDescKey) || p.periodDescriptor?.periodType === 'SO') continue;
     const det = p.details || {};
     if (det.xCoord == null || det.yCoord == null) continue;
 
@@ -82,30 +83,7 @@ function normalizeShots(plays, teamIds, usTeamId, players) {
     const dy = y;
     const distFt = Math.round(Math.sqrt(dx * dx + dy * dy));
 
-    // Lightweight expected-goals model. Calibrated against published
-    // NHL xG benchmarks: a shot from the slot ~10 ft → ~0.18 xG, from
-    // the high slot ~25 ft → ~0.06 xG, from the point ~55 ft → ~0.02
-    // xG. The model uses distance + angle off-center + shot-type
-    // multipliers; not a regression fit but the shape is close enough
-    // for a fan-facing visualization.
-    const angleRad = Math.atan2(Math.abs(dy), Math.max(1, dx));
-    let xG = Math.max(0.005, 0.22 - 0.0035 * distFt);
-    xG *= Math.max(0.45, 1 - angleRad / (Math.PI / 2));
-    const TYPE_MULT = {
-      'tip-in':      1.35,
-      'deflected':   1.50,
-      'wrap-around': 0.80,
-      'backhand':    1.05,
-      'wrist':       1.00,
-      'snap':        1.05,
-      'slap':        0.90,
-      'poke':        0.85,
-      'between-legs': 1.20,
-    };
-    xG *= TYPE_MULT[det.shotType] || 1;
-    if (p.typeDescKey === 'blocked-shot') xG *= 0.45;
-    if (p.typeDescKey === 'missed-shot') xG *= 0.85;
-    xG = Math.min(0.95, Math.max(0.003, xG));
+    const xG = playXG(p);
 
     out.push({
       id: p.eventId,

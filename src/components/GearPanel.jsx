@@ -55,7 +55,7 @@ export const GearPanel = ({ playerId }) => {
           rel="noopener noreferrer"
           className="inline-flex items-center gap-1 text-[10px] font-mono text-white/40 hover:text-white/70"
         >
-          via GearGeek <ExternalLink size={9} />
+          via GearGeek · May 2026 <ExternalLink size={9} />
         </a>
       }
     >

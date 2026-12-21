@@ -1,3 +1,4 @@
+import { TEAM_ABBR } from '../config.js';
 import { Section } from './primitives.jsx';
 import { Headshot } from './Headshot.jsx';
 import { PlayerLink } from './PlayerLink.jsx';
@@ -29,10 +30,10 @@ export const InjuryWatch = ({ lastGame }) => {
               key={p.id}
               className="flex items-center gap-2 px-2.5 py-2 rounded-md bg-white/[0.02] border border-white/[0.05]"
             >
-              <Headshot playerId={p.id} num={p.num} size={32} />
+              <Headshot playerId={p.id} teamAbbrev={TEAM_ABBR} num={p.num} size={32} />
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5 min-w-0">
-                  <span className="text-[10px] font-mono text-white/35 tabular-nums shrink-0">#{p.num}</span>
+                  {p.num != null && <span className="text-[10px] font-mono text-white/35 tabular-nums shrink-0">#{p.num}</span>}
                   <PlayerLink
                     playerId={p.id}
                     className="text-[12px] text-white/85 truncate hover:text-white"

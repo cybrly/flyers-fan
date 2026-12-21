@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { TEAM_ABBR, cx } from '../config.js';
 import { shotTeamId } from '../lib/hockey.js';
+import { playXG } from '../lib/xg.js';
 import { Section, Chip } from './primitives.jsx';
 
 // Live rolling shot ticker — pulls shots out of the play-by-play feed
@@ -14,11 +15,6 @@ import { Section, Chip } from './primitives.jsx';
 // need to share state with that component.
 
 const SHOT_KINDS = new Set(['goal', 'shot-on-goal', 'missed-shot', 'blocked-shot']);
-
-const TYPE_MULT = {
-  'tip-in': 1.35, 'deflected': 1.50, 'wrap-around': 0.80, 'backhand': 1.05,
-  'wrist': 1.00, 'snap': 1.05, 'slap': 0.90, 'poke': 0.85, 'between-legs': 1.20,
-};
 
 const SHOT_TYPE_LABEL = {
   'wrist': 'Wrist', 'snap': 'Snap', 'slap': 'Slap', 'backhand': 'Backhand',
@@ -77,13 +73,7 @@ export const LiveShotTicker = ({ pbpRaw, isLive, oppAbbr }) => {
       const dy = y;
       const distFt = Math.round(Math.sqrt(dx * dx + dy * dy));
 
-      const angleRad = Math.atan2(Math.abs(dy), Math.max(1, dx));
-      let xG = Math.max(0.005, 0.22 - 0.0035 * distFt);
-      xG *= Math.max(0.45, 1 - angleRad / (Math.PI / 2));
-      xG *= TYPE_MULT[det.shotType] || 1;
-      if (p.typeDescKey === 'blocked-shot') xG *= 0.45;
-      if (p.typeDescKey === 'missed-shot') xG *= 0.85;
-      xG = Math.min(0.95, Math.max(0.003, xG));
+      const xG = playXG(p);
 
       const shooterId = det.scoringPlayerId ?? det.shootingPlayerId ?? null;
 

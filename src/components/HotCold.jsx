@@ -46,7 +46,8 @@ export const useGoalieStreak = (playerId) => {
     const n = last5.length;
     if (n === 0) return null;
     const sa = last5.reduce((s, e) => s + (e.shotsAgainst || 0), 0);
-    const saves = last5.reduce((s, e) => s + (e.saves || 0), 0);
+    // The game log has no saves field; derive it from shots and goals against.
+    const saves = sa - last5.reduce((s, e) => s + (e.goalsAgainst || 0), 0);
     const svPct = sa > 0 ? saves / sa : null;
     if (svPct == null) return null;
     if (svPct >= 0.920) return { state: 'hot', svPct, n, loading };

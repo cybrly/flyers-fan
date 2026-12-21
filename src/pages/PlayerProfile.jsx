@@ -143,6 +143,10 @@ export const PlayerProfile = ({ playerId }) => {
   const fullName = `${data.firstName?.default || ''} ${data.lastName?.default || ''}`.trim();
   const teamFull = data.fullTeamName?.default || data.currentTeamAbbrev || '—';
   const sub = data.featuredStats?.regularSeason?.subSeason;
+  // Ice time and faceoffs only exist on the season-by-season rows. A traded
+  // player has one row per team, so only use it when there is exactly one.
+  const seasonRows = (data.seasonTotals || []).filter((r) => String(r.season) === SEASON && r.gameTypeId === 2 && r.leagueAbbrev === 'NHL');
+  const seasonRow = seasonRows.length === 1 ? seasonRows[0] : null;
   const seasonAvg = data.featuredStats?.regularSeason?.career;
   const career = data.careerTotals?.regularSeason;
   const { nhl: nhlSeasons, other: otherSeasons } = seasonsFromTotals(data.seasonTotals);
@@ -268,8 +272,8 @@ export const PlayerProfile = ({ playerId }) => {
                 <StatCell label="SHG"  value={sub.shorthandedGoals} />
                 <StatCell label="GWG"  value={sub.gameWinningGoals} />
                 <StatCell label="OTG"  value={sub.otGoals} />
-                <StatCell label="FO%"  value={sub.faceoffWinningPctg != null ? `${(sub.faceoffWinningPctg * 100).toFixed(1)}%` : '—'} />
-                <StatCell label="ATOI" value={sub.avgToi || '—'} />
+                <StatCell label="FO%"  value={(sub.faceoffWinningPctg ?? seasonRow?.faceoffWinningPctg) != null ? `${((sub.faceoffWinningPctg ?? seasonRow.faceoffWinningPctg) * 100).toFixed(1)}%` : '—'} />
+                <StatCell label="ATOI" value={sub.avgToi || seasonRow?.avgToi || '—'} />
                 <StatCell label={`Per ${SEASON_GAMES}`} value={sub.gamesPlayed && sub.points != null ? ((sub.points / sub.gamesPlayed) * SEASON_GAMES).toFixed(0) : '—'} sub="P pace" />
               </>
             ) : (
@@ -278,14 +282,12 @@ export const PlayerProfile = ({ playerId }) => {
                 <StatCell label="W"    value={sub.wins} accent />
                 <StatCell label="L"    value={sub.losses} />
                 <StatCell label="OTL"  value={sub.otLosses ?? sub.overtimeLosses} />
-                <StatCell label="SV%"  value={sub.savePercentage != null ? (sub.savePercentage * 100).toFixed(1) + '%' : '—'} accent />
-                <StatCell label="GAA"  value={sub.goalsAgainstAverage != null ? sub.goalsAgainstAverage.toFixed(2) : '—'} />
+                <StatCell label="SV%"  value={sub.savePctg != null ? (sub.savePctg * 100).toFixed(1) + '%' : '—'} accent />
+                <StatCell label="GAA"  value={sub.goalsAgainstAvg != null ? sub.goalsAgainstAvg.toFixed(2) : '—'} />
                 <StatCell label="SO"   value={sub.shutouts} />
-                <StatCell label="SA"   value={sub.shotsAgainst} />
-                <StatCell label="SV"   value={sub.saves} />
-                <StatCell label="GA"   value={sub.goalsAgainst} />
-                <StatCell label="QS%"  value={sub.qualityStartsPctg != null ? (sub.qualityStartsPctg * 100).toFixed(1) + '%' : '—'} />
-                <StatCell label="ATOI" value={sub.avgToi || '—'} />
+                <StatCell label="SA"   value={sub.shotsAgainst ?? seasonRow?.shotsAgainst} />
+                <StatCell label="SV"   value={sub.saves ?? (seasonRow?.shotsAgainst != null ? seasonRow.shotsAgainst - seasonRow.goalsAgainst : null)} />
+                <StatCell label="GA"   value={sub.goalsAgainst ?? seasonRow?.goalsAgainst} />
               </>
             )}
           </div>
@@ -411,8 +413,8 @@ export const PlayerProfile = ({ playerId }) => {
                             <td className="px-2 text-right text-[11px] font-mono tabular-nums text-white/85">{career.wins}</td>
                             <td className="px-2 text-right text-[11px] font-mono tabular-nums text-white/55">{career.losses}</td>
                             <td className="px-2 text-right text-[11px] font-mono tabular-nums text-white/55">{career.otLosses ?? '—'}</td>
-                            <td className="px-2 text-right text-[12px] font-mono tabular-nums font-semibold text-[var(--team-accent)]">{career.savePercentage != null ? (career.savePercentage * 100).toFixed(1) : '—'}</td>
-                            <td className="px-2 text-right text-[11px] font-mono tabular-nums text-white/85">{career.goalsAgainstAverage != null ? career.goalsAgainstAverage.toFixed(2) : '—'}</td>
+                            <td className="px-2 text-right text-[12px] font-mono tabular-nums font-semibold text-[var(--team-accent)]">{career.savePctg != null ? (career.savePctg * 100).toFixed(1) : '—'}</td>
+                            <td className="px-2 text-right text-[11px] font-mono tabular-nums text-white/85">{career.goalsAgainstAvg != null ? career.goalsAgainstAvg.toFixed(2) : '—'}</td>
                             <td className="px-2 text-right text-[11px] font-mono tabular-nums text-white/55">{career.shutouts ?? '—'}</td>
                             <td className="px-4 text-right text-[11px] font-mono tabular-nums text-white/55">{career.shotsAgainst ?? '—'}</td>
                           </>
@@ -483,10 +485,10 @@ export const PlayerProfile = ({ playerId }) => {
                     <>
                       <Stat row="Losses" v={career.losses} />
                       <Stat row="OT Losses" v={career.otLosses ?? career.overtimeLosses} />
-                      <Stat row="SV%" v={career.savePercentage != null ? (career.savePercentage * 100).toFixed(1) + '%' : '—'} />
-                      <Stat row="GAA" v={career.goalsAgainstAverage != null ? career.goalsAgainstAverage.toFixed(2) : '—'} />
+                      <Stat row="SV%" v={career.savePctg != null ? (career.savePctg * 100).toFixed(1) + '%' : '—'} />
+                      <Stat row="GAA" v={career.goalsAgainstAvg != null ? career.goalsAgainstAvg.toFixed(2) : '—'} />
                       <Stat row="Shots Ag." v={career.shotsAgainst} />
-                      <Stat row="Saves" v={career.saves} />
+                      <Stat row="Saves" v={career.saves ?? (career.shotsAgainst != null ? career.shotsAgainst - career.goalsAgainst : null)} />
                     </>
                   )}
                 </div>
@@ -559,7 +561,7 @@ const Stat = ({ row, v }) => (
 
 // SVG career arc chart. For skaters it stacks G + A bars per season with a
 // points-line overlay; for goalies it draws a SV% line with a reference at
-// .910 (league baseline). Each x-axis tick is a season label, e.g. 17–18.
+// .900 for reference. Each x-axis tick is a season label, e.g. 17–18.
 //
 // Hover or click on a season slot — invisible hit-rects covering each
 // column trigger a custom HTML tooltip with the full stat line, so users
@@ -638,9 +640,9 @@ const CareerArc = ({ seasons, isSkater }) => {
             </g>
           ))}
 
-          {/* Reference line for goalies at .910 */}
+          {/* Reference line for goalies at .900 */}
           {!isSkater && (
-            <line x1={PAD.left} x2={PAD.left + PW} y1={y(0.910)} y2={y(0.910)}
+            <line x1={PAD.left} x2={PAD.left + PW} y1={y(0.900)} y2={y(0.900)}
               stroke="color-mix(in srgb, var(--team-primary) 35%, transparent)" strokeWidth="1" strokeDasharray="3 3" />
           )}
 

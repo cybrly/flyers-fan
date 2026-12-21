@@ -1,5 +1,5 @@
 import { DollarSign, ExternalLink } from 'lucide-react';
-import { cx } from '../config.js';
+import { cx, SEASON } from '../config.js';
 import { getTeamContracts, fmtMillions, fmtCapPct, SALARY_CAP_CEILING } from '../data/playerContracts.js';
 import { useTeam } from '../teamContext.jsx';
 
@@ -12,6 +12,10 @@ import { useTeam } from '../teamContext.jsx';
 // public source even though we can't fetch it directly. Linking back to
 // their player page is the right thing for users who want the deeper
 // breakdown (year-by-year salary, signing bonuses, NTC team lists).
+
+// Compare names without accents or case.
+const plain = (n) => (n || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+const seasonStart = Number(SEASON.slice(0, 4));
 
 const slugify = (name) => (name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -33,11 +37,9 @@ export const ContractPanel = ({ playerId, fullName }) => {
     const contracts = getTeamContracts(teamAbbr);
     if (!contracts.length || !fullName) return null;
     const name = fullName.toLowerCase().trim();
-    const lastName = name.split(' ').pop();
-    // Try exact match first, then last-name match
-    return contracts.find((ct) => (ct.name || '').toLowerCase() === name)
-      || contracts.find((ct) => (ct.name || '').toLowerCase().endsWith(lastName))
-      || null;
+    // Exact names only (a last-name match can pick the wrong player), and only
+    // deals that still cover the current season.
+    return contracts.find((ct) => plain(ct.name) === plain(name) && (ct.endYear == null || ct.endYear > seasonStart)) || null;
   })();
   const puckpediaUrl = `https://puckpedia.com/player/${slugify(fullName)}`;
 
@@ -67,7 +69,7 @@ export const ContractPanel = ({ playerId, fullName }) => {
             <span className="text-[11px] font-mono text-white/45">AAV</span>
             {c.capHitPct != null && (
               <span className="ml-auto text-[11px] font-mono text-white/55 tabular-nums">
-                {fmtCapPct(c.capHitPct)} <span className="text-white/30">of cap</span>
+                {fmtCapPct(c.capHitPct)} <span className="text-white/30">of cap when signed</span>
               </span>
             )}
           </div>
@@ -77,14 +79,14 @@ export const ContractPanel = ({ playerId, fullName }) => {
             {c.termYears != null && (
               <Stat label="Term" value={`${c.termYears} yr${c.termYears === 1 ? '' : 's'}`} />
             )}
-            {c.yearsLeft != null && (
-              <Stat label="Yrs Left" value={c.yearsLeft} tone={c.yearsLeft === 1 ? 'amber' : 'sky'} />
+            {c.endYear != null && (
+              <Stat label="Yrs Left" value={c.endYear - seasonStart} tone={c.endYear - seasonStart === 1 ? 'amber' : 'sky'} />
             )}
             {c.totalValue != null && (
               <Stat label="Total" value={fmtMillions(c.totalValue)} />
             )}
             {c.endYear != null && (
-              <Stat label="Expires" value={`${String(c.endYear).slice(2)}–${String(c.endYear + 1).slice(2)}`} />
+              <Stat label="Expires" value={`Summer ${c.endYear}`} />
             )}
           </div>
 

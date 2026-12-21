@@ -1,5 +1,5 @@
 import { useMemo } from 'react';
-import { cx, TEAM_ABBR } from '../config.js';
+import { cx, TEAM_ABBR, SEASON } from '../config.js';
 import { Section, Skeleton } from '../components/primitives.jsx';
 import { Headshot } from '../components/Headshot.jsx';
 import { PlayerLink } from '../components/PlayerLink.jsx';
@@ -63,15 +63,18 @@ const GoalieRow = ({ goalie, seasonStr }) => {
 
   const savePctSeries = useMemo(() => log.map((e) => {
     if (e.savePctg != null) return e.savePctg;
-    if (e.shotsAgainst > 0) return e.saves / e.shotsAgainst;
+    if (e.shotsAgainst > 0) return (e.shotsAgainst - (e.goalsAgainst || 0)) / e.shotsAgainst;
     return null;
   }).filter((v) => v != null), [log]);
 
-  // Quality Starts: SV% >= .913 in that game
+  // Quality starts: save % at or above this season's league average, which the
+  // NHL Edge feed reports. The fallback is the average on Dec 21, 2026.
+  const { data: edgeRaw } = useNHL(goalie.id ? `v1/edge/goalie-detail/${goalie.id}/${SEASON}/2` : null, 0);
+  const leagueSv = edgeRaw?.shotLocationSummary?.find((s) => s.locationCode === 'all')?.savePctgLeagueAvg ?? 0.892;
   const qualityStarts = useMemo(() => {
-    const qs = savePctSeries.filter((sv) => sv >= 0.913).length;
+    const qs = savePctSeries.filter((sv) => sv >= leagueSv).length;
     return { qs, total: savePctSeries.length, pct: savePctSeries.length > 0 ? (qs / savePctSeries.length * 100).toFixed(0) : '—' };
-  }, [savePctSeries]);
+  }, [savePctSeries, leagueSv]);
 
   const gaaSeries = useMemo(() => {
     return log.map((e) => {
@@ -266,10 +269,8 @@ const LeaderboardColumn = ({ title, sub, list, accent, formatVal, valueLabel, lo
   );
 };
 
-export const Goalies = ({ clubStats, roster, schedule, goalieLeaders }) => {
-  // club-stats has no sweater numbers; take them from the roster.
-  const nums = new Map((roster?.goalies || []).map((g) => [g.id, g.num]));
-  const goalies = (clubStats?.goalies || []).map((g) => ({ ...g, num: g.num ?? nums.get(g.id) }));
+export const Goalies = ({ clubStats, schedule, goalieLeaders }) => {
+  const goalies = clubStats?.goalies || [];
   const seasonStr = useMemo(() => SEASON_FROM_DATE(schedule?.games?.[0]?.date), [schedule]);
 
   // Goalie-stats-leaders endpoint returns 'savePctg', 'goalsAgainstAverage',

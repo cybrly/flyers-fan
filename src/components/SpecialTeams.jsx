@@ -36,7 +36,7 @@ const Unit = ({ title, sub, color, players, valueFor, valueLabel, formatVal }) =
               <span className={cx('text-[10px] font-mono tabular-nums',
                 i === 0 ? 'text-amber-300 font-semibold' : 'text-white/30'
               )}>{i + 1}</span>
-              <Headshot playerId={p.id} num={p.num} size={24} />
+              <Headshot src={p.headshot} num={p.num} size={24} />
               <span className="flex items-center gap-1.5 min-w-0">
                 <PlayerLink playerId={p.id} className="text-[12px] truncate hover:text-white">
                   {p.name}
@@ -101,14 +101,14 @@ export const SpecialTeams = ({ clubStats, ranks }) => {
         <div>
           <h3 className="text-[14px] font-semibold tracking-tight">Power Play & Penalty Kill</h3>
           <p className="text-[10px] font-mono text-white/40 mt-0.5 uppercase tracking-wider">
-            Average ice time per game · proxy for who plays on PP / PK
+            Goals by strength · penalty minutes
           </p>
         </div>
       </div>
 
       {/* Team-level PP/PK summary tiles */}
       {teamST && (
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-white/[0.05] rounded-md overflow-hidden">
+        <div className="grid grid-cols-3 gap-px bg-white/[0.05] rounded-md overflow-hidden">
           <div className="bg-[#0A0A0A] px-3 py-2.5">
             <div className="flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[var(--team-accent)]" />
@@ -117,6 +117,7 @@ export const SpecialTeams = ({ clubStats, ranks }) => {
             <div className="text-[18px] font-semibold tabular-nums tracking-tight text-[var(--team-accent)] mt-1">{teamST.ppGoals}</div>
             {teamST.ppPct && <div className="text-[9px] font-mono text-white/35 mt-0.5">{teamST.ppPct}% of all goals</div>}
           </div>
+          {teamST.ppPts > 0 && (
           <div className="bg-[#0A0A0A] px-3 py-2.5">
             <div className="flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[var(--team-accent)]" />
@@ -125,6 +126,7 @@ export const SpecialTeams = ({ clubStats, ranks }) => {
             <div className="text-[18px] font-semibold tabular-nums tracking-tight text-[var(--team-accent)] mt-1">{teamST.ppPts}</div>
             <div className="text-[9px] font-mono text-white/35 mt-0.5">total PP assists + goals</div>
           </div>
+          )}
           <div className="bg-[#0A0A0A] px-3 py-2.5">
             <div className="flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#8AB4FF]" />
@@ -152,6 +154,7 @@ export const SpecialTeams = ({ clubStats, ranks }) => {
         </div>
       )}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        {ppUnit.length > 0 && (
         <Unit
           title="Power Play Unit"
           sub="top PP TOI/g"
@@ -161,6 +164,8 @@ export const SpecialTeams = ({ clubStats, ranks }) => {
           valueLabel="PP/g"
           formatVal={fmtMSS}
         />
+        )}
+        {pkUnit.length > 0 && (
         <Unit
           title="Penalty Kill Unit"
           sub="top SH TOI/g"
@@ -170,6 +175,7 @@ export const SpecialTeams = ({ clubStats, ranks }) => {
           valueLabel="SH/g"
           formatVal={fmtMSS}
         />
+        )}
         <Unit
           title="Discipline Watch"
           sub="highest PIM/g"

@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { TEAM_ABBR, SEASON } from '../config.js';
 import { useNHL } from '../api.js';
+import { parseTOI } from '../lib/stats.js';
 import { Section } from './primitives.jsx';
 import { Headshot } from './Headshot.jsx';
 import { PlayerLink } from './PlayerLink.jsx';
@@ -21,35 +22,34 @@ const aggregateVsPhi = (gameLog) => {
     a.gp += 1;
     a.sa += g.shotsAgainst || 0;
     a.ga += g.goalsAgainst || 0;
+    a.toi += parseTOI(g.toi);
     a.saves += (g.shotsAgainst || 0) - (g.goalsAgainst || 0);
     if (g.decision === 'W') a.w += 1;
     else if (g.decision === 'L') a.l += 1;
     else if (g.decision === 'O') a.otl += 1;
     return a;
-  }, { gp: 0, sa: 0, ga: 0, saves: 0, w: 0, l: 0, otl: 0 });
+  }, { gp: 0, sa: 0, ga: 0, saves: 0, w: 0, l: 0, otl: 0, toi: 0 });
   const sv = totals.sa > 0 ? totals.saves / totals.sa : null;
-  // Goalie GAA is goals-against per 60. Without TOI per-game we approximate
-  // on full-game starts. Good enough for a contextual panel.
-  const gaa = totals.gp > 0 ? totals.ga / totals.gp : null;
+  const gaa = totals.toi > 0 ? (totals.ga * 3600) / totals.toi : null;
   return { ...totals, sv, gaa, recent: vs.slice(0, 3) };
 };
 
-const GoalieRow = ({ goalie }) => {
+const GoalieRow = ({ goalie, team }) => {
   const path = goalie?.id ? `v1/player/${goalie.id}/game-log/${SEASON}/${OPP_GAME_TYPE}` : null;
   const { data, loading } = useNHL(path, 0);
   const stats = useMemo(() => aggregateVsPhi(data?.gameLog), [data]);
 
   return (
     <div className="px-4 py-3 grid grid-cols-[44px_1fr_auto] items-center gap-3">
-      <Headshot playerId={goalie.id} size={44} />
+      <Headshot playerId={goalie.id} teamAbbrev={team} size={44} />
       <div className="min-w-0">
         <PlayerLink playerId={goalie.id} className="text-[13px] font-medium text-white/90 hover:text-white">
           {goalie.name}
         </PlayerLink>
         <div className="text-[10px] font-mono text-white/40 mt-0.5">
           {loading ? 'Loading vs PHI…' :
-            stats ? `${stats.gp} prior meeting${stats.gp === 1 ? '' : 's'} this season` :
-            'No prior meeting this season'}
+            stats ? `${stats.gp} game${stats.gp === 1 ? '' : 's'} vs ${TEAM_ABBR} this season` :
+            `No games vs ${TEAM_ABBR} this season`}
         </div>
       </div>
       {stats && (
@@ -86,7 +86,7 @@ export const GoalieMatchup = ({ goalies, oppAbbr }) => {
       action={<span className="text-[10px] font-mono text-white/40 uppercase tracking-wider">PHI vs {oppAbbr || 'opp'} netminders · season</span>}
     >
       <div className="divide-y divide-white/[0.04]">
-        {themGoalies.map((g) => <GoalieRow key={g.id} goalie={g} />)}
+        {themGoalies.map((g) => <GoalieRow key={g.id} goalie={g} team={oppAbbr} />)}
       </div>
     </Section>
   );

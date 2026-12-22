@@ -9,7 +9,7 @@
 import { readFileSync, writeFileSync, appendFileSync } from 'node:fs';
 import { SEASON, SEASON_GAMES, TEAM_CAPTAINS } from '../src/config.js';
 import { COACHES } from '../src/data/coaches.js';
-import { SALARY_CAP_CEILING, SNAPSHOT_LABEL } from '../src/data/playerContracts.js';
+import { getTeamContracts, findContract, CONTRACTS_CHECKED } from '../src/data/playerContracts.js';
 import { gamesRecord, recordStr } from '../src/lib/hockey.js';
 
 const NHL = 'https://api-web.nhle.com/v1/';
@@ -102,7 +102,14 @@ if (!inSeason) {
     const p = await nhl(`player/${id}/landing`);
     if (p.currentTeamAbbrev !== abbr) notes.push(`Captain list: ${p.lastName?.default} is no longer with ${abbr} (src/config.js). Only used as a fallback on Compare.`);
   });
-  notes.push(`Contract snapshot on file: ${SNAPSHOT_LABEL}, cap $${SALARY_CAP_CEILING / 1e6}M. Refresh by hand when you have new data.`);
+  const rosterNow = await nhl('roster/PHI/current');
+  const signed = getTeamContracts('PHI');
+  const noDeal = ['forwards', 'defensemen', 'goalies'].flatMap((k) => rosterNow[k] || [])
+    .filter((p) => !findContract(signed, { id: p.id })).map((p) => `${p.firstName.default} ${p.lastName.default}`);
+  const lapsed = signed.filter((c) => c.endYear && (c.next?.endYear ?? c.endYear) <= Number(SEASON.slice(0, 4))).map((c) => c.name);
+  if (noDeal.length) notes.push(`No contract on file for: ${noDeal.join(', ')}. Add them to src/data/flyersContracts.js with a source.`);
+  if (lapsed.length) notes.push(`Contracts past their end date: ${lapsed.join(', ')}.`);
+  notes.push(`Flyers contracts last checked ${CONTRACTS_CHECKED}.`);
 
   // Feed shape: a renamed field shows up on the site as "—" or 0.
   const phi = perTeam.find((t) => t.abbr === 'PHI');

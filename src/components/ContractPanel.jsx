@@ -1,23 +1,11 @@
 import { DollarSign, ExternalLink } from 'lucide-react';
 import { cx, SEASON } from '../config.js';
-import { getTeamContracts, fmtMillions, fmtCapPct, SALARY_CAP_CEILING } from '../data/playerContracts.js';
+import { getTeamContracts, findContract, capWagesUrl, fmtMillions, fmtCapPct, SALARY_CAP_CEILING } from '../data/playerContracts.js';
 import { useTeam } from '../teamContext.jsx';
 
-// Contract card on the Player Profile hero. Two states mirror the
-// signature panel pattern: render the curated terms when present,
-// otherwise a clean placeholder explaining the data lives in
-// playerContracts.js and how to populate it.
-//
-// Always disclaims source attribution — PuckPedia is the authoritative
-// public source even though we can't fetch it directly. Linking back to
-// their player page is the right thing for users who want the deeper
-// breakdown (year-by-year salary, signing bonuses, NTC team lists).
-
-// Compare names without accents or case.
-const plain = (n) => (n || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+// Contract card on the Player Profile hero, with a link to where the terms
+// were reported.
 const seasonStart = Number(SEASON.slice(0, 4));
-
-const slugify = (name) => (name || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 const Stat = ({ label, value, tone }) => (
   <div className="border border-white/[0.05] rounded bg-white/[0.02] px-2.5 py-2">
@@ -31,32 +19,34 @@ const Stat = ({ label, value, tone }) => (
   </div>
 );
 
+const CapWagesLink = ({ name }) => (name ? (
+  <a href={capWagesUrl(name)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[var(--team-accent)] hover:underline" title="See this contract on CapWages">
+    See full details on CapWages <ExternalLink size={10} />
+  </a>
+) : null);
+
 export const ContractPanel = ({ playerId, fullName }) => {
   const { teamAbbr } = useTeam();
-  const c = (() => {
-    const contracts = getTeamContracts(teamAbbr);
-    if (!contracts.length || !fullName) return null;
-    const name = fullName.toLowerCase().trim();
-    // Exact names only (a last-name match can pick the wrong player), and only
-    // deals that still cover the current season.
-    return contracts.find((ct) => plain(ct.name) === plain(name) && (ct.endYear == null || ct.endYear > seasonStart)) || null;
-  })();
-  const puckpediaUrl = `https://puckpedia.com/player/${slugify(fullName)}`;
+  const found = findContract(getTeamContracts(teamAbbr), { id: playerId, name: fullName });
+  // Ignore deals that ended before this season.
+  const c = found && (found.endYear == null || found.endYear > seasonStart) ? found : null;
 
   return (
     <div className="border border-white/[0.08] bg-[#0C0C0C]/60 rounded-md p-4">
       <div className="flex items-center gap-2 mb-3">
         <DollarSign size={12} className="text-white/55" />
         <span className="text-[10px] font-mono text-white/55 uppercase tracking-wider">Contract</span>
-        <a
-          href={puckpediaUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="ml-auto inline-flex items-center gap-1 text-[10px] font-mono text-white/45 hover:text-white"
-          title="Open on PuckPedia"
-        >
-          PuckPedia <ExternalLink size={9} />
-        </a>
+        {c?.source && (
+          <a
+            href={c.source}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="ml-auto inline-flex items-center gap-1 text-[10px] font-mono text-white/45 hover:text-white"
+            title="Where these terms were reported"
+          >
+            Source <ExternalLink size={9} />
+          </a>
+        )}
       </div>
 
       {c ? (
@@ -64,15 +54,17 @@ export const ContractPanel = ({ playerId, fullName }) => {
           {/* Headline AAV + cap-hit % */}
           <div className="flex items-baseline gap-3">
             <span className="text-[28px] font-semibold tabular-nums tracking-tight text-[var(--team-accent)] leading-none">
-              {fmtMillions(c.aav ?? c.capHit)}
+              {c.capHit != null ? fmtMillions(c.capHit) : 'Entry-level'}
             </span>
-            <span className="text-[11px] font-mono text-white/45">AAV</span>
-            {c.capHitPct != null && (
+            <span className="text-[11px] font-mono text-white/45">{c.capHit != null ? 'cap hit' : 'cap hit not confirmed'}</span>
+            {c.capHit != null && (
               <span className="ml-auto text-[11px] font-mono text-white/55 tabular-nums">
-                {fmtCapPct(c.capHitPct)} <span className="text-white/30">of cap when signed</span>
+                {fmtCapPct(c.capHit / SALARY_CAP_CEILING)} <span className="text-white/30">of cap</span>
               </span>
             )}
           </div>
+
+          {(c.capHit == null || c.endYear == null) && <CapWagesLink name={fullName} />}
 
           {/* Term + years remaining */}
           <div className="grid grid-cols-2 gap-2">
@@ -89,6 +81,12 @@ export const ContractPanel = ({ playerId, fullName }) => {
               <Stat label="Expires" value={`Summer ${c.endYear}`} />
             )}
           </div>
+
+          {c.next && (
+            <div className="text-[11px] font-mono text-white/60 leading-relaxed">
+              Extension signed: {fmtMillions(c.next.capHit)} a year for {c.next.termYears} years, through summer {c.next.endYear}.
+            </div>
+          )}
 
           {/* Clauses + status row */}
           {(c.clauseType || c.expiryStatus || c.contractType) && (
@@ -119,11 +117,6 @@ export const ContractPanel = ({ playerId, fullName }) => {
             </div>
           )}
 
-          {c.updated && (
-            <div className="text-[9px] font-mono text-white/30 pt-1">
-              Source: PuckPedia · last verified {c.updated}
-            </div>
-          )}
         </div>
       ) : (
         <div className="space-y-2.5">
@@ -132,10 +125,9 @@ export const ContractPanel = ({ playerId, fullName }) => {
             <span className="text-[11px] font-mono text-white/45">No contract on file</span>
           </div>
           <div className="text-[10px] font-mono text-white/40 leading-relaxed">
-            Contract terms are hand-curated from PuckPedia. Click the link above
-            to view this player's deal there — entries appear here as they're
-            added to the dataset.
+            We only list terms confirmed by a team announcement or news report.
           </div>
+          <CapWagesLink name={fullName} />
         </div>
       )}
     </div>

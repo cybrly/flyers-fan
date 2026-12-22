@@ -1,3 +1,8 @@
+import { FLYERS_CONTRACTS, FLYERS_CONTRACTS_CHECKED } from './flyersContracts.js';
+
+// The Flyers come from flyersContracts.js. Everything below is the older
+// 2025–26 snapshot for other teams.
+//
 // All NHL player contracts — generated from PuckPedia data for the 2025–26
 // season, with two manual corrections layered on top of the raw scrape:
 //   • John Carlson moved from the ANA bucket to WSH (scrape mis-bucket — he is
@@ -6,9 +11,11 @@
 //     getTeamContracts() so a player is never counted twice.
 // Re-running the converter regenerates this file; reapply corrections after.
 //
-// Snapshot: 165 players across 32 teams, 2025–26 season (static, not live).
+// Original snapshot: 165 players across 32 teams, 2025–26 season (static, not live).
 
-export const SALARY_CAP_CEILING = 95_500_000;
+// 2026–27 upper limit, announced by the NHL and NHLPA in May 2026.
+export const SALARY_CAP_CEILING = 104_000_000;
+export const CONTRACTS_CHECKED = FLYERS_CONTRACTS_CHECKED;
 
 // Human-readable marker for the snapshot's season. Surfaced in the UI so the
 // figures read as a point-in-time 2025–26 snapshot rather than live data.
@@ -176,12 +183,6 @@ const CONTRACTS_BY_TEAM = {
     { ppId: '18422', name: 'Leevi Merilainen', pos: 'G', num: '1', aav: 1050000, capHit: 1050000, capHitPct: 0.011, termYears: 1, endYear: 2026, totalValue: 1050000, expiryStatus: 'RFA' },
     { ppId: '3015', name: 'James Reimer', pos: 'G', num: '47', aav: 850000, capHit: 850000, capHitPct: 0.009, termYears: 1, endYear: 2026, totalValue: 850000, expiryStatus: 'UFA' },
   ],
-  PHI: [
-    { ppId: '6385', name: 'Travis Konecny', pos: 'R', num: '11', aav: 8750000, capHit: 8750000, capHitPct: 0.092, termYears: 8, yearsLeft: 7, endYear: 2033, totalValue: 70000000, expiryStatus: 'UFA', clauseType: 'NMC' },
-    { ppId: '4377', name: 'Sean Couturier', pos: 'C', num: '14', aav: 7750000, capHit: 7750000, capHitPct: 0.094, termYears: 8, yearsLeft: 4, endYear: 2030, totalValue: 62000000, expiryStatus: 'UFA', clauseType: 'NMC' },
-    { ppId: '6436', name: 'Dan Vladar', pos: 'G', num: '80', aav: 3350000, capHit: 3350000, capHitPct: 0.035, termYears: 2, yearsLeft: 1, endYear: 2027, totalValue: 6700000, expiryStatus: 'UFA', clauseType: 'M-NTC' },
-    { ppId: '17466', name: 'Samuel Ersson', pos: 'G', num: '33', aav: 1450000, capHit: 1450000, capHitPct: 0.016, termYears: 2, endYear: 2026, totalValue: 2900000, expiryStatus: 'RFA' },
-  ],
   PIT: [
     { ppId: '3404', name: 'Erik Karlsson', pos: 'D', num: '65', aav: 11500000, capHit: 11500000, capHitPct: 0.141, termYears: 8, yearsLeft: 1, endYear: 2027, totalValue: 92000000, expiryStatus: 'UFA', clauseType: 'NMC' },
     { ppId: '1207', name: 'Sidney Crosby', pos: 'C', num: '87', aav: 8700000, capHit: 8700000, capHitPct: 0.091, termYears: 2, yearsLeft: 1, endYear: 2027, totalValue: 17400000, expiryStatus: 'UFA', clauseType: 'NMC' },
@@ -260,6 +261,7 @@ const CONTRACTS_BY_TEAM = {
 // occasionally appear in the raw scrape, so cap totals and roster counts never
 // double-count a player. Keeps the first occurrence.
 export const getTeamContracts = (abbr) => {
+  if (abbr === 'PHI') return FLYERS_CONTRACTS;
   const list = CONTRACTS_BY_TEAM[abbr] || [];
   const seen = new Set();
   return list.filter((c) => {
@@ -274,11 +276,22 @@ export const getTeamContracts = (abbr) => {
 // are meaningless until most of the active roster (20 dressed) is on file.
 export const hasFullContracts = (abbr) => getTeamContracts(abbr).length >= 18;
 
-// Legacy: lookup by NHL player ID (matches by name+number from roster).
-// For backward compat with the old PLAYER_CONTRACTS[playerId] pattern.
-export const PLAYER_CONTRACTS = {};
+// Link to a player's CapWages page, for anyone whose terms we can't confirm.
+// We only link: their terms don't allow copying the data.
+export const capWagesUrl = (name) => `https://capwages.com/players/${plainName(name).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '')}`;
 
-// Backward-compat helper used by ContractPanel.
-export const getContract = (playerId) => {
-  return PLAYER_CONTRACTS[playerId] || null;
+const plainName = (n) => (n || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+
+// A player's contract: by NHL id when we have it, otherwise by exact name.
+export const findContract = (contracts, player) => contracts.find((c) => (
+  c.id != null ? String(c.id) === String(player.id) : plainName(c.name) === plainName(player.fullName || player.name)
+)) || null;
+
+// Cap hit for the season starting in `year`, following a signed extension.
+// Returns null when the player isn't signed or the figure isn't known.
+export const capHitIn = (c, year) => {
+  if (!c?.endYear) return null;
+  if (year < c.endYear) return c.capHit;
+  if (c.next && year < c.next.endYear) return c.next.capHit;
+  return null;
 };

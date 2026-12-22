@@ -1,3 +1,4 @@
+import { STAT_GLOSSARY } from '../data/statGlossary.js';
 import { LEAGUE_SV, LEAGUE_GAA, LEAGUE_SH } from '../data/live.js';
 import { useMemo, useState } from 'react';
 import { Search, BookOpen } from 'lucide-react';
@@ -20,6 +21,12 @@ import { Section, SectionBand } from '../components/primitives.jsx';
 // exactly what they're staring at.
 
 const CATEGORIES = [
+  {
+    id: 'analytics',
+    title: 'Analytics Page',
+    color: 'orange',
+    items: Object.values(STAT_GLOSSARY).map(({ term, abbr, desc, read }) => ({ term, abbr, desc, note: read, where: 'Analytics' })),
+  },
   {
     id: 'skater',
     title: 'Skater Stats',

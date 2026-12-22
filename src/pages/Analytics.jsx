@@ -5,6 +5,7 @@ import { Section, Chip, SectionBand, Skeleton } from '../components/primitives.j
 import { KPI } from '../components/KPI.jsx';
 import { PlayerLink } from '../components/PlayerLink.jsx';
 import { TeamLogo } from '../components/Logo.jsx';
+import { StatTip } from '../components/StatTip.jsx';
 
 // Analytics — the "what's actually wrong (or right) with this team" page.
 // Everything comes from /api/analytics (MoneyPuck season data, rebuilt a
@@ -109,8 +110,8 @@ const TrendChart = ({ games }) => {
   );
 };
 
-const Th = ({ children, className = '', title }) => (
-  <th title={title} className={cx('px-2 py-2 text-[10px] font-mono uppercase tracking-wide text-white/40 font-normal whitespace-nowrap', className)}>{children}</th>
+const Th = ({ children, className = '', stat }) => (
+  <th className={cx('px-2 py-2 text-[10px] font-mono uppercase tracking-wide text-white/40 font-normal whitespace-nowrap', className)}>{stat ? <StatTip stat={stat}>{children}</StatTip> : children}</th>
 );
 const Td = ({ children, className = '' }) => (
   <td className={cx('px-2 py-1.5 text-[12px] tabular-nums whitespace-nowrap', className)}>{children}</td>
@@ -142,14 +143,14 @@ const SkaterTable = ({ skaters }) => {
           <thead className="border-b border-white/[0.06]">
             <tr className="text-left">
               <Th className="pl-4">Player</Th>
-              <Th className="text-right" title="Relative xG% weighted by 5v5 minutes. Most negative = biggest drag.">Impact</Th>
-              <Th className="text-right">GP</Th>
-              <Th className="text-right" title="Time on ice per game, all situations">TOI</Th>
-              <Th className="text-right" title="Individual goals / expected goals / difference">G · ixG</Th>
-              <Th className="text-right" title="Goals minus individual expected goals">Fin</Th>
-              <Th className="text-right" title="5v5 on-ice expected goal share">xG%</Th>
-              <Th className="text-right" title="5v5 on-ice xG% minus team xG% without him">Rel</Th>
-              <Th className="text-right pr-4" title="5v5 goals for / against while on ice">GF-GA</Th>
+              <Th className="text-right" stat="impact">Impact</Th>
+              <Th className="text-right" stat="gp">GP</Th>
+              <Th className="text-right" stat="toi">TOI</Th>
+              <Th className="text-right" stat="gIxg">G · ixG</Th>
+              <Th className="text-right" stat="finishing">Fin</Th>
+              <Th className="text-right" stat="onXgPct">xG%</Th>
+              <Th className="text-right" stat="rel">Rel</Th>
+              <Th className="text-right pr-4" stat="gfga">GF-GA</Th>
             </tr>
           </thead>
           <tbody>
@@ -187,10 +188,10 @@ const LineTable = ({ lines, type, title }) => {
           <thead className="border-b border-white/[0.06]">
             <tr className="text-left">
               <Th className="pl-4">{type === 'pair' ? 'Pair' : 'Line'}</Th>
-              <Th className="text-right">Min</Th>
-              <Th className="text-right">xG%</Th>
-              <Th className="text-right">CF%</Th>
-              <Th className="text-right pr-4">GF-GA</Th>
+              <Th className="text-right" stat="min">Min</Th>
+              <Th className="text-right" stat="onXgPct">xG%</Th>
+              <Th className="text-right" stat="cfPct">CF%</Th>
+              <Th className="text-right pr-4" stat="gfga">GF-GA</Th>
             </tr>
           </thead>
           <tbody>
@@ -276,10 +277,10 @@ export const Analytics = () => {
       </div>
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <KPI label="5v5 xG share" value={pct(ev.xgPct.value)} rank={ev.xgPct.rank} tone={rankTone(ev.xgPct.rank)} sub="process" />
-        <KPI label="Finishing" value={signed(all.finishing.value)} rank={all.finishing.rank} tone={rankTone(all.finishing.rank)} sub="G vs xG" />
-        <KPI label="Goaltending" value={signed(all.saving.value)} rank={all.saving.rank} tone={rankTone(all.saving.rank)} sub="GA saved vs xG" />
-        <KPI label="G diff / xG diff" value={`${signed(gDiff, 0)} / ${signed(xgDiff, 0)}`} tone={gDiff < xgDiff - 5 ? 'bad' : gDiff > xgDiff + 5 ? 'good' : 'default'} sub="actual / expected" />
+        <KPI label={<StatTip stat="xgPct">5v5 xG share</StatTip>} value={pct(ev.xgPct.value)} rank={ev.xgPct.rank} tone={rankTone(ev.xgPct.rank)} sub="process" />
+        <KPI label={<StatTip stat="finishing">Finishing</StatTip>} value={signed(all.finishing.value)} rank={all.finishing.rank} tone={rankTone(all.finishing.rank)} sub="G vs xG" />
+        <KPI label={<StatTip stat="goaltending">Goaltending</StatTip>} value={signed(all.saving.value)} rank={all.saving.rank} tone={rankTone(all.saving.rank)} sub="GA saved vs xG" />
+        <KPI label={<StatTip stat="diffs">G diff / xG diff</StatTip>} value={`${signed(gDiff, 0)} / ${signed(xgDiff, 0)}`} tone={gDiff < xgDiff - 5 ? 'bad' : gDiff > xgDiff + 5 ? 'good' : 'default'} sub="actual / expected" />
       </div>
 
       <div>
@@ -307,12 +308,12 @@ export const Analytics = () => {
             <thead className="border-b border-white/[0.06]">
               <tr className="text-left">
                 <Th className="pl-4">Situation</Th>
-                <Th className="text-right">xG%</Th>
-                <Th className="text-right">xGF/60</Th>
-                <Th className="text-right">xGA/60</Th>
-                <Th className="text-right">Sh%</Th>
-                <Th className="text-right">Sv%</Th>
-                <Th className="text-right">Finishing</Th>
+                <Th className="text-right" stat="xgPct">xG%</Th>
+                <Th className="text-right" stat="xgf60">xGF/60</Th>
+                <Th className="text-right" stat="xga60">xGA/60</Th>
+                <Th className="text-right" stat="shPct">Sh%</Th>
+                <Th className="text-right" stat="svPct">Sv%</Th>
+                <Th className="text-right" stat="finishing">Finishing</Th>
                 <Th className="pr-4" />
               </tr>
             </thead>
@@ -338,11 +339,11 @@ export const Analytics = () => {
           <thead className="border-b border-white/[0.06]">
             <tr className="text-left">
               <Th className="pl-4">Goalie</Th>
-              <Th className="text-right">GP</Th>
-              <Th className="text-right">Sv%</Th>
-              <Th className="text-right">GA · xGA</Th>
-              <Th className="text-right">GSAx</Th>
-              <Th className="text-right pr-4">League rank</Th>
+              <Th className="text-right" stat="gp">GP</Th>
+              <Th className="text-right" stat="svPct">Sv%</Th>
+              <Th className="text-right" stat="gaXga">GA · xGA</Th>
+              <Th className="text-right" stat="gsax">GSAx</Th>
+              <Th className="text-right pr-4" stat="gsaxRank">League rank</Th>
             </tr>
           </thead>
           <tbody>

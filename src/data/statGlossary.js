@@ -1,0 +1,26 @@
+// Plain-English explanations for the Analytics page. One source for both the
+// header tooltips (components/StatTip.jsx) and the Definitions page, so the
+// two can't drift apart. Formulas must match api/_lib/analytics.js.
+//   desc: what it is, no jargon    read: how to tell good from bad
+export const STAT_GLOSSARY = {
+  xgPct: { term: 'Expected goals share', abbr: 'xG%', desc: 'Of all the scoring chances in a game, weighted by how dangerous they were, the share that belonged to this team.', read: 'Above 50% means they out-chanced the opponent. On a power play it should be far above 50%, on a penalty kill far below.' },
+  xgf60: { term: 'Expected goals for per 60 minutes', abbr: 'xGF/60', desc: 'How many goals the team\'s chances would normally produce in 60 minutes of play. It measures chance creation, whether or not the puck went in.', read: 'Higher is better.' },
+  xga60: { term: 'Expected goals against per 60 minutes', abbr: 'xGA/60', desc: 'How many goals the chances they give up would normally produce in 60 minutes. It measures team defense separately from the goalie.', read: 'Lower is better.' },
+  shPct: { term: 'Shooting percentage', abbr: 'Sh%', desc: 'The share of shots on goal that went in.', read: 'Higher is better, but it swings with luck. Very high or very low numbers usually drift back toward average.' },
+  svPct: { term: 'Save percentage', abbr: 'Sv%', desc: 'The share of shots on goal that were stopped. .900 means 90 saves on every 100 shots.', read: 'Higher is better. It doesn\'t account for how hard the shots were.' },
+  finishing: { term: 'Finishing', abbr: 'Finishing / Fin', desc: 'Actual goals minus expected goals. It shows whether the team or player is scoring more or less than their chances usually produce.', read: '+5 means five more goals than expected. A minus means chances are being missed, or goalies are stealing them.' },
+  goaltending: { term: 'Goaltending', abbr: 'Goaltending', desc: 'Goals the team was expected to allow minus goals it actually allowed.', read: 'Plus means the goalies are bailing the team out. Minus means they let in more than they should.' },
+  diffs: { term: 'Goal difference vs expected', abbr: 'G diff / xG diff', desc: 'Goals scored minus goals allowed, next to what that number would be if every chance paid off at a normal rate.', read: 'If the first number is much lower than the second, results are worse than the play. Much higher, and they may be running hot.' },
+  impact: { term: 'Impact', abbr: 'Impact', desc: 'How much better or worse the team\'s share of chances is with this player on the ice at 5-on-5, scaled up by how much they play.', read: 'Plus helps, minus hurts. Linemates and tough matchups affect it too.' },
+  gp: { term: 'Games played', abbr: 'GP', desc: 'Games this player has appeared in this season.', read: 'Fewer games means the other numbers are less reliable.' },
+  toi: { term: 'Time on ice', abbr: 'TOI', desc: 'Average minutes played per game, in all situations.', read: 'More minutes usually means more trust from the coach.' },
+  gIxg: { term: 'Goals and individual expected goals', abbr: 'G · ixG', desc: 'Goals the player scored, then the goals a typical shooter would score on the same shots.', read: 'First number higher: finishing well. Second number higher: getting chances but not scoring.' },
+  onXgPct: { term: 'On-ice expected goals share', abbr: 'xG% (player or line)', desc: 'While this player or group is on the ice at 5-on-5, the share of dangerous chances that go the team\'s way.', read: 'Above 50% means they get more than they give up. Here, 54% or more is green and 45% or less is red.' },
+  rel: { term: 'Relative expected goals share', abbr: 'Rel', desc: 'The team\'s share of chances with this player on the ice minus its share when they\'re on the bench, at 5-on-5.', read: '+3 means the team\'s share is 3 percentage points better with them out there.' },
+  gfga: { term: 'Goals for and against', abbr: 'GF-GA', desc: 'Goals scored by the team, then goals allowed, while this player or group was on the ice at 5-on-5.', read: 'First number higher is good, though a few bounces can swing it.' },
+  min: { term: 'Minutes together', abbr: 'Min', desc: 'Total 5-on-5 minutes this group has played together this season.', read: 'Be careful with small numbers. Under 100 minutes is a small sample.' },
+  cfPct: { term: 'Shot attempt share (Corsi)', abbr: 'CF%', desc: 'Of all shot attempts at 5-on-5, including misses and blocks, the share taken by this team while the group is on the ice. A stand-in for who has the puck.', read: 'Above 50% means they shoot more than they\'re shot at.' },
+  gaXga: { term: 'Goals against and expected against', abbr: 'GA · xGA', desc: 'Goals the goalie allowed, then the goals expected from the shots they faced.', read: 'First number lower is good: they\'re stopping shots that usually go in.' },
+  gsax: { term: 'Goals saved above expected', abbr: 'GSAx', desc: 'Expected goals against minus actual goals against. It credits goalies for the difficulty of the shots, which save percentage doesn\'t.', read: '+5 means five goals saved beyond what was expected. Minus means they allowed extra.' },
+  gsaxRank: { term: 'League rank', abbr: 'League rank', desc: 'Where this goalie\'s GSAx ranks among NHL goalies with at least 10 games.', read: '#1 is best.' },
+};

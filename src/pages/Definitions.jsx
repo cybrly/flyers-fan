@@ -1,4 +1,4 @@
-import { STAT_GLOSSARY } from '../data/statGlossary.js';
+import { ANALYTICS_GLOSSARY, REPORT_GLOSSARY } from '../data/statGlossary.js';
 import { LEAGUE_SV, LEAGUE_GAA, LEAGUE_SH } from '../data/live.js';
 import { useMemo, useState } from 'react';
 import { Search, BookOpen } from 'lucide-react';
@@ -23,9 +23,10 @@ import { Section, SectionBand } from '../components/primitives.jsx';
 const CATEGORIES = [
   {
     id: 'analytics',
-    title: 'Analytics Page',
+    title: 'Analytics & Report Cards',
     color: 'orange',
-    items: Object.values(STAT_GLOSSARY).map(({ term, abbr, desc, read }) => ({ term, abbr, desc, note: read, where: 'Analytics' })),
+    items: [[ANALYTICS_GLOSSARY, 'Analytics'], [REPORT_GLOSSARY, 'Player']].flatMap(([group, where]) =>
+      Object.values(group).map(({ term, abbr, desc, read }) => ({ term, abbr, desc, note: read, where }))),
   },
   {
     id: 'skater',
@@ -71,7 +72,6 @@ const CATEGORIES = [
       { term: 'Save %',              abbr: 'SV%',   desc: `Saves divided by shots against. League average is ${LEAGUE_SV.toFixed(3).slice(1)} this season.`, where: 'Game Tape · Goalies · Compare' },
       { term: 'Shutouts',            abbr: 'SO',    desc: 'Games the goalie played the entire 60 minutes and gave up zero goals.', where: 'Goalies · Compare' },
       { term: 'Quality Start %',     abbr: 'QS%',   desc: 'Share of starts where the goalie\'s save percentage matched or beat league-average. Better signal than W/L because team scoring doesn\'t skew it.', where: 'Goalies · Compare' },
-      { term: 'Goals Saved Above Expected', abbr: 'GSAx / GSAE', desc: 'How many goals a goalie has prevented compared to a league-average netminder facing the same shots. Positive = above average. Built off the lightweight xG model.', where: 'Goalies · Trends', note: 'Requires shot location data; absent on partial-game feeds.' },
       { term: 'Zone Save %',         abbr: '—',     desc: 'Save % broken out by where the shot came from on the ice (slot, point, perimeter). Highlights whether a goalie is being beaten on bad shots vs being hung out to dry.', where: 'Game Tape · Goalies' },
     ],
   },
@@ -117,7 +117,7 @@ const CATEGORIES = [
     title: 'Shot Map & Expected Goals',
     color: 'warm',
     items: [
-      { term: 'Expected Goals', abbr: 'xG',   desc: 'Probability a given shot becomes a goal, based on distance, angle, and shot type. A 0.30 xG shot is a 30% scoring chance.', where: 'Game Tape · Live Shot Ticker', note: 'Lightweight in-house model — directional rather than perfectly calibrated. Use it for "was that a good chance?" not for trade analysis.' },
+      { term: 'Expected Goals', abbr: 'xG',   desc: 'Probability a given shot becomes a goal, based on distance, angle, and shot type. A 0.30 xG shot is a 30% scoring chance.', where: 'Game Tape · Live Shot Ticker', note: 'Game Tape uses our own model so it can update live. Analytics and report cards use MoneyPuck\'s season data, so the two can differ slightly.' },
       { term: 'High-Danger',   abbr: 'HD',    desc: 'Shot from the slot or low inside the dots — historically the highest-conversion areas. Flagged orange on the shot map.', where: 'Game Tape · Goalie Heat Map' },
       { term: 'Medium-Danger', abbr: 'MD',    desc: 'Shot from the upper slot or wide of the slot — moderate scoring chance.', where: 'Game Tape' },
       { term: 'Low-Danger',    abbr: 'LD',    desc: 'Long-distance / sharp-angle shot. Most shots from the point fall here.', where: 'Game Tape' },

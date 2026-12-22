@@ -7,6 +7,7 @@ import { TeamLogo } from '../components/Logo.jsx';
 import { LEAGUE_SV } from '../data/live.js';
 import { useNHL } from '../api.js';
 import { GoalieEdgePanel } from '../components/EdgeStats.jsx';
+import { StatTip } from '../components/StatTip.jsx';
 
 // Goalie-only tracker. Shows season totals per goalie plus a per-game
 // trend of save% and GAA derived from /v1/player/{id}/game-log. Two
@@ -101,19 +102,19 @@ const GoalieRow = ({ goalie, seasonStr }) => {
             </div>
             <div className="grid grid-cols-4 gap-3 mt-2 text-[11px] font-mono tabular-nums">
               <div>
-                <div className="text-[9px] text-white/35 uppercase tracking-wider">Save %</div>
+                <div className="text-[9px] text-white/35 uppercase tracking-wider"><StatTip stat="svPct">Save %</StatTip></div>
                 <div className="text-[var(--team-accent)]">{goalie.savePct != null ? `${goalie.savePct.toFixed(1)}%` : '—'}</div>
               </div>
               <div>
-                <div className="text-[9px] text-white/35 uppercase tracking-wider">GAA</div>
+                <div className="text-[9px] text-white/35 uppercase tracking-wider"><StatTip stat="gaa">GAA</StatTip></div>
                 <div className="text-red-400">{goalie.gaa != null ? goalie.gaa.toFixed(2) : '—'}</div>
               </div>
               <div>
-                <div className="text-[9px] text-white/35 uppercase tracking-wider">SO</div>
+                <div className="text-[9px] text-white/35 uppercase tracking-wider"><StatTip stat="shutouts">SO</StatTip></div>
                 <div className="text-emerald-400">{goalie.so || 0}</div>
               </div>
               <div>
-                <div className="text-[9px] text-white/35 uppercase tracking-wider">QS%</div>
+                <div className="text-[9px] text-white/35 uppercase tracking-wider"><StatTip stat="qsPct">QS%</StatTip></div>
                 <div className="text-sky-300">{qualityStarts.pct}%</div>
               </div>
             </div>

@@ -7,6 +7,7 @@ import { TeamLogoBg } from '../components/Watermark.jsx';
 import { tiebreakReason } from '../lib/stats.js';
 import { recordStr, pointsBehindLeader } from '../lib/hockey.js';
 import { ShareButton } from '../components/SharePanel.jsx';
+import { StatTip } from '../components/StatTip.jsx';
 
 const clinchChip = (c) => {
   if (c === 'z') return <Chip tone="amber">PRES</Chip>;
@@ -112,15 +113,15 @@ export const Standings = ({ standings, offseason }) => {
               <tr className="text-[10px] font-mono text-white/35 uppercase tracking-wider border-b border-white/[0.05]">
                 <th className="font-normal text-left px-4 h-9 w-[36px]">#</th>
                 <th className="font-normal text-left px-2 h-9">Team</th>
-                <th className="font-normal text-right px-2 h-9 w-[44px]">GP</th>
-                <th className="font-normal text-right px-2 h-9 w-[44px]">W</th>
-                <th className="font-normal text-right px-2 h-9 w-[44px]">L</th>
-                <th className="font-normal text-right px-2 h-9 w-[44px]">OT</th>
-                <th className="font-normal text-right px-2 h-9 w-[54px]">PTS</th>
-                <th className="font-normal text-right px-2 h-9 w-[44px] hidden lg:table-cell">ROW</th>
-                <th className="font-normal text-right px-2 h-9 w-[60px]">P%</th>
-                <th className="font-normal text-right px-2 h-9 w-[50px]">DIFF</th>
-                <th className="font-normal text-center px-2 h-9 w-[120px]">Points Share</th>
+                <th className="font-normal text-right px-2 h-9 w-[44px]"><StatTip stat="teamGp">GP</StatTip></th>
+                <th className="font-normal text-right px-2 h-9 w-[44px]"><StatTip stat="wins">W</StatTip></th>
+                <th className="font-normal text-right px-2 h-9 w-[44px]"><StatTip stat="losses">L</StatTip></th>
+                <th className="font-normal text-right px-2 h-9 w-[44px]"><StatTip stat="otl">OT</StatTip></th>
+                <th className="font-normal text-right px-2 h-9 w-[54px]"><StatTip stat="teamPts">PTS</StatTip></th>
+                <th className="font-normal text-right px-2 h-9 w-[44px] hidden lg:table-cell"><StatTip stat="row">ROW</StatTip></th>
+                <th className="font-normal text-right px-2 h-9 w-[60px]"><StatTip stat="ptsPct">P%</StatTip></th>
+                <th className="font-normal text-right px-2 h-9 w-[50px]"><StatTip stat="goalDiff">DIFF</StatTip></th>
+                <th className="font-normal text-center px-2 h-9 w-[120px]"><StatTip stat="ptsShare">Points Share</StatTip></th>
                 <th className="font-normal text-right px-4 h-9 w-[110px]">Status</th>
               </tr>
             </thead>

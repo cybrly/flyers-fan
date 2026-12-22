@@ -1,3 +1,17 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Readability: the dimmest text shades fall below the 4.5:1 contrast minimum on
+   this background, and 8-9px text is too small. Lift them in one place, keeping
+   their order. white/15 and white/20 are left alone; they're only separators. */
+@layer utilities {
+  .text-white\/25 { color: rgb(255 255 255 / 0.47); }
+  .text-white\/28, .text-white\/30 { color: rgb(255 255 255 / 0.50); }
+  .text-white\/35 { color: rgb(255 255 255 / 0.53); }
+  .text-white\/40 { color: rgb(255 255 255 / 0.56); }
+  .text-white\/45 { color: rgb(255 255 255 / 0.59); }
+  .text-white\/50 { color: rgb(255 255 255 / 0.62); }
+  .text-white\/55 { color: rgb(255 255 255 / 0.65); }
+  .text-\[8px\], .text-\[9px\] { font-size: 10px; }
+}

@@ -10,7 +10,7 @@ import { Chip } from './primitives.jsx';
 
 /**
  * @param {object} props
- * @param {'game'|'standings'|'player'|'brand'} props.type
+ * @param {'game'|'standings'|'player'|'report'|'brand'} props.type
  * @param {string} [props.gameId]
  * @param {string} [props.playerId]
  * @param {string} [props.label] - button label
@@ -23,7 +23,7 @@ export function ShareButton({ type = 'brand', gameId, playerId, label = 'Share' 
     const params = new URLSearchParams();
     if (type === 'game' && gameId) params.set('game', gameId);
     if (type === 'standings') params.set('panel', 'standings');
-    if (type === 'player' && playerId) { params.set('panel', 'player'); params.set('player', playerId); }
+    if ((type === 'player' || type === 'report') && playerId) { params.set('panel', type); params.set('player', playerId); }
     const qs = params.toString();
     return qs ? `${base}?${qs}` : base;
   }, [type, gameId, playerId]);

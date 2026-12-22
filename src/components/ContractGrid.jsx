@@ -144,7 +144,8 @@ export const ContractGrid = ({ roster }) => {
       title="Year-by-Year Contracts"
       action={<span className="text-[10px] font-mono text-white/40 uppercase tracking-wider">current + next 4 seasons</span>}
     >
-      {/* Header */}
+      {/* Header scrolls sideways with the rows on phones */}
+      <div className="overflow-x-auto"><div className="min-w-[680px]">
       <div className="grid grid-cols-[44px_1fr_repeat(5,minmax(74px,1fr))_56px] items-center gap-2 px-3 h-9 border-b border-white/[0.05] text-[10px] font-mono text-white/40 uppercase tracking-wider">
         <span></span>
         <span>Player</span>
@@ -152,7 +153,7 @@ export const ContractGrid = ({ roster }) => {
         <span className="text-right">Status</span>
       </div>
 
-      <div className="overflow-x-auto">
+      <div>
         <Group
           title="Forwards"
           color="bg-[var(--team-accent)]"
@@ -175,6 +176,7 @@ export const ContractGrid = ({ roster }) => {
           totals={seasons.map((y) => totalsForSeason(groups.goa, y))}
         />
       </div>
+      </div></div>
 
       <div className="px-3 py-2 border-t border-white/[0.05] text-[10px] font-mono text-white/35 leading-relaxed">
         Cap hit by season, from team announcements and news reports. Includes signed extensions. ELC = entry-level deal with no confirmed cap hit; the link opens that player on CapWages. UFA / RFA marks the summer a deal expires.

@@ -8,6 +8,7 @@
 //   /api/og?game=12345   → score-card for that game (host-aware framing)
 //   /api/og?panel=standings → conference standings card
 //   /api/og?panel=player&player=8478402 → player card
+//   /api/og?panel=report&player=8478402 → player report card
 //
 // Powered by @vercel/og (Satori). Plain .js (no JSX) so Vercel's
 // serverless-function detection picks it up. Critically, no remote
@@ -23,6 +24,7 @@
 //                          (away on left, home on right, no team bias)
 
 import { ImageResponse } from '@vercel/og';
+import { getReport } from './_lib/report.js';
 
 export const config = { runtime: 'edge' };
 
@@ -104,6 +106,13 @@ export default async function handler(req) {
     if (panel === 'standings') {
       const standings = await fetchStandings();
       tree = standings ? standingsCard(standings, hostInfo) : brandCard(hostInfo);
+    } else if (panel === 'report' && playerId) {
+      const report = await getReport(playerId).catch(() => null);
+      if (report?.enough) tree = reportCard(report, hostInfo);
+      else {
+        const player = await fetchPlayer(playerId);
+        tree = player ? playerCard(player, hostInfo) : brandCard(hostInfo);
+      }
     } else if (panel === 'player' && playerId) {
       const player = await fetchPlayer(playerId);
       tree = player ? playerCard(player, hostInfo) : brandCard(hostInfo);
@@ -367,6 +376,33 @@ function playerCard(player, hostInfo) {
     div({ style: { display: 'flex', fontSize: 18, color: 'rgba(255,255,255,0.55)', zIndex: 1 } }, `${player.position || '?'} · #${player.sweaterNumber || '?'} · ${bgAbbr}`),
     stats && div({ style: { display: 'flex', fontSize: 36, fontWeight: 700, color: SITE_ACCENT_LITE, zIndex: 1, marginTop: 8 } }, stats),
     div({ style: { display: 'flex', position: 'absolute', bottom: 36, fontSize: 14, color: 'rgba(255,255,255,0.3)', letterSpacing: 2 } }, 'UNOFFICIAL · NOT AFFILIATED WITH THE NHL'),
+  );
+}
+
+function reportCard(report, hostInfo) {
+  const color = (p) => (p >= 75 ? '#34D399' : p <= 25 ? '#F87171' : 'rgba(255,255,255,0.55)');
+  return div(
+    { style: { height: '100%', width: '100%', display: 'flex', flexDirection: 'column', background: '#050505', color: '#E8E8E8', fontFamily: 'system-ui, -apple-system, sans-serif', padding: '44px 56px 32px', position: 'relative' } },
+    div({ style: { display: 'flex', position: 'absolute', top: 0, left: 0, right: 0, height: 8, background: SITE_ACCENT } }),
+    div({ style: { display: 'flex', justifyContent: 'space-between', fontSize: 20, color: SITE_ACCENT_LITE, letterSpacing: 2 } },
+      div({ style: { display: 'flex' } }, `REPORT CARD · ${report.team}`),
+      div({ style: { display: 'flex', color: 'rgba(255,255,255,0.6)' } }, hostInfo.brand),
+    ),
+    div({ style: { display: 'flex', fontSize: 64, fontWeight: 800, letterSpacing: -2 } }, report.name),
+    div({ style: { display: 'flex', fontSize: 22, color: 'rgba(255,255,255,0.65)' } }, `Better than what percent of NHL ${report.group}?`),
+    div({ style: { display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 16, flex: 1 } },
+      ...report.metrics.map((m) => div(
+        { style: { display: 'flex', alignItems: 'center', gap: 24 } },
+        div({ style: { display: 'flex', width: 230, fontSize: 26 } }, m.label),
+        div({ style: { display: 'flex', flex: 1, height: 20, borderRadius: 10, background: 'rgba(255,255,255,0.10)' } },
+          div({ style: { display: 'flex', width: `${Math.max(3, m.percentile)}%`, height: 20, borderRadius: 10, background: color(m.percentile) } })),
+        div({ style: { display: 'flex', width: 90, justifyContent: 'flex-end', fontSize: 28, fontWeight: 700, color: color(m.percentile) } }, `${m.percentile}%`),
+      )),
+    ),
+    div({ style: { display: 'flex', justifyContent: 'space-between', fontSize: 15, color: 'rgba(255,255,255,0.5)' } },
+      div({ style: { display: 'flex' } }, `${report.gp} games · players with ${report.minGp}+ games · Data: MoneyPuck.com`),
+      div({ style: { display: 'flex' } }, 'Unofficial · not affiliated with the NHL'),
+    ),
   );
 }
 

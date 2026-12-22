@@ -20,7 +20,7 @@ jobs:
           node-version: 22
       - run: npm install --no-audit --no-fund
       - name: Unit tests
-        run: node --test src/lib/*.test.mjs src/data/*.test.mjs
+        run: node --test src/lib/*.test.mjs src/data/*.test.mjs api/_lib/*.test.mjs
       - name: Refresh facts and audit feeds
         id: audit
         continue-on-error: true

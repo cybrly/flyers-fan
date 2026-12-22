@@ -5,6 +5,7 @@ import { useNHL } from '../api.js';
 import { Label, Skeleton } from './primitives.jsx';
 import { TeamLogo } from './Logo.jsx';
 import { navigate, playerHref } from '../router.js';
+import { StatTip } from './StatTip.jsx';
 
 const StatCell = ({ label, value }) => (
   <div className="flex flex-col gap-0.5 px-3 py-2 border border-white/[0.05] rounded-md bg-white/[0.02]">
@@ -145,20 +146,20 @@ export const PlayerModal = ({ playerId, onClose }) => {
                       <th className="font-normal text-left py-1">Opp</th>
                       {isSkater ? (
                         <>
-                          <th className="font-normal text-right py-1 w-[36px]">G</th>
-                          <th className="font-normal text-right py-1 w-[36px]">A</th>
-                          <th className="font-normal text-right py-1 w-[36px]">P</th>
-                          <th className="font-normal text-right py-1 w-[40px]">+/–</th>
-                          <th className="font-normal text-right py-1 w-[44px]">SOG</th>
-                          <th className="font-normal text-right py-1 w-[60px]">TOI</th>
+                          <th className="font-normal text-right py-1 w-[36px]"><StatTip stat="goals">G</StatTip></th>
+                          <th className="font-normal text-right py-1 w-[36px]"><StatTip stat="assists">A</StatTip></th>
+                          <th className="font-normal text-right py-1 w-[36px]"><StatTip stat="points">P</StatTip></th>
+                          <th className="font-normal text-right py-1 w-[40px]"><StatTip stat="plusMinus">+/–</StatTip></th>
+                          <th className="font-normal text-right py-1 w-[44px]"><StatTip stat="sog">SOG</StatTip></th>
+                          <th className="font-normal text-right py-1 w-[60px]"><StatTip stat="gameToi">TOI</StatTip></th>
                         </>
                       ) : (
                         <>
-                          <th className="font-normal text-right py-1 w-[44px]">SV%</th>
-                          <th className="font-normal text-right py-1 w-[44px]">SA</th>
-                          <th className="font-normal text-right py-1 w-[44px]">GA</th>
-                          <th className="font-normal text-right py-1 w-[60px]">TOI</th>
-                          <th className="font-normal text-right py-1 w-[40px]">Dec</th>
+                          <th className="font-normal text-right py-1 w-[44px]"><StatTip stat="svPct">SV%</StatTip></th>
+                          <th className="font-normal text-right py-1 w-[44px]"><StatTip stat="sa">SA</StatTip></th>
+                          <th className="font-normal text-right py-1 w-[44px]"><StatTip stat="ga">GA</StatTip></th>
+                          <th className="font-normal text-right py-1 w-[60px]"><StatTip stat="gameToi">TOI</StatTip></th>
+                          <th className="font-normal text-right py-1 w-[40px]"><StatTip stat="decision">Dec</StatTip></th>
                         </>
                       )}
                     </tr>

@@ -71,6 +71,12 @@ function teamMetrics(rows) {
   });
 }
 
+// Average of the 32 teams' values.
+function leagueAvg(rows, key) {
+  const vals = rows.map((r) => r[key]).filter((v) => v != null);
+  return vals.length ? r3(vals.reduce((a, b) => a + b, 0) / vals.length) : null;
+}
+
 const LOWER_BETTER = new Set(['xga60', 'ga60']);
 const TEAM_KEYS = ['xgPct', 'cfPct', 'xgf60', 'xga60', 'gf60', 'ga60', 'shPct', 'svPct', 'finishing', 'saving'];
 
@@ -81,7 +87,7 @@ function teamBlock(allRows, team, situation) {
   const out = { gp: me.gp, gf: me.gf, ga: me.ga, xgf: r1(me.xgf), xga: r1(me.xga) };
   for (const k of TEAM_KEYS) {
     const v = me[k];
-    out[k] = { value: k.endsWith('Pct') ? r3(v) : r2(v), rank: rankOf(rows, team, k, LOWER_BETTER.has(k)) };
+    out[k] = { value: k.endsWith('Pct') ? r3(v) : r2(v), rank: rankOf(rows, team, k, LOWER_BETTER.has(k)), avg: leagueAvg(rows, k) };
   }
   return out;
 }

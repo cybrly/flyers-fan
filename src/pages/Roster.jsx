@@ -11,6 +11,7 @@ import { Hometowns } from '../components/Hometowns.jsx';
 import { Birthdays } from '../components/Birthdays.jsx';
 import { ProjectedLineup } from '../components/ProjectedLineup.jsx';
 import { TeamLogo } from '../components/Logo.jsx';
+import { StatTip } from '../components/StatTip.jsx';
 
 const HEIGHT = (inches) => inches ? `${Math.floor(inches / 12)}'${inches % 12}"` : '—';
 
@@ -170,7 +171,7 @@ const Leaderboard = ({ rows, columns, title, withPtsBar = false }) => {
             <th className="font-normal text-left px-2 h-8">Player</th>
             {withPtsBar && <th className="font-normal text-left px-2 h-8 w-[68px]">G/A</th>}
             {columns.map((c) => (
-              <th key={c.k} className="font-normal text-right px-2 h-8 w-[44px]">{c.label}</th>
+              <th key={c.k} className="font-normal text-right px-2 h-8 w-[44px]"><StatTip stat={c.stat}>{c.label}</StatTip></th>
             ))}
           </tr>
         </thead>
@@ -270,22 +271,22 @@ export const Roster = ({ roster, clubStats, prospects, draftPicks }) => {
             withPtsBar
             rows={pointLeaders}
             columns={[
-              { k: 'gp', label: 'GP' },
-              { k: 'g', label: 'G', highlight: true },
-              { k: 'a', label: 'A' },
-              { k: 'pts', label: 'P', highlight: true },
-              { k: 'pm', label: '+/–', fmt: (v) => v > 0 ? `+${v}` : v },
+              { k: 'gp', stat: 'gp', label: 'GP' },
+              { k: 'g', stat: 'goals', label: 'G', highlight: true },
+              { k: 'a', stat: 'assists', label: 'A' },
+              { k: 'pts', stat: 'points', label: 'P', highlight: true },
+              { k: 'pm', stat: 'plusMinus', label: '+/–', fmt: (v) => v > 0 ? `+${v}` : v },
             ]}
           />
           <Leaderboard
             title="Goalie Stats"
             rows={goalieLeaders}
             columns={[
-              { k: 'gp', label: 'GP' },
-              { k: 'w', label: 'W', highlight: true },
-              { k: 'savePct', label: 'SV%', fmt: (v) => v != null ? `${v}%` : '—' },
-              { k: 'gaa', label: 'GAA', fmt: (v) => v != null ? v.toFixed(2) : '—' },
-              { k: 'so', label: 'SO' },
+              { k: 'gp', stat: 'gp', label: 'GP' },
+              { k: 'w', stat: 'wins', label: 'W', highlight: true },
+              { k: 'savePct', stat: 'svPct', label: 'SV%', fmt: (v) => v != null ? `${v}%` : '—' },
+              { k: 'gaa', stat: 'gaa', label: 'GAA', fmt: (v) => v != null ? v.toFixed(2) : '—' },
+              { k: 'so', stat: 'shutouts', label: 'SO' },
             ]}
           />
         </div>
@@ -417,12 +418,12 @@ const IceTimeLeaderboard = ({ skaters }) => {
       title="Ice Time Leaders"
       action={<span className="text-[10px] font-mono text-white/40">avg per game{hasSplit ? ' · EV · PP · SH' : ''}</span>}
     >
-      <div className="px-4 py-2 grid grid-cols-[24px_2fr_1fr_180px_64px] gap-3 text-[9px] font-mono text-white/35 uppercase tracking-wider border-b border-white/[0.05]">
+      <div className="px-4 py-2 grid grid-cols-[20px_minmax(0,1fr)_28px_80px_44px] sm:grid-cols-[24px_2fr_1fr_180px_64px] gap-3 text-[9px] font-mono text-white/35 uppercase tracking-wider border-b border-white/[0.05]">
         <span>#</span>
         <span>Player</span>
         <span>Pos</span>
-        <span>{hasSplit ? 'Ice time split' : 'Ice time'}</span>
-        <span className="text-right">ATOI</span>
+        <span className="whitespace-nowrap">Ice time</span>
+        <span className="text-right"><StatTip stat="atoi">ATOI</StatTip></span>
       </div>
       <div className="divide-y divide-white/[0.04]">
         {rows.map((p, i) => {
@@ -432,7 +433,7 @@ const IceTimeLeaderboard = ({ skaters }) => {
           const total = ev + pp + sh || p.avgToi || 1;
           const widthPct = (p.avgToi / maxToi) * 100;
           return (
-            <div key={p.id} className="grid grid-cols-[24px_2fr_1fr_180px_64px] gap-3 items-center px-4 h-10 hover:bg-white/[0.02]">
+            <div key={p.id} className="grid grid-cols-[20px_minmax(0,1fr)_28px_80px_44px] sm:grid-cols-[24px_2fr_1fr_180px_64px] gap-3 items-center px-4 h-10 hover:bg-white/[0.02]">
               <span className={cx('text-[10px] font-mono tabular-nums',
                 i === 0 ? 'text-amber-300 font-semibold'
                 : i === 1 ? 'text-white/65'
@@ -441,7 +442,7 @@ const IceTimeLeaderboard = ({ skaters }) => {
               )}>{i + 1}</span>
               <span className="flex items-center gap-2 min-w-0">
                 <Headshot src={p.headshot} num={p.num} size={22} />
-                <PlayerLink playerId={p.id}>{p.name}</PlayerLink>
+                <PlayerLink playerId={p.id} className="text-[12px] sm:text-[13px] truncate min-w-0">{p.name}</PlayerLink>
               </span>
               <span className="text-[10px] font-mono text-white/45">{p.pos}</span>
               <div className="relative h-3 bg-white/[0.03] rounded-sm overflow-hidden" style={{ width: `${widthPct}%`, minWidth: 48 }}>

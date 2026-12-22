@@ -1,0 +1,42 @@
+// Why a finished game went the way it did. The goal difference splits exactly
+// into three parts:
+//   chances      our xG - their xG
+//   finishing    our goals - our xG
+//   goaltending  their xG - their goals
+const r1 = (v) => Math.round(v * 10) / 10;
+
+/**
+ * @param {object} g - { us, them, xgUs, xgThem, shootout } final score and xG
+ * @returns {{ headline, parts: {key,label,value,text}[], diff } | null}
+ */
+export function gameVerdict({ us, them, xgUs, xgThem, shootout = false }, team = 'They') {
+  if ([us, them, xgUs, xgThem].some((v) => !Number.isFinite(v)) || us === them || xgUs + xgThem === 0) return null;
+  const won = us > them;
+  // The shootout winner's extra goal isn't a real goal, so those games are ties.
+  const gUs = shootout && won ? us - 1 : us;
+  const gThem = shootout && !won ? them - 1 : them;
+  const xu = r1(xgUs); const xt = r1(xgThem);
+  const chances = r1(xu - xt); const finishing = r1(gUs - xu); const goaltending = r1(xt - gThem);
+
+  const side = chances >= 0.5 ? 'more' : chances <= -0.5 ? 'fewer' : 'even';
+  const parts = [
+    { key: 'chances', label: 'Chances', value: chances, text: side === 'even' ? 'The scoring chances were about even.' : `They created ${side === 'more' ? 'better' : 'worse'} chances than the other team.` },
+    { key: 'finishing', label: 'Finishing', value: finishing, text: Math.abs(finishing) < 0.5 ? 'They scored about as often as their chances deserved.' : `They scored ${finishing > 0 ? 'more' : 'less'} than their chances deserved.` },
+    { key: 'goaltending', label: 'Goaltending', value: goaltending, text: Math.abs(goaltending) < 0.5 ? 'The goaltending was about average.' : `They allowed ${goaltending > 0 ? 'fewer' : 'more'} goals than the chances against them deserved.` },
+  ];
+
+  // The part that pushed hardest toward the actual result.
+  const main = [...parts].sort((a, b) => (won ? b.value - a.value : a.value - b.value))[0].key;
+  let headline;
+  if (shootout) {
+    headline = `${team} ${won ? 'won' : 'lost'} in a shootout after ${side === 'more' ? 'creating the better chances' : side === 'fewer' ? 'being out-chanced' : 'an even game'}.`;
+  } else if (won) {
+    const how = main === 'chances' ? 'by creating the better chances' : main === 'finishing' ? 'on finishing' : 'on goaltending';
+    headline = main !== 'chances' && side === 'fewer' ? `${team} were out-chanced but won ${how}.` : `${team} won ${how}.`;
+  } else {
+    const how = main === 'finishing' ? 'on finishing' : 'on goaltending';
+    if (main === 'chances') headline = `${team} lost because they were out-chanced.`;
+    else headline = side === 'more' ? `${team} had the better chances but lost ${how}.` : `${team} lost ${how}.`;
+  }
+  return { headline, parts, diff: gUs - gThem };
+}

@@ -84,10 +84,9 @@ export function dashboardNarrative({ standings, schedule, streak, series }) {
  * @param {object} opts
  * @param {object} opts.game - adaptGame result
  * @param {object} [opts.topScorer] - { name, goals, assists, points }
- * @param {object} [opts.xg] - { totalUs, totalThem }
  * @returns {string} recap text
  */
-export function postGameRecap({ game, topScorer, xg }) {
+export function postGameRecap({ game, topScorer }) {
   if (!game) return '';
   const parts = [];
   const won = game.score.us > game.score.them;
@@ -103,19 +102,6 @@ export function postGameRecap({ game, topScorer, xg }) {
     if (topScorer.goals) statLine.push(plural(topScorer.goals, 'goal'));
     if (topScorer.assists) statLine.push(plural(topScorer.assists, 'assist'));
     parts.push(`${topScorer.name} led the way with ${statLine.join(' and ')}.`);
-  }
-
-  // xG context
-  if (xg) {
-    const xgDiff = xg.totalUs - xg.totalThem;
-    if (won && xgDiff < -0.5) {
-      parts.push(`The xG model gave the edge to ${opp} (${xg.totalThem.toFixed(1)}–${xg.totalUs.toFixed(1)}) — the ${teamShort()} stole one.`);
-    } else if (!won && xgDiff > 0.5) {
-      parts.push(`Expected goals favored the ${teamShort()} ${xg.totalUs.toFixed(1)}–${xg.totalThem.toFixed(1)} — an unlucky result.`);
-    } else if (Math.abs(xgDiff) > 1.0) {
-      const dominant = xgDiff > 0 ? teamShort() : opp;
-      parts.push(`${dominant} dominated expected goals ${Math.max(xg.totalUs, xg.totalThem).toFixed(1)}–${Math.min(xg.totalUs, xg.totalThem).toFixed(1)}.`);
-    }
   }
 
   // Shot differential

@@ -10,6 +10,7 @@ import { adaptSchedule } from '../adapters.js';
 import { adaptRecords } from '../lib/records.js';
 import { adaptTeamEdge } from '../adapters-edge.js';
 import { HistoricalStandings } from '../components/HistoricalStandings.jsx';
+import { StatTip } from '../components/StatTip.jsx';
 
 // Season trajectory chart — multi-line plot of GF / GA / Diff (cumulative),
 // 5-game rolling form, points pace, plus an optional per-player cumulative
@@ -1026,10 +1027,10 @@ const SituationalSplits = ({ splits, clubStats }) => {
                   <th className="font-normal text-left px-4 h-9">Month</th>
                   <th className="font-normal text-right px-2 h-9 w-[44px]">GP</th>
                   <th className="font-normal text-right px-2 h-9 w-[64px]">Record</th>
-                  <th className="font-normal text-right px-2 h-9 w-[60px]">GF</th>
-                  <th className="font-normal text-right px-2 h-9 w-[60px]">GA</th>
-                  <th className="font-normal text-right px-2 h-9 w-[64px]">Diff</th>
-                  <th className="font-normal text-right px-4 h-9 w-[80px]">Win %</th>
+                  <th className="font-normal text-right px-2 h-9 w-[60px]"><StatTip stat="gf">GF</StatTip></th>
+                  <th className="font-normal text-right px-2 h-9 w-[60px]"><StatTip stat="ga">GA</StatTip></th>
+                  <th className="font-normal text-right px-2 h-9 w-[64px]"><StatTip stat="goalDiff">Diff</StatTip></th>
+                  <th className="font-normal text-right px-4 h-9 w-[80px]"><StatTip stat="winPct">Win %</StatTip></th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/[0.04]">

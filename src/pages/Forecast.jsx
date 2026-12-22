@@ -6,6 +6,7 @@ import { TeamLogo, FlyersMark } from '../components/Logo.jsx';
 import { TeamLogoBg } from '../components/Watermark.jsx';
 import { navigate } from '../router.js';
 import { startForecast } from '../lib/forecast.js';
+import { StatTip } from '../components/StatTip.jsx';
 
 // Forecast — Monte Carlo playoff-odds page.
 //
@@ -500,12 +501,12 @@ const ConferenceTable = ({ result }) => {
             <tr className="text-[10px] font-mono text-white/35 uppercase tracking-wider border-b border-white/[0.05]">
               <th className="font-normal text-left px-4 h-8 w-[44px]">#</th>
               <th className="font-normal text-left px-2 h-8">Team</th>
-              <th className="font-normal text-right px-2 h-8 w-[64px]">Now</th>
-              <th className="font-normal text-right px-2 h-8 w-[64px]">Exp</th>
-              <th className="font-normal text-right px-2 h-8 w-[80px]">Div Win</th>
-              <th className="font-normal text-right px-2 h-8 w-[80px]">Top 3</th>
-              <th className="font-normal text-right px-2 h-8 w-[80px]">WC</th>
-              <th className="font-normal text-right px-4 h-8 w-[88px]">Playoff %</th>
+              <th className="font-normal text-right px-2 h-8 w-[64px]"><StatTip stat="fcNow">Now</StatTip></th>
+              <th className="font-normal text-right px-2 h-8 w-[64px]"><StatTip stat="fcExp">Exp</StatTip></th>
+              <th className="font-normal text-right px-2 h-8 w-[80px]"><StatTip stat="fcDiv">Div Win</StatTip></th>
+              <th className="font-normal text-right px-2 h-8 w-[80px]"><StatTip stat="fcTop3">Top 3</StatTip></th>
+              <th className="font-normal text-right px-2 h-8 w-[80px]"><StatTip stat="fcWc">WC</StatTip></th>
+              <th className="font-normal text-right px-4 h-8 w-[88px]"><StatTip stat="fcPlayoff">Playoff %</StatTip></th>
             </tr>
           </thead>
           <tbody className="divide-y divide-white/[0.04]">

@@ -37,6 +37,10 @@ node api/_lib/analytics.test.mjs path/to/csv-folder
 
 Data credit: [MoneyPuck.com](https://moneypuck.com/data.htm). Check their terms before adding ads or paid features.
 
+`/api/analytics?player=<id>` compares one player with everyone at the same position who has 10+ games ([api/_lib/report.js](api/_lib/report.js)). It feeds the Report Card on player pages and the share image at `/api/og?panel=report&player=<id>`.
+
+Tooltip wording lives in [src/data/statGlossary.js](src/data/statGlossary.js). Wrap any label in `<StatTip stat="key">` to explain it. Game Tape's "Why They Won/Lost" comes from [src/lib/verdict.js](src/lib/verdict.js) and uses our own live xG model, not MoneyPuck.
+
 ## Tech stack
 
 - React 19

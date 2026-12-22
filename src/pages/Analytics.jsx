@@ -184,7 +184,7 @@ const LineTable = ({ lines, type, title }) => {
       {rows.length === 0 ? (
         <div className="p-4 text-[12px] text-white/40">No combinations with 30+ minutes yet.</div>
       ) : (
-        <table className="w-full">
+        <div className="overflow-x-auto"><table className="w-full">
           <thead className="border-b border-white/[0.06]">
             <tr className="text-left">
               <Th className="pl-4">{type === 'pair' ? 'Pair' : 'Line'}</Th>
@@ -205,11 +205,18 @@ const LineTable = ({ lines, type, title }) => {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       )}
     </Section>
   );
 };
+
+// Fuller bar = better rank among the 32 teams.
+const RankBar = ({ rank }) => (
+  <div className="mt-1 ml-auto w-16 h-1 rounded-full bg-white/[0.08] overflow-hidden" aria-hidden="true">
+    <div className={cx('h-full rounded-full', rank <= 8 ? 'bg-emerald-400' : rank >= 25 ? 'bg-red-400' : 'bg-white/45')} style={{ width: `${((33 - rank) / 32) * 100}%` }} />
+  </div>
+);
 
 const SituationRow = ({ label, block }) => {
   if (!block) return null;
@@ -217,6 +224,8 @@ const SituationRow = ({ label, block }) => {
     <Td className="text-right">
       <span className={m.rank <= 8 ? 'text-emerald-400' : m.rank >= 25 ? 'text-red-400' : 'text-white/75'}>{fmt(m.value)}</span>
       <span className="ml-1 text-[10px] font-mono text-white/30">#{m.rank}</span>
+      {m.avg != null && <div className="text-[10px] font-mono text-white/45">avg {fmt(m.avg)}</div>}
+      {m.rank != null && <RankBar rank={m.rank} />}
     </Td>
   );
   return (
@@ -325,6 +334,9 @@ export const Analytics = () => {
             </tbody>
           </table>
         </div>
+        <p className="px-4 py-2 border-t border-white/[0.05] text-[11px] text-white/55">
+          The fuller the bar, the better the rank. Green is top 8 in the league, red is bottom 8. "avg" is the league average.
+        </p>
       </Section>
 
       <SkaterTable skaters={skaters} />
@@ -335,7 +347,7 @@ export const Analytics = () => {
       </div>
 
       <Section title="Goaltending · goals saved above expected">
-        <table className="w-full">
+        <div className="overflow-x-auto"><table className="w-full">
           <thead className="border-b border-white/[0.06]">
             <tr className="text-left">
               <Th className="pl-4">Goalie</Th>
@@ -358,7 +370,7 @@ export const Analytics = () => {
               </tr>
             ))}
           </tbody>
-        </table>
+        </table></div>
       </Section>
 
       <div className="flex gap-2 text-[11px] text-white/40 leading-relaxed">

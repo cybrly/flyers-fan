@@ -112,6 +112,9 @@ export function XGChart({ events, oppAbbr = 'OPP', actualGoalsUs, actualGoalsThe
       }
     >
       <div className="px-4 py-3">
+        <p className="text-[11px] text-white/55 mb-3 leading-relaxed">
+          How many goals each team's chances would usually produce. This is our own live model; Analytics uses MoneyPuck, so the two can differ slightly.
+        </p>
         {/* Actual vs Expected comparison */}
         <div className="grid grid-cols-2 gap-px bg-white/[0.04] rounded-md overflow-hidden mb-3">
           <div className="bg-[#0C0C0C] p-2.5">

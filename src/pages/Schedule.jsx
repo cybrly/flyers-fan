@@ -5,6 +5,7 @@ import { Label, Section, Skeleton } from '../components/primitives.jsx';
 import { TeamLogo } from '../components/Logo.jsx';
 import { TeamLogoBg } from '../components/Watermark.jsx';
 import { WatchabilityPanel } from '../components/WatchabilityPanel.jsx';
+import { StatTip } from '../components/StatTip.jsx';
 
 // Fatigue score 1–5 from rest days + travel miles.
 function fatigueScore(restDays, travelMiles) {
@@ -153,10 +154,10 @@ export const Schedule = ({ schedule, monthSchedule, onOpenGame, scoreboard, stan
                 <th className="font-normal text-left px-2 h-9">Opponent</th>
                 <th className="font-normal text-center px-2 h-9 w-[60px]">Site</th>
                 <th className="font-normal text-right px-2 h-9 w-[90px]">Score</th>
-                <th className="font-normal text-right px-2 h-9 w-[60px]">Diff</th>
-                <th className="font-normal text-center px-2 h-9 w-[80px]">Rest</th>
-                <th className="font-normal text-right px-2 h-9 w-[70px]">Travel</th>
-                <th className="font-normal text-center px-2 h-9 w-[70px]">Fatigue</th>
+                <th className="font-normal text-right px-2 h-9 w-[60px]"><StatTip stat="gameDiff">Diff</StatTip></th>
+                <th className="font-normal text-center px-2 h-9 w-[80px]"><StatTip stat="rest">Rest</StatTip></th>
+                <th className="font-normal text-right px-2 h-9 w-[70px]"><StatTip stat="travel">Travel</StatTip></th>
+                <th className="font-normal text-center px-2 h-9 w-[70px]"><StatTip stat="fatigue">Fatigue</StatTip></th>
                 <th className="font-normal text-center px-2 h-9 w-[110px]">Goals</th>
                 <th className="font-normal text-center px-2 h-9 w-[140px]">Watch on</th>
                 <th className="font-normal text-right px-4 h-9 w-[50px]">Type</th>

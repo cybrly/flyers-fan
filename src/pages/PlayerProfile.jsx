@@ -13,6 +13,8 @@ import { SignaturePanel } from '../components/SignaturePanel.jsx';
 import { ContractPanel } from '../components/ContractPanel.jsx';
 import { GearPanel } from '../components/GearPanel.jsx';
 import { SkaterEdgePanel, GoalieEdgePanel } from '../components/EdgeStats.jsx';
+import { StatTip } from '../components/StatTip.jsx';
+import { ReportCard } from '../components/ReportCard.jsx';
 
 // Inline SVGs for Instagram + X. Drawn small and monochrome so they live
 // quietly in the player hero. Lucide-react v1.8 doesn't ship Instagram or
@@ -246,6 +248,8 @@ export const PlayerProfile = ({ playerId }) => {
         <GearPanel playerId={playerId} />
       </div>
 
+      <ReportCard key={playerId} playerId={playerId} />
+
       {/* NHL Edge tracking data — speed, distance, shot speed, zone time */}
       {playerId && data.position !== 'G' && <SkaterEdgePanel playerId={playerId} />}
       {playerId && data.position === 'G' && <GoalieEdgePanel playerId={playerId} />}
@@ -324,26 +328,26 @@ export const PlayerProfile = ({ playerId }) => {
                     <tr className="text-[10px] font-mono text-white/35 uppercase tracking-wider border-b border-white/[0.05]">
                       <th className="font-normal text-left px-4 h-8 w-[64px]">Season</th>
                       <th className="font-normal text-left px-2 h-8">Team</th>
-                      <th className="font-normal text-right px-2 h-8 w-[44px]">GP</th>
+                      <th className="font-normal text-right px-2 h-8 w-[44px]"><StatTip stat="gp">GP</StatTip></th>
                       {isSkater ? (
                         <>
-                          <th className="font-normal text-right px-2 h-8 w-[44px]">G</th>
-                          <th className="font-normal text-right px-2 h-8 w-[44px]">A</th>
-                          <th className="font-normal text-right px-2 h-8 w-[44px]">P</th>
-                          <th className="font-normal text-right px-2 h-8 w-[44px]">+/–</th>
-                          <th className="font-normal text-right px-2 h-8 w-[48px]">PIM</th>
-                          <th className="font-normal text-right px-2 h-8 w-[48px]">SOG</th>
-                          <th className="font-normal text-right px-4 h-8 w-[60px]">ATOI</th>
+                          <th className="font-normal text-right px-2 h-8 w-[44px]"><StatTip stat="goals">G</StatTip></th>
+                          <th className="font-normal text-right px-2 h-8 w-[44px]"><StatTip stat="assists">A</StatTip></th>
+                          <th className="font-normal text-right px-2 h-8 w-[44px]"><StatTip stat="points">P</StatTip></th>
+                          <th className="font-normal text-right px-2 h-8 w-[44px]"><StatTip stat="plusMinus">+/–</StatTip></th>
+                          <th className="font-normal text-right px-2 h-8 w-[48px]"><StatTip stat="pim">PIM</StatTip></th>
+                          <th className="font-normal text-right px-2 h-8 w-[48px]"><StatTip stat="sog">SOG</StatTip></th>
+                          <th className="font-normal text-right px-4 h-8 w-[60px]"><StatTip stat="atoi">ATOI</StatTip></th>
                         </>
                       ) : (
                         <>
-                          <th className="font-normal text-right px-2 h-8 w-[44px]">W</th>
-                          <th className="font-normal text-right px-2 h-8 w-[44px]">L</th>
-                          <th className="font-normal text-right px-2 h-8 w-[44px]">OTL</th>
-                          <th className="font-normal text-right px-2 h-8 w-[56px]">SV%</th>
-                          <th className="font-normal text-right px-2 h-8 w-[56px]">GAA</th>
-                          <th className="font-normal text-right px-2 h-8 w-[44px]">SO</th>
-                          <th className="font-normal text-right px-4 h-8 w-[56px]">SA</th>
+                          <th className="font-normal text-right px-2 h-8 w-[44px]"><StatTip stat="wins">W</StatTip></th>
+                          <th className="font-normal text-right px-2 h-8 w-[44px]"><StatTip stat="losses">L</StatTip></th>
+                          <th className="font-normal text-right px-2 h-8 w-[44px]"><StatTip stat="otl">OTL</StatTip></th>
+                          <th className="font-normal text-right px-2 h-8 w-[56px]"><StatTip stat="svPct">SV%</StatTip></th>
+                          <th className="font-normal text-right px-2 h-8 w-[56px]"><StatTip stat="gaa">GAA</StatTip></th>
+                          <th className="font-normal text-right px-2 h-8 w-[44px]"><StatTip stat="shutouts">SO</StatTip></th>
+                          <th className="font-normal text-right px-4 h-8 w-[56px]"><StatTip stat="sa">SA</StatTip></th>
                         </>
                       )}
                     </tr>
@@ -950,25 +954,25 @@ const PlayerGameLog = ({ playerId, isSkater }) => {
                   <th className="font-normal text-left px-2 h-8">Opponent</th>
                   {isSkater ? (
                     <>
-                      <th className="font-normal text-right px-2 h-8 w-[36px]">G</th>
-                      <th className="font-normal text-right px-2 h-8 w-[36px]">A</th>
-                      <th className="font-normal text-right px-2 h-8 w-[36px]">P</th>
-                      <th className="font-normal text-right px-2 h-8 w-[40px]">+/–</th>
-                      <th className="font-normal text-right px-2 h-8 w-[44px]">SOG</th>
-                      <th className="font-normal text-right px-2 h-8 w-[44px]">PIM</th>
-                      <th className="font-normal text-right px-2 h-8 w-[44px]">PPP</th>
-                      <th className="font-normal text-right px-2 h-8 w-[44px]">SHF</th>
-                      <th className="font-normal text-right px-4 h-8 w-[60px]">TOI</th>
+                      <th className="font-normal text-right px-2 h-8 w-[36px]"><StatTip stat="goals">G</StatTip></th>
+                      <th className="font-normal text-right px-2 h-8 w-[36px]"><StatTip stat="assists">A</StatTip></th>
+                      <th className="font-normal text-right px-2 h-8 w-[36px]"><StatTip stat="points">P</StatTip></th>
+                      <th className="font-normal text-right px-2 h-8 w-[40px]"><StatTip stat="plusMinus">+/–</StatTip></th>
+                      <th className="font-normal text-right px-2 h-8 w-[44px]"><StatTip stat="sog">SOG</StatTip></th>
+                      <th className="font-normal text-right px-2 h-8 w-[44px]"><StatTip stat="pim">PIM</StatTip></th>
+                      <th className="font-normal text-right px-2 h-8 w-[44px]"><StatTip stat="ppp">PPP</StatTip></th>
+                      <th className="font-normal text-right px-2 h-8 w-[44px]"><StatTip stat="shifts">SHF</StatTip></th>
+                      <th className="font-normal text-right px-4 h-8 w-[60px]"><StatTip stat="gameToi">TOI</StatTip></th>
                     </>
                   ) : (
                     <>
-                      <th className="font-normal text-right px-2 h-8 w-[44px]">Dec</th>
-                      <th className="font-normal text-right px-2 h-8 w-[52px]">SV%</th>
-                      <th className="font-normal text-right px-2 h-8 w-[44px]">SA</th>
-                      <th className="font-normal text-right px-2 h-8 w-[44px]">SV</th>
-                      <th className="font-normal text-right px-2 h-8 w-[44px]">GA</th>
-                      <th className="font-normal text-right px-2 h-8 w-[40px]">SO</th>
-                      <th className="font-normal text-right px-4 h-8 w-[60px]">TOI</th>
+                      <th className="font-normal text-right px-2 h-8 w-[44px]"><StatTip stat="decision">Dec</StatTip></th>
+                      <th className="font-normal text-right px-2 h-8 w-[52px]"><StatTip stat="svPct">SV%</StatTip></th>
+                      <th className="font-normal text-right px-2 h-8 w-[44px]"><StatTip stat="sa">SA</StatTip></th>
+                      <th className="font-normal text-right px-2 h-8 w-[44px]"><StatTip stat="saves">SV</StatTip></th>
+                      <th className="font-normal text-right px-2 h-8 w-[44px]"><StatTip stat="ga">GA</StatTip></th>
+                      <th className="font-normal text-right px-2 h-8 w-[40px]"><StatTip stat="shutouts">SO</StatTip></th>
+                      <th className="font-normal text-right px-4 h-8 w-[60px]"><StatTip stat="gameToi">TOI</StatTip></th>
                     </>
                   )}
                 </tr>

@@ -25,6 +25,8 @@ import { WinProbChart } from '../components/WinProbChart.jsx';
 import { XGChart, XGSummary } from '../components/XGChart.jsx';
 import { postGameRecap } from '../lib/narrative.js';
 import { cumulativeXG } from '../lib/xg.js';
+import { StatTip } from '../components/StatTip.jsx';
+import { GameVerdict } from '../components/GameVerdict.jsx';
 
 // Team-comparison row, executive layout. Order from outer-edge to
 // inner-center on each side:
@@ -438,13 +440,14 @@ export const GameTape = ({ game, loading, pbp, pbpRaw, liveSnap, liveConnected, 
         const recap = postGameRecap({
           game,
           topScorer: topScorer ? { name: topScorer.name, goals: topScorer.g, assists: topScorer.a, points: topScorer.pts } : null,
-          xg: { totalUs: xgData.totalUs, totalThem: xgData.totalThem },
         });
-        return recap ? (
-          <div className="text-[13px] text-white/55 leading-relaxed font-mono px-1">
-            {recap}
-          </div>
-        ) : null;
+        return (
+          <GameVerdict
+            game={game}
+            recap={recap}
+            xg={{ us: xgData.totalUs, them: xgData.totalThem }}
+          />
+        );
       })()}
 
       {/* Periods strip — kept under the Hero since it's a Game Tape
@@ -656,11 +659,11 @@ export const GameTape = ({ game, loading, pbp, pbpRaw, liveSnap, liveConnected, 
                     <tr className="text-[10px] font-mono text-white/35 uppercase tracking-wider border-b border-white/[0.05]">
                       <th className="font-normal text-left px-4 h-8 w-[36px]">#</th>
                       <th className="font-normal text-left px-2 h-8">Goalie</th>
-                      <th className="font-normal text-right px-2 h-8 w-[44px]">SV</th>
-                      <th className="font-normal text-right px-2 h-8 w-[44px]">SA</th>
-                      <th className="font-normal text-right px-2 h-8 w-[44px]">GA</th>
-                      <th className="font-normal text-right px-2 h-8 w-[60px]">SV%</th>
-                      <th className="font-normal text-right px-4 h-8 w-[60px]">TOI</th>
+                      <th className="font-normal text-right px-2 h-8 w-[44px]"><StatTip stat="saves">SV</StatTip></th>
+                      <th className="font-normal text-right px-2 h-8 w-[44px]"><StatTip stat="sa">SA</StatTip></th>
+                      <th className="font-normal text-right px-2 h-8 w-[44px]"><StatTip stat="ga">GA</StatTip></th>
+                      <th className="font-normal text-right px-2 h-8 w-[60px]"><StatTip stat="svPct">SV%</StatTip></th>
+                      <th className="font-normal text-right px-4 h-8 w-[60px]"><StatTip stat="gameToi">TOI</StatTip></th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-white/[0.04]">

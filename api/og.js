@@ -1,6 +1,6 @@
 // api/og.js
 //
-// Edge function that renders an Open Graph image. 1200x630 PNG, designed
+// Function that renders an Open Graph image. 1200x630 PNG, designed
 // for iMessage / Twitter / Discord / Slack previews.
 //
 // Usage:
@@ -26,7 +26,8 @@
 import { ImageResponse } from '@vercel/og';
 import { getReport } from './_lib/report.js';
 
-export const config = { runtime: 'edge' };
+// Node, not edge: on the edge runtime this returned empty images in production.
+export const config = { runtime: 'nodejs' };
 
 const NHL = 'https://api-web.nhle.com';
 
@@ -75,8 +76,8 @@ const fetchPlayer = async (id) => {
 };
 
 // Resolve host context from the incoming request. Mirrors src/host.js
-// logic but is duplicated here because this module runs in the edge
-// runtime and can't import from src/.
+// logic but is duplicated here because functions under api/
+// don't import from src/.
 const resolveHost = (req) => {
   const url = new URL(req.url);
   const host = (url.hostname || '').toLowerCase();
@@ -93,7 +94,7 @@ const resolveHost = (req) => {
 const SITE_ACCENT = '#F74902';
 const SITE_ACCENT_LITE = '#FF8A4C';
 
-export default async function handler(req) {
+export async function GET(req) {
   try {
     const { searchParams } = new URL(req.url);
     const panel = searchParams.get('panel') || '';

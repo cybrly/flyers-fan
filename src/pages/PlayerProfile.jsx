@@ -14,6 +14,7 @@ import { ContractPanel } from '../components/ContractPanel.jsx';
 import { GearPanel } from '../components/GearPanel.jsx';
 import { SkaterEdgePanel, GoalieEdgePanel } from '../components/EdgeStats.jsx';
 import { StatTip } from '../components/StatTip.jsx';
+import { useDocTitle } from '../lib/useDocTitle.js';
 import { ReportCard } from '../components/ReportCard.jsx';
 
 // Inline SVGs for Instagram + X. Drawn small and monochrome so they live
@@ -108,6 +109,9 @@ const seasonLabel = (s) => {
 
 export const PlayerProfile = ({ playerId }) => {
   const { data, error, loading } = useNHL(playerId ? `v1/player/${playerId}/landing` : null, 0);
+
+  const docName = data ? `${data.firstName?.default || ''} ${data.lastName?.default || ''}`.trim() : '';
+  useDocTitle(docName && `${docName} Stats & Report Card`);
 
   if (!playerId) {
     return (

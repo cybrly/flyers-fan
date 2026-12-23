@@ -8,6 +8,7 @@ import { useNHL, useClockTick, useLiveStream } from './api.js';
 import { scheduleLooksOffseason, isStaleAsOf, streakFromGames } from './lib/hockey.js';
 import { resolveSeasonState } from './lib/season.js';
 import { PlayerCtx } from './context.js';
+import { pageMeta, siteFor } from './lib/pageMeta.js';
 import { useRoute, navigate, setOverlay, pageHref, gameHref } from './router.js';
 import { getHostMeta, getHostScope } from './host.js';
 import {
@@ -25,7 +26,7 @@ import { InstallPrompt } from './components/InstallPrompt.jsx';
 import { LiveRibbon } from './components/LiveRibbon.jsx';
 import { MobileBottomNav } from './components/MobileBottomNav.jsx';
 import { useGoalHorn, useGoalHornEnabled } from './components/GoalHorn.jsx';
-import { useGoalNotifications, useGoalNotificationsEnabled } from './components/GoalNotifications.jsx';
+import { useGoalNotifications, useGoalNotificationsEnabled, useVerdictNotification } from './components/GoalNotifications.jsx';
 import { SeasonEndBanner } from './components/SeasonEndBanner.jsx';
 
 // Page-level code splitting — each route ships in its own chunk so the first
@@ -67,6 +68,7 @@ const Coaches  = lazyPage(() => import('./pages/Coaches.jsx'),  'Coaches');
 const Draft    = lazyPage(() => import('./pages/Draft.jsx'),    'Draft');
 const Records  = lazyPage(() => import('./pages/Records.jsx'),  'Records');
 const Goalies  = lazyPage(() => import('./pages/Goalies.jsx'),  'Goalies');
+const Verdicts = lazyPage(() => import('./pages/Verdicts.jsx'), 'Verdicts');
 const Definitions = lazyPage(() => import('./pages/Definitions.jsx'), 'Definitions');
 const Forecast = lazyPage(() => import('./pages/Forecast.jsx'), 'Forecast');
 const TeamAssessment = lazyPage(() => import('./pages/Analytics.jsx'), 'Analytics');
@@ -107,26 +109,13 @@ export default function App() {
   // follow-up.
   useEffect(() => {
     const meta = getHostMeta();
-    const labels = {
-      dashboard: null,
-      schedule: 'Schedule',
-      standings: 'Standings',
-      game: 'Game Tape',
-      playoffs: 'Playoffs',
-      roster: 'Roster',
-      player: 'Player',
-      compare: 'Compare',
-      trends: 'Trends',
-      coaches: 'Coaches',
-      draft: 'Draft Rankings',
-      records: 'Records',
-      goalies: 'Goalies',
-      forecast: 'Forecast',
-      analytics: 'Team Assessment',
-      definitions: 'Definitions',
-    };
-    const prefix = labels[page];
-    document.title = prefix ? `${prefix} · ${meta.brand}` : meta.brand;
+    const { title, desc } = pageMeta(page, siteFor(meta.brand));
+    // Every page is its own address for search engines. The home page and
+    // /dashboard are the same page. Game and player pages set a better title
+    // once their data loads (useDocTitle).
+    const path = window.location.pathname.replace(/\/$/, '');
+    const url = `${meta.url.replace(/\/$/, '')}${path === '/dashboard' || !path ? '/' : path}`;
+    document.title = title;
 
     const upsertMeta = (selector, attrs) => {
       let el = document.head.querySelector(selector);
@@ -138,21 +127,21 @@ export default function App() {
       for (const [k, v] of Object.entries(attrs.set || {})) el.setAttribute(k, v);
     };
     upsertMeta('meta[name="description"]',
-      { create: { name: 'description' }, set: { content: meta.desc } });
+      { create: { name: 'description' }, set: { content: desc } });
     upsertMeta('meta[name="apple-mobile-web-app-title"]',
       { create: { name: 'apple-mobile-web-app-title' }, set: { content: meta.brand } });
     upsertMeta('meta[property="og:title"]',
-      { create: { property: 'og:title' }, set: { content: meta.ogTitle } });
+      { create: { property: 'og:title' }, set: { content: title } });
     upsertMeta('meta[property="og:description"]',
-      { create: { property: 'og:description' }, set: { content: meta.ogDesc } });
+      { create: { property: 'og:description' }, set: { content: desc } });
     upsertMeta('meta[property="og:site_name"]',
       { create: { property: 'og:site_name' }, set: { content: meta.brand } });
     upsertMeta('meta[property="og:url"]',
-      { create: { property: 'og:url' }, set: { content: meta.url } });
+      { create: { property: 'og:url' }, set: { content: url } });
     upsertMeta('meta[name="twitter:title"]',
-      { create: { name: 'twitter:title' }, set: { content: meta.ogTitle } });
+      { create: { name: 'twitter:title' }, set: { content: title } });
     upsertMeta('meta[name="twitter:description"]',
-      { create: { name: 'twitter:description' }, set: { content: meta.ogDesc } });
+      { create: { name: 'twitter:description' }, set: { content: desc } });
 
     let canon = document.head.querySelector('link[rel="canonical"]');
     if (!canon) {
@@ -160,7 +149,7 @@ export default function App() {
       canon.setAttribute('rel', 'canonical');
       document.head.appendChild(canon);
     }
-    canon.setAttribute('href', meta.url);
+    canon.setAttribute('href', url);
 
     // Per-host PWA manifest — so "Add to home screen" installs as the
     // right brand. Browsers re-read the manifest when the href changes.
@@ -168,7 +157,7 @@ export default function App() {
     if (manifestLink && manifestLink.getAttribute('href') !== meta.manifest) {
       manifestLink.setAttribute('href', meta.manifest);
     }
-  }, [page]);
+  }, [page, routeGameId, profileId]);
 
   useEffect(() => {
     const h = (e) => {
@@ -312,6 +301,7 @@ export default function App() {
   // Browser desktop notifications for PHI goals — independent toggle.
   const notifyOn = useGoalNotificationsEnabled();
   useGoalNotifications(game?.timeline, notifyOn);
+  useVerdictNotification(game, notifyOn);
 
   // Live play-by-play — only fetched when on the Game Tape page (saves quota).
   const pbpPath = (page === 'game' && gameId) ? `v1/gamecenter/${gameId}/play-by-play` : null;
@@ -593,6 +583,7 @@ export default function App() {
                 {page === 'forecast'  && <Forecast standings={standings} />}
                 {page === 'analytics' && <TeamAssessment key={TEAM_ABBR} />}
                 {page === 'definitions' && <Definitions />}
+                {page === 'verdicts'  && <Verdicts key={TEAM_ABBR} />}
               </Suspense>
             </ErrorBoundary>
           </main>

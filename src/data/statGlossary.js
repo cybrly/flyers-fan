@@ -3,7 +3,7 @@
 // Formulas must match api/_lib/analytics.js and api/_lib/report.js.
 //   desc: what it is, no jargon    read: how to tell good from bad
 export const ANALYTICS_GLOSSARY = {
-  xgPct: { term: 'Expected goals share', abbr: 'xG%', desc: 'Of all the scoring chances in a game, weighted by how dangerous they were, the share that belonged to this team.', read: 'Above 50% means they out-chanced the opponent. On a power play it should be far above 50%, on a penalty kill far below.' },
+  xgPct: { term: 'Expected goals share', abbr: 'xG%', desc: 'Of all the scoring chances in a game, weighted by how dangerous they were, the share that belonged to this team.', read: 'Above 50% means they outchanced the opponent. On a power play it should be far above 50%, on a penalty kill far below.' },
   xgf60: { term: 'Expected goals for per 60 minutes', abbr: 'xGF/60', desc: 'How many goals the team\'s chances would normally produce in 60 minutes of play. It measures chance creation, whether or not the puck went in.', read: 'Higher is better.' },
   xga60: { term: 'Expected goals against per 60 minutes', abbr: 'xGA/60', desc: 'How many goals the chances they give up would normally produce in 60 minutes. It measures team defense separately from the goalie.', read: 'Lower is better.' },
   shPct: { term: 'Shooting percentage', abbr: 'Sh%', desc: 'The share of shots on goal that went in.', read: 'Higher is better, but it swings with luck. Very high or very low numbers usually drift back toward average.' },

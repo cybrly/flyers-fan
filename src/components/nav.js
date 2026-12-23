@@ -1,4 +1,4 @@
-import { LayoutDashboard, Calendar, Trophy, Clipboard, Award, Users, TrendingUp, ArrowLeftRight, UserCog, ListOrdered, Star, ShieldCheck, Sparkles, BookOpen, Activity } from 'lucide-react';
+import { LayoutDashboard, Calendar, Trophy, Clipboard, Award, Users, TrendingUp, ArrowLeftRight, UserCog, ListOrdered, Star, ShieldCheck, Sparkles, BookOpen, Activity, Gavel } from 'lucide-react';
 
 // Nav items are grouped semantically so the sidebar can render light
 // dividers between clusters. Order within each group matters for the
@@ -11,6 +11,7 @@ import { LayoutDashboard, Calendar, Trophy, Clipboard, Award, Users, TrendingUp,
 export const NAV_ITEMS = [
   { id: 'dashboard', label: 'Dashboard', icon: LayoutDashboard, kbd: '1', group: 'live' },
   { id: 'game',      label: 'Game Tape', icon: Clipboard,       kbd: '2', group: 'live' },
+  { id: 'verdicts',  label: 'Verdicts',  icon: Gavel,                   group: 'live' },
   { id: 'schedule',  label: 'Schedule',  icon: Calendar,        kbd: '3', group: 'season' },
   { id: 'standings', label: 'Standings', icon: Trophy,          kbd: '4', group: 'season' },
   { id: 'playoffs',  label: 'Playoffs',  icon: Award,           kbd: '5', group: 'season' },

@@ -29,14 +29,27 @@ export function gameVerdict({ us, them, xgUs, xgThem, shootout = false }, team =
   const main = [...parts].sort((a, b) => (won ? b.value - a.value : a.value - b.value))[0].key;
   let headline;
   if (shootout) {
-    headline = `${team} ${won ? 'won' : 'lost'} in a shootout after ${side === 'more' ? 'creating the better chances' : side === 'fewer' ? 'being out-chanced' : 'an even game'}.`;
+    headline = `${team} ${won ? 'won' : 'lost'} in a shootout after ${side === 'more' ? 'creating the better chances' : side === 'fewer' ? 'being outchanced' : 'an even game'}.`;
   } else if (won) {
     const how = main === 'chances' ? 'by creating the better chances' : main === 'finishing' ? 'on finishing' : 'on goaltending';
-    headline = main !== 'chances' && side === 'fewer' ? `${team} were out-chanced but won ${how}.` : `${team} won ${how}.`;
+    headline = main !== 'chances' && side === 'fewer' ? `${team} were outchanced but won ${how}.` : `${team} won ${how}.`;
   } else {
     const how = main === 'finishing' ? 'on finishing' : 'on goaltending';
-    if (main === 'chances') headline = `${team} lost because they were out-chanced.`;
+    if (main === 'chances') headline = `${team} lost because they were outchanced.`;
     else headline = side === 'more' ? `${team} had the better chances but lost ${how}.` : `${team} lost ${how}.`;
   }
   return { headline, parts, diff: gUs - gThem };
 }
+
+// "Philadelphia Flyers" -> "Flyers", "Columbus Blue Jackets" -> "Blue Jackets".
+export const nickname = (full) => full.match(/(Blue Jackets|Golden Knights|Maple Leafs|Red Wings)$/)?.[0] || full.split(' ').pop();
+
+/** "Why the Flyers lost to the Blue Jackets, 4–3" (winner's score first). */
+export const verdictTitle = ({ team, opp, us, them }) =>
+  `Why the ${team} ${us > them ? 'beat' : 'lost to'} the ${opp}, ${Math.max(us, them)}–${Math.min(us, them)}`;
+
+export const signedGoals = (v) => `${v > 0 ? '+' : ''}${v.toFixed(1)}`;
+
+/** Ready-to-post text for social apps. */
+export const verdictPost = ({ title, headline, parts }) =>
+  `${title}:\n\n${headline}\n\n${parts.map((p) => `${p.label} ${signedGoals(p.value)}`).join(' · ')} (in goals)`;

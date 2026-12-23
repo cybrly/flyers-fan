@@ -93,7 +93,7 @@ export const getHostMeta = () => {
     return {
       brand:    'scumbag.hockey',
       tagline:  'Live NHL stats',
-      url:      'https://scumbag.hockey/',
+      url:      'https://www.scumbag.hockey/',
       desc:     'Live NHL stats, schedule, standings, and game tape — every team, real-time.',
       ogTitle:  'scumbag.hockey — Live NHL stats',
       ogDesc:   'Real-time terminal for the entire NHL. Live scores, standings, shifts, and shot maps.',
@@ -103,7 +103,7 @@ export const getHostMeta = () => {
   return {
     brand:    'flyers.fan',
     tagline:  'Live Philadelphia Flyers stats',
-    url:      'https://flyers.fan/',
+    url:      'https://www.flyers.fan/',
     desc:     'Live Philadelphia Flyers stats, schedule, standings, and game tape.',
     ogTitle:  'flyers.fan — Live Philadelphia Flyers stats',
     ogDesc:   'Live stats, schedule, standings, and game tape. A real-time terminal for Philadelphia Flyers fans.',

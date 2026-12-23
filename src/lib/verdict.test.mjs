@@ -13,8 +13,8 @@ test('the three parts always add up to the goal difference', () => {
 
 test('headlines name the biggest cause', () => {
   assert.equal(gameVerdict({ us: 2, them: 5, xgUs: 3.4, xgThem: 2.3 }, 'Flyers').headline, 'Flyers had the better chances but lost on goaltending.');
-  assert.equal(gameVerdict({ us: 2, them: 1, xgUs: 1.9, xgThem: 3.8 }, 'Flyers').headline, 'Flyers were out-chanced but won on goaltending.');
-  assert.equal(gameVerdict({ us: 1, them: 4, xgUs: 1.2, xgThem: 3.9 }, 'Flyers').headline, 'Flyers lost because they were out-chanced.');
+  assert.equal(gameVerdict({ us: 2, them: 1, xgUs: 1.9, xgThem: 3.8 }, 'Flyers').headline, 'Flyers were outchanced but won on goaltending.');
+  assert.equal(gameVerdict({ us: 1, them: 4, xgUs: 1.2, xgThem: 3.9 }, 'Flyers').headline, 'Flyers lost because they were outchanced.');
   assert.equal(gameVerdict({ us: 4, them: 2, xgUs: 4.1, xgThem: 2.0 }, 'Flyers').headline, 'Flyers won by creating the better chances.');
 });
 

@@ -1,11 +1,7 @@
-# Allow everyone to crawl everything.
+# /api/ must stay crawlable: pages load their stats from it, and share images
+# live at /api/og. Blocking it makes every page look empty to search engines.
 User-agent: *
 Allow: /
 
-# Don't waste crawler budget on the API proxy or other non-content paths.
-Disallow: /api/
-
-# Two domains share this deploy — list both sitemaps. Crawlers will
-# pick the one matching the host they're indexing.
-Sitemap: https://flyers.fan/sitemap.xml
-Sitemap: https://scumbag.hockey/sitemap-scumbag.xml
+Sitemap: https://www.flyers.fan/sitemap.xml
+Sitemap: https://www.scumbag.hockey/sitemap.xml

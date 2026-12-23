@@ -41,6 +41,13 @@ Data credit: [MoneyPuck.com](https://moneypuck.com/data.htm). Check their terms 
 
 Tooltip wording lives in [src/data/statGlossary.js](src/data/statGlossary.js). Wrap any label in `<StatTip stat="key">` to explain it. Game Tape's "Why They Won/Lost" comes from [src/lib/verdict.js](src/lib/verdict.js) and uses our own live xG model, not MoneyPuck.
 
+## Search engines and sharing
+
+- [middleware.js](middleware.js) gives crawlers and link previews each page's own title, description, canonical link, share image and main text. People get the normal app.
+- Page titles and descriptions live in [src/lib/pageMeta.js](src/lib/pageMeta.js). A new page needs an entry there and in the middleware `matcher`.
+- `/sitemap.xml` ([api/sitemap.js](api/sitemap.js)) lists every page, finished Flyers game and roster player. `/feed.xml` ([api/verdict.js](api/verdict.js)) is an RSS feed of game verdicts.
+- Canonical links use `www`, because the bare domains redirect there. Keep `/api/` crawlable in robots.txt.
+
 ## Tech stack
 
 - React 19

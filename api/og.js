@@ -5,7 +5,7 @@
 //
 // Usage:
 //   /api/og              → default brand card (host-aware)
-//   /api/og?game=12345   → score-card for that game (host-aware framing)
+//   /api/og?game=12345   → verdict card once final, score card before that
 //   /api/og?panel=standings → conference standings card
 //   /api/og?panel=player&player=8478402 → player card
 //   /api/og?panel=report&player=8478402 → player report card
@@ -25,6 +25,8 @@
 
 import { ImageResponse } from '@vercel/og';
 import { getReport } from './_lib/report.js';
+import { getVerdict, longDate } from './_lib/verdict.js';
+import { signedGoals } from '../src/lib/verdict.js';
 
 // Node, not edge: on the edge runtime this returned empty images in production.
 export const config = { runtime: 'nodejs' };
@@ -118,8 +120,9 @@ export async function GET(req) {
       const player = await fetchPlayer(playerId);
       tree = player ? playerCard(player, hostInfo) : brandCard(hostInfo);
     } else {
-      const game = gameId ? await fetchGame(gameId) : null;
-      tree = game?.homeTeam && game?.awayTeam ? gameCard(game, hostInfo) : brandCard(hostInfo);
+      const verdict = gameId ? await getVerdict(gameId, hostInfo.focalTeam || '').catch(() => null) : null;
+      const game = gameId && !verdict ? await fetchGame(gameId) : null;
+      tree = verdict ? verdictCard(verdict, hostInfo) : game?.homeTeam && game?.awayTeam ? gameCard(game, hostInfo) : brandCard(hostInfo);
     }
 
     return new ImageResponse(tree, {
@@ -377,6 +380,37 @@ function playerCard(player, hostInfo) {
     div({ style: { display: 'flex', fontSize: 18, color: 'rgba(255,255,255,0.55)', zIndex: 1 } }, `${player.position || '?'} · #${player.sweaterNumber || '?'} · ${bgAbbr}`),
     stats && div({ style: { display: 'flex', fontSize: 36, fontWeight: 700, color: SITE_ACCENT_LITE, zIndex: 1, marginTop: 8 } }, stats),
     div({ style: { display: 'flex', position: 'absolute', bottom: 36, fontSize: 14, color: 'rgba(255,255,255,0.3)', letterSpacing: 2 } }, 'UNOFFICIAL · NOT AFFILIATED WITH THE NHL'),
+  );
+}
+
+function verdictCard(v, hostInfo) {
+  const color = (n) => (n >= 0.5 ? '#34D399' : n <= -0.5 ? '#F87171' : 'rgba(255,255,255,0.8)');
+  const score = (abbr, n, win) => div({ style: { display: 'flex', alignItems: 'baseline', gap: 20 } },
+    div({ style: { display: 'flex', fontSize: 40, color: 'rgba(255,255,255,0.7)' } }, abbr),
+    div({ style: { display: 'flex', fontSize: 104, lineHeight: 1, color: win ? '#FFFFFF' : 'rgba(255,255,255,0.5)' } }, String(n)));
+  return div(
+    { style: { height: '100%', width: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: '#050505', color: '#F0F0F0', fontFamily: 'system-ui, -apple-system, sans-serif', padding: '48px 56px 34px', position: 'relative' } },
+    div({ style: { display: 'flex', position: 'absolute', top: 0, left: 0, right: 0, height: 10, background: SITE_ACCENT } }),
+    div({ style: { display: 'flex', justifyContent: 'space-between', fontSize: 24 } },
+      div({ style: { display: 'flex', color: SITE_ACCENT_LITE } }, `Why the ${v.team} ${v.won ? 'won' : 'lost'}`),
+      div({ style: { display: 'flex', color: 'rgba(255,255,255,0.65)' } }, longDate(v.date)),
+    ),
+    div({ style: { display: 'flex', gap: 64, alignItems: 'baseline' } },
+      score(v.abbr, v.us, v.won), score(v.oppAbbr, v.them, !v.won),
+      v.ending && v.ending !== 'REG' && div({ style: { display: 'flex', fontSize: 28, color: 'rgba(255,255,255,0.6)' } }, v.ending === 'SO' ? 'Shootout' : 'Overtime'),
+    ),
+    div({ style: { display: 'flex', fontSize: 46, lineHeight: 1.2 } }, v.headline),
+    div({ style: { display: 'flex', gap: 20 } },
+      ...v.parts.map((p) => div(
+        { style: { display: 'flex', flexDirection: 'column', flex: 1, padding: '16px 22px 20px', borderRadius: 14, background: 'rgba(255,255,255,0.06)' } },
+        div({ style: { display: 'flex', fontSize: 24, color: 'rgba(255,255,255,0.75)' } }, p.label),
+        div({ style: { display: 'flex', fontSize: 56, lineHeight: 1.15, color: color(p.value) } }, signedGoals(p.value)),
+      )),
+    ),
+    div({ style: { display: 'flex', justifyContent: 'space-between', fontSize: 19, color: 'rgba(255,255,255,0.6)' } },
+      div({ style: { display: 'flex' } }, 'Measured in goals, using expected goals (how often shots like these go in).'),
+      div({ style: { display: 'flex', color: SITE_ACCENT_LITE, fontSize: 26 } }, hostInfo.brand),
+    ),
   );
 }
 

@@ -8,7 +8,7 @@ import { chromium } from 'playwright';
 const root = resolve(import.meta.dirname, '..');
 const PORT = 4199;
 const TYPES = { '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.html': 'text/html', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
-const ROUTES = new Set(['nhl', 'records', 'milestones', 'shifts', 'analytics', 'search']);
+const ROUTES = new Set(['nhl', 'records', 'milestones', 'shifts', 'analytics', 'search', 'verdict']);
 const cache = new Map();
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://localhost:${PORT}`);
@@ -38,7 +38,7 @@ const PAGES = {
   dashboard: /points behind|point cushion|season/i, schedule: /record/i, standings: /points behind #1/i,
   game: /game tape/i, playoffs: /playoffs/i, roster: /forwards/i, compare: /player a/i, trends: /season trajectory/i,
   coaches: /coaches directory/i, draft: /draft/i, records: /stanley cups/i, goalies: /crease watch/i,
-  forecast: /playoff probability|forecast/i, analytics: /5v5 xg share/i, definitions: /definitions/i,
+  verdicts: /finishing/i, forecast: /playoff probability|forecast/i, analytics: /5v5 xg share/i, definitions: /definitions/i,
 };
 const BAD = /\bNaN\b|\bundefined\b|\bInfinity\b|\[object|Invalid Date|went wrong|not loaded|Couldn't load/i;
 const failures = [];

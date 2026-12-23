@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Bell, BellOff } from 'lucide-react';
-import { cx, TEAM_ABBR, OPP_FULL } from '../config.js';
+import { cx, TEAM_ABBR, OPP_FULL, isLive, isFinal } from '../config.js';
 import { useTeam } from '../teamContext.jsx';
 
 const KEY = 'flyersfan.goalNotifications';
@@ -18,19 +18,7 @@ const KEY = 'flyersfan.goalNotifications';
 //   • Otherwise fall back to the plain Notification constructor for desktop
 //     browser tabs that don't have an SW registered yet.
 
-const showGoalNotification = async (goal, teamAbbr, teamName) => {
-  const fullName = teamName || OPP_FULL[teamAbbr] || teamAbbr;
-  const title = `🚨 GOAL · ${fullName}`;
-  const opts = {
-    body: `${goal.scorer} scores · ${goal.awayScore}–${goal.homeScore}`,
-    icon: '/icon-512.svg',
-    badge: '/favicon.svg',
-    tag: `${teamAbbr.toLowerCase()}-goal`,
-    renotify: true,
-    silent: false,
-    vibrate: [200, 80, 200, 80, 400],
-    data: { url: '/', goalId: `${goal.period}-${goal.time}-${goal.scorerId}` },
-  };
+const notify = async (title, opts) => {
   try {
     if ('serviceWorker' in navigator) {
       const reg = await navigator.serviceWorker.getRegistration();
@@ -44,6 +32,49 @@ const showGoalNotification = async (goal, teamAbbr, teamName) => {
     const n = new Notification(title, opts);
     setTimeout(() => { try { n.close(); } catch { /* ignore */ } }, 6000);
   } catch { /* ignore */ }
+};
+
+const showGoalNotification = async (goal, teamAbbr, teamName) => {
+  const fullName = teamName || OPP_FULL[teamAbbr] || teamAbbr;
+  const title = `🚨 GOAL · ${fullName}`;
+  const opts = {
+    body: `${goal.scorer} scores · ${goal.awayScore}–${goal.homeScore}`,
+    icon: '/icon-512.svg',
+    badge: '/favicon.svg',
+    tag: `${teamAbbr.toLowerCase()}-goal`,
+    renotify: true,
+    silent: false,
+    vibrate: [200, 80, 200, 80, 400],
+    data: { url: '/', goalId: `${goal.period}-${goal.time}-${goal.scorerId}` },
+  };
+  await notify(title, opts);
+};
+
+// "The verdict is in": one alert when a game being watched goes final. Only
+// works while the site is open (in a tab or installed), like the goal alerts.
+export const useVerdictNotification = (game, enabled) => {
+  const { teamAbbr } = useTeam();
+  const wasLive = useRef(null);
+  const id = game?.id;
+  const state = game?.state;
+  useEffect(() => {
+    if (isLive(state)) { wasLive.current = id; return undefined; }
+    if (!enabled || !isFinal(state) || wasLive.current !== id) return undefined;
+    if (!('Notification' in window) || Notification.permission !== 'granted') return undefined;
+    let tries = 0;
+    let timer;
+    let stopped = false;
+    const check = async () => {
+      const v = await fetch(`/api/verdict?game=${id}&team=${teamAbbr || TEAM_ABBR}`).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+      if (stopped) return;
+      if (v?.headline) {
+        wasLive.current = null;
+        notify(`The verdict is in: ${v.won ? 'win' : 'loss'}, ${Math.max(v.us, v.them)}–${Math.min(v.us, v.them)}`, { body: v.headline, icon: '/icon-512.svg', badge: '/favicon.svg', tag: `verdict-${id}`, data: { url: `/game/${id}` } });
+      } else if (++tries < 6) timer = setTimeout(check, 30000);
+    };
+    check();
+    return () => { stopped = true; clearTimeout(timer); };
+  }, [id, state, enabled, teamAbbr]);
 };
 
 export const useGoalNotifications = (timeline, enabled) => {
@@ -120,7 +151,7 @@ export const GoalNotificationsToggle = () => {
   return (
     <button
       onClick={toggle}
-      title={on ? 'Goal notifications on' : 'Goal notifications off'}
+      title={on ? 'Goal and verdict alerts on' : 'Goal and verdict alerts off'}
       aria-label={on ? 'Disable goal notifications' : 'Enable goal notifications'}
       className={cx(
         'flex items-center gap-1.5 hover:text-white/85 transition-colors',

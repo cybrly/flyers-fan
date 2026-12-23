@@ -25,6 +25,7 @@ import { PlayoffRace } from '../components/PlayoffRace.jsx';
 import { navigate, gameHref } from '../router.js';
 import { teamRanks } from '../lib/stats.js';
 import { getHostScope } from '../host.js';
+import { LatestVerdict } from '../components/VerdictCard.jsx';
 import { dashboardNarrative, playoffRaceNarrative } from '../lib/narrative.js';
 import { StreakAlerts } from '../components/StreakAlerts.jsx';
 import { TeamEdgePanel } from '../components/EdgeStats.jsx';
@@ -139,6 +140,8 @@ export const Dashboard = ({ schedule, standings, scoreboard, clubStats, roster, 
           standings={standings}
         />
       )}
+
+      {!isLeague && !liveGame && <LatestVerdict key={`${TEAM_ABBR}-${lastResult?.id}`} />}
 
       {/* Narrative + Streak Alerts */}
       {narrative && (

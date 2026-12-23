@@ -29,7 +29,7 @@ export function XGSummary({ events, isHome }) {
       </span>
       <div className="flex-1 h-2 bg-white/[0.06] rounded-full overflow-hidden relative">
         <div
-          className="absolute inset-y-0 left-0 bg-[var(--team-primary)]/60 rounded-l-full transition-all duration-500"
+          className="absolute inset-y-0 left-0 bg-team/60 rounded-l-full transition-all duration-500"
           style={{ width: `${usPct}%` }}
         />
       </div>

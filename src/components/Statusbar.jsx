@@ -19,7 +19,6 @@ export const Statusbar = ({ lastFetch, error, refresh }) => {
         </span>
         <button
           onClick={refresh}
-          aria-label="Refresh data"
           className="flex items-center gap-1.5 hover:text-white/70 transition-colors"
         >
           <RefreshCw size={10} />

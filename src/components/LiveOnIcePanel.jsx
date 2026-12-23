@@ -157,7 +157,7 @@ const LineChemistry = ({ skaters, shifts }) => {
                   {fmtMSS(t.sec)}
                 </span>
                 <div className="w-16 h-1 bg-white/[0.05] rounded-full overflow-hidden">
-                  <div className="h-full bg-[var(--team-primary)]/70 rounded-full" style={{ width: `${pct * 100}%` }} />
+                  <div className="h-full bg-team/70 rounded-full" style={{ width: `${pct * 100}%` }} />
                 </div>
               </div>
             </div>
@@ -438,7 +438,7 @@ export const LiveOnIcePanel = ({ game, gameId, liveSnap }) => {
             liveShifts={phiLiveShifts}
             accentColor="var(--team-accent)"
             header={
-              <div className="px-4 py-2.5 border-b border-white/[0.06] flex items-center gap-2 bg-[var(--team-primary)]/[0.04]">
+              <div className="px-4 py-2.5 border-b border-white/[0.06] flex items-center gap-2 bg-team/[0.04]">
                 <FlyersMark size={18} />
                 <span className="text-[13px] font-semibold tracking-tight text-[var(--team-accent)]">PHI</span>
                 <span className="text-[10px] font-mono text-white/40 ml-auto tabular-nums">

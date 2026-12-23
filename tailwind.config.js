@@ -17,6 +17,7 @@ export default {
         'ink-raised': token('ink-raised'),
         hot: token('hot'),
         bad: token('bad'),
+        red: { 400: token('red-400') },
         team: teamColor('primary'),
         'team-accent': teamColor('accent'),
       },

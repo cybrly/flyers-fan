@@ -59,7 +59,7 @@ export const Standings = ({ standings, offseason }) => {
 
       {us && view === 'metro' && (
         <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
-          <div className="md:col-span-1 border border-team/30 bg-[var(--team-primary)]/[0.05] rounded-md p-4 relative overflow-hidden">
+          <div className="md:col-span-1 border border-team/30 bg-team/[0.05] rounded-md p-4 relative overflow-hidden">
             <div className="absolute -top-12 -right-12 w-32 h-32 rounded-full pointer-events-none"
               style={{ background: 'radial-gradient(circle, rgb(var(--paper)/0.04), transparent 70%)' }} />
             <TeamLogoBg abbr={TEAM_ABBR} size={180} opacity={0.07} position="bottom-right" />
@@ -89,7 +89,7 @@ export const Standings = ({ standings, offseason }) => {
                 const inside = i < 3;
                 return (
                   <div key={t.abbr} className={cx('flex-1 flex flex-col items-center gap-1 py-2 rounded-sm transition-colors',
-                    t.us ? 'bg-[var(--team-primary)]/[0.1]' : 'hover:bg-white/[0.02]',
+                    t.us ? 'bg-team/[0.1]' : 'hover:bg-white/[0.02]',
                   )}>
                     <span className={cx('text-[10px] font-mono tabular-nums',
                       t.us ? 'text-[var(--team-accent)]' : inside ? 'text-white/60' : 'text-white/25'
@@ -135,7 +135,7 @@ export const Standings = ({ standings, offseason }) => {
                 const maxPts = Math.max(1, ...data.map((x) => x.pts));
                 return (
                   <tr key={t.abbr} className={cx('transition-colors',
-                    isUs ? 'bg-[var(--team-primary)]/[0.06] hover:bg-[var(--team-primary)]/[0.1]' : 'hover:bg-white/[0.02]',
+                    isUs ? 'bg-team/[0.06] hover:bg-team/[0.1]' : 'hover:bg-white/[0.02]',
                   )}>
                     <td className={cx('px-4 h-11 text-[12px] font-mono tabular-nums',
                       isUs ? 'text-[var(--team-accent)] font-semibold' : inPlayoffs ? 'text-white/70' : 'text-white/30'
@@ -154,7 +154,7 @@ export const Standings = ({ standings, offseason }) => {
                     <td className="px-2 text-right text-[12px] font-mono tabular-nums font-semibold">
                       {t.pts}
                       {us && !isUs && t.pts === us.pts && (
-                        <span className="ml-1 text-[9px] text-amber-400/70" title={tiebreakReason(us, t) || 'Tied'}>
+                        <span className="ml-1 text-[9px] text-amber-400" title={tiebreakReason(us, t) || 'Tied'}>
                           TB
                         </span>
                       )}
@@ -166,7 +166,7 @@ export const Standings = ({ standings, offseason }) => {
                     )}>{t.diff > 0 ? '+' : ''}{t.diff}</td>
                     <td className="px-2">
                       <div className="flex items-center gap-2">
-                        <MiniBar value={t.pts} max={maxPts} color={isUs ? 'var(--team-primary)' : inPlayoffs ? '#B0B0B0' : '#3F3F3F'} h={4} />
+                        <MiniBar value={t.pts} max={maxPts} color={isUs ? 'var(--team-primary)' : inPlayoffs ? 'rgb(var(--paper)/0.7)' : 'rgb(var(--paper)/0.3)'} h={4} />
                       </div>
                     </td>
                     <td className="px-4 text-right">{clinchChip(t.clinched)}</td>
@@ -189,7 +189,7 @@ export const Standings = ({ standings, offseason }) => {
             return (
               <div key={t.abbr} className={cx(
                 'flex flex-col gap-1 px-4 py-3 transition-colors',
-                isUs ? 'bg-[var(--team-primary)]/[0.06]' : 'hover:bg-white/[0.02]',
+                isUs ? 'bg-team/[0.06]' : 'hover:bg-white/[0.02]',
               )}>
                 <div className="flex items-center gap-2.5">
                   <span className={cx('w-6 text-[12px] font-mono tabular-nums shrink-0',

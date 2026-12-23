@@ -244,7 +244,7 @@ const StatRow = ({ label, values, higherBetter = true, fmt }) => {
   };
 
   return (
-    <div className="grid grid-cols-[1fr_140px_1fr] items-center gap-4 px-4 h-10 hover:bg-white/[0.02]">
+    <div className="grid grid-cols-[minmax(0,1fr)_96px_minmax(0,1fr)] md:grid-cols-[1fr_140px_1fr] items-center gap-2 md:gap-4 px-4 h-10 hover:bg-white/[0.02]">
       <div className="flex items-center justify-end gap-3">
         {leftNums.map((n, i) => <div key={i} className="flex-1 max-w-[160px]">{renderCell(n, 'left')}</div>)}
       </div>
@@ -381,8 +381,8 @@ export const PlayerCompare = ({ schedule }) => {
         const leftSlots = visible.slice(0, leftCount);
         const rightSlots = visible.slice(leftCount);
         return (
-          <div className="grid grid-cols-[1fr_140px_1fr] items-stretch gap-4">
-            <div className="flex gap-3">
+          <div className="grid grid-cols-1 md:grid-cols-[1fr_140px_1fr] items-stretch gap-3 md:gap-4">
+            <div className="flex flex-col sm:flex-row gap-3">
               {leftSlots.map((slot, i) => (
                 <div key={slot} className="flex-1 min-w-0">
                   <PlayerCard
@@ -395,8 +395,8 @@ export const PlayerCompare = ({ schedule }) => {
                 </div>
               ))}
             </div>
-            <div aria-hidden />
-            <div className="flex gap-3">
+            <div aria-hidden className="hidden md:block" />
+            <div className="flex flex-col sm:flex-row gap-3">
               {rightSlots.map((slot, i) => (
                 <div key={slot} className="flex-1 min-w-0">
                   <PlayerCard

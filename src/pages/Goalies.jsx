@@ -142,7 +142,7 @@ const GoalieRow = ({ goalie, seasonStr }) => {
               </span>
             </div>
             <div className="mt-1.5 flex items-center justify-center min-h-[32px]">
-              {loading ? <Skeleton width={140} height={20} /> : <Sparkline values={gaaSeries} color="#EF4444" lowerBetter />}
+              {loading ? <Skeleton width={140} height={20} /> : <Sparkline values={gaaSeries} color="rgb(var(--bad))" lowerBetter />}
             </div>
             <div className="mt-1 text-[9px] font-mono text-white/30">lower is better</div>
           </div>
@@ -193,7 +193,7 @@ const LeaderRow = ({ entry, rank, formatVal, valueLabel, accent }) => {
     <div
       className={cx(
         'grid grid-cols-[28px_28px_1fr_auto] items-center gap-2 px-3 h-10',
-        isPhi ? 'bg-[var(--team-primary)]/[0.08] border-l-2 border-team/70' : 'hover:bg-white/[0.02] border-l-2 border-transparent',
+        isPhi ? 'bg-team/[0.08] border-l-2 border-team/70' : 'hover:bg-white/[0.02] border-l-2 border-transparent',
       )}
     >
       <span className={cx('text-[11px] font-mono tabular-nums',
@@ -335,7 +335,7 @@ export const Goalies = ({ clubStats, schedule, goalieLeaders }) => {
           title="Goals Against Avg"
           sub="lower is better"
           list={gaaList}
-          accent="#EF4444"
+          accent="rgb(var(--bad))"
           valueLabel="GAA"
           formatVal={(v) => v == null ? '—' : v.toFixed(2)}
           loading={llLoading}

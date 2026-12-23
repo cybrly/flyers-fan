@@ -30,7 +30,7 @@ const KIND_BADGE = {
 };
 
 const KIND_TONE = {
-  orange: 'border-team/40 bg-[var(--team-primary)]/[0.10] text-[var(--team-accent)]',
+  orange: 'border-team/40 bg-team/[0.10] text-[var(--team-accent)]',
   sky:    'border-sky-500/30 bg-sky-500/[0.06] text-sky-300',
   muted:  'border-white/[0.06] bg-white/[0.02] text-white/45',
 };
@@ -106,7 +106,7 @@ export const LiveShotTicker = ({ pbpRaw, isLive, oppAbbr }) => {
       }
       action={<span className="text-[10px] font-mono text-white/40">last {shots.length}</span>}
     >
-      <div className="divide-y divide-white/[0.04] max-h-[420px] overflow-y-auto">
+      <div className="divide-y divide-white/[0.04] max-h-[420px] overflow-y-auto" tabIndex={0}>
         {shots.map((s) => {
           const cfg = KIND_BADGE[s.kind] || { l: s.kind.toUpperCase(), tone: 'muted' };
           const teamLabel = s.isUs ? TEAM_ABBR : (oppAbbr || 'OPP');

@@ -152,7 +152,7 @@ export const GoalNotificationsToggle = () => {
     <button
       onClick={toggle}
       title={on ? 'Goal and verdict alerts on' : 'Goal and verdict alerts off'}
-      aria-label={on ? 'Disable goal notifications' : 'Enable goal notifications'}
+      aria-label={`alerts ${on ? 'on' : 'off'}, goal and verdict notifications`}
       className={cx(
         'flex items-center gap-1.5 hover:text-white/85 transition-colors',
         on ? 'text-[var(--team-accent)]' : ''

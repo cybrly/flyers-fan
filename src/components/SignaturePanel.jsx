@@ -46,7 +46,7 @@ export const SignaturePanel = ({ playerId, fullName }) => {
             </div>
             {sig.notes && <div className="mt-1">{sig.notes}</div>}
           </div>
-          <div className="border-t border-white/[0.05] pt-2 text-[10px] font-mono text-amber-400/80 leading-relaxed">
+          <div className="border-t border-white/[0.05] pt-2 text-[10px] font-mono text-amber-400 leading-relaxed">
             For reference only. Authenticating signed merchandise requires
             hands-on examination by a service like PSA/DNA or JSA — comparing
             against an image is a starting point, not a verdict.

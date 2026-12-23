@@ -55,7 +55,7 @@ const SeriesCell = ({ s, onOpen }) => {
   const teamRow = (t, won) => (
     <div className={cx(
       'flex items-center gap-2.5 px-3 h-[44px]',
-      t.abbr === TEAM_ABBR && 'bg-[var(--team-primary)]/[0.08]',
+      t.abbr === TEAM_ABBR && 'bg-team/[0.08]',
     )}>
       <span className={cx('text-[11px] font-mono w-7 shrink-0 text-center',
         t.abbr === TEAM_ABBR ? 'text-[var(--team-accent)]' : 'text-white/35'
@@ -76,7 +76,7 @@ const SeriesCell = ({ s, onOpen }) => {
       className={cx(
         'group block w-full text-left border rounded-md overflow-hidden transition-all',
         s.hasUs
-          ? 'border-team/40 bg-[var(--team-primary)]/[0.04] hover:bg-[var(--team-primary)]/[0.08] hover:border-team/60'
+          ? 'border-team/40 bg-team/[0.04] hover:bg-team/[0.08] hover:border-team/60'
           : 'border-white/[0.08] bg-ink-panel/[0.80] hover:bg-ink-raised hover:border-white/20',
       )}
     >
@@ -99,7 +99,7 @@ const SeriesCell = ({ s, onOpen }) => {
           </div>
           {/* Two-toned probability bar */}
           <div className="h-1 w-full rounded-full overflow-hidden bg-white/[0.04]">
-            <div className="h-full bg-[var(--team-primary)]/70" style={{ width: `${odds.top}%` }} />
+            <div className="h-full bg-team/70" style={{ width: `${odds.top}%` }} />
           </div>
         </div>
       )}
@@ -149,19 +149,19 @@ const ScfCell = ({ s, onOpen }) => {
               className={cx(
                 'w-full block text-left border rounded-md overflow-hidden transition-all',
                 champ?.abbr === TEAM_ABBR
-                  ? 'border-team/60 bg-[var(--team-primary)]/[0.10] hover:bg-[var(--team-primary)]/[0.15]'
+                  ? 'border-team/60 bg-team/[0.10] hover:bg-team/[0.15]'
                   : 'border-team/30 bg-gradient-to-br from-ink-raised via-ink-raised to-ink-panel hover:border-team/50',
               )}
             >
               <div className="px-2.5 py-1 border-b border-white/[0.08] flex items-center justify-between">
-                <span className="text-[9px] font-mono text-[var(--team-accent)]/70 uppercase tracking-wider">Final</span>
+                <span className="text-[9px] font-mono text-team-accent uppercase tracking-wider">Final</span>
                 {s.complete
                   ? <Chip tone="orange">CHAMP</Chip>
                   : <Chip tone="green" pulse>LIVE</Chip>}
               </div>
               <div className="divide-y divide-white/[0.06]">
                 <div className={cx('flex items-center gap-2.5 px-3 h-[52px]',
-                  s.top.abbr === TEAM_ABBR && 'bg-[var(--team-primary)]/[0.08]',
+                  s.top.abbr === TEAM_ABBR && 'bg-team/[0.08]',
                 )}>
                   <span className="text-[11px] font-mono w-7 shrink-0 text-center text-white/35">{s.top.rank || ''}</span>
                   <TeamLogo abbr={s.top.abbr} size={36} />
@@ -173,7 +173,7 @@ const ScfCell = ({ s, onOpen }) => {
                   )}>{s.top.wins}</span>
                 </div>
                 <div className={cx('flex items-center gap-2.5 px-3 h-[52px]',
-                  s.bottom.abbr === TEAM_ABBR && 'bg-[var(--team-primary)]/[0.08]',
+                  s.bottom.abbr === TEAM_ABBR && 'bg-team/[0.08]',
                 )}>
                   <span className="text-[11px] font-mono w-7 shrink-0 text-center text-white/35">{s.bottom.rank || ''}</span>
                   <TeamLogo abbr={s.bottom.abbr} size={36} />
@@ -187,8 +187,8 @@ const ScfCell = ({ s, onOpen }) => {
               </div>
             </button>
           ) : (
-            <div className="border border-dashed border-team/20 bg-[var(--team-primary)]/[0.02] rounded-md py-8 text-center">
-              <Trophy size={20} className="text-[var(--team-primary)]/40 mx-auto mb-2" />
+            <div className="border border-dashed border-team/20 bg-team/[0.02] rounded-md py-8 text-center">
+              <Trophy size={20} className="text-team/40 mx-auto mb-2" />
               <div className="text-[10px] font-mono text-white/30 uppercase tracking-wider">awaiting champions</div>
             </div>
           )}
@@ -239,14 +239,14 @@ export const Playoffs = ({ bracket, onOpenSeries }) => {
           </p>
         </div>
         <div className="flex items-center gap-3 text-[10px] font-mono text-white/40">
-          <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-sm bg-[var(--team-primary)]/40 border border-team/60" /> {teamAbbr}</span>
+          <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-sm bg-team/40 border border-team/60" /> {teamAbbr}</span>
           <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-sm bg-white/10 border border-white/20" /> other</span>
         </div>
       </div>
 
       {!hasAny && (
         <div className="border border-white/[0.06] bg-ink-panel/[0.60] rounded-md p-10 text-center">
-          <Trophy size={24} className="text-[var(--team-primary)]/40 mx-auto mb-3" />
+          <Trophy size={24} className="text-team/40 mx-auto mb-3" />
           <div className="text-[14px] text-white/85">Bracket not yet set</div>
           <div className="text-[11px] font-mono text-white/40 mt-1">
             Matchups appear once the regular season ends and seeding is finalized.

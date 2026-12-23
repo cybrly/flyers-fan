@@ -49,7 +49,7 @@ export const InstallPrompt = () => {
 
   return (
     <div className="fixed bottom-4 right-4 z-40 max-w-[320px] rounded-lg border border-white/[0.08] bg-ink-panel/[0.95] backdrop-blur shadow-[0_18px_42px_-18px_rgba(0,0,0,0.9)] p-3 flex items-start gap-3">
-      <div className="w-8 h-8 rounded-md bg-[var(--team-primary)]/[0.12] border border-team/30 flex items-center justify-center flex-shrink-0">
+      <div className="w-8 h-8 rounded-md bg-team/[0.12] border border-team/30 flex items-center justify-center flex-shrink-0">
         <Download size={16} className="text-[var(--team-accent)]" />
       </div>
       <div className="min-w-0 flex-1">

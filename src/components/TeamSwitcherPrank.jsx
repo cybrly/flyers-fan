@@ -13,7 +13,7 @@ const BrandSplit = () => {
   return (
     <div className="flex items-baseline gap-1">
       <span className="text-[13px] font-semibold tracking-tight">{brand.slice(0, dot)}</span>
-      <span className="text-[13px] font-semibold" style={{ color: 'var(--team-primary)' }}>{brand.slice(dot)}</span>
+      <span className="text-[13px] font-semibold" style={{ color: 'var(--team-accent)' }}>{brand.slice(dot)}</span>
     </div>
   );
 };
@@ -111,14 +111,14 @@ export const TeamSwitcherPrank = () => {
                           className={cx(
                             'w-full flex items-center gap-2.5 px-3 py-1.5 text-left transition-colors',
                             isUs
-                              ? 'bg-[var(--team-primary)]/[0.06] text-[var(--team-accent)]'
+                              ? 'bg-team/[0.06] text-[var(--team-accent)]'
                               : 'text-white/80 hover:bg-white/[0.04] hover:text-white'
                           )}
                         >
                           {isUs ? <FlyersMark size={18} /> : <TeamLogo abbr={abbr} size={18} />}
                           <span className="text-[12px] truncate">{OPP_FULL[abbr] || abbr}</span>
                           {isUs && (
-                            <span className="ml-auto text-[9px] font-mono uppercase tracking-wider text-[var(--team-accent)]/85">current</span>
+                            <span className="ml-auto text-[9px] font-mono uppercase tracking-wider text-team-accent">current</span>
                           )}
                         </button>
                       );

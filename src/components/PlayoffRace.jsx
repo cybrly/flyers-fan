@@ -95,7 +95,7 @@ const CutlineRow = ({ row, label, emphasis, highlightLine }) => {
     <div className={cx(
       'px-3 py-2 flex items-center gap-3',
       emphasis && 'bg-white/[0.02]',
-      isUs && 'bg-[var(--team-primary)]/[0.06]',
+      isUs && 'bg-team/[0.06]',
       highlightLine && 'border-y border-amber-500/20',
     )}>
       <span className="text-[10px] font-mono text-white/35 uppercase tracking-wider w-32 shrink-0">{label}</span>

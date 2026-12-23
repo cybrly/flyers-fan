@@ -112,7 +112,7 @@ export const HeadToHead = ({ schedule, onOpenGame }) => {
             <span className="flex items-center gap-2 text-[12px] font-mono">
               <span className={cx(
                 'inline-flex items-center justify-center w-[20px] h-[16px] text-[9px] font-mono font-semibold rounded-[3px]',
-                last.w ? 'bg-[var(--team-primary)]/15 text-[var(--team-accent)] border border-team/30'
+                last.w ? 'bg-team/15 text-[var(--team-accent)] border border-team/30'
                        : 'bg-white/[0.03] text-white/40 border border-white/10'
               )}>{last.w ? 'W' : 'L'}</span>
               <span className="text-white/55">{fmtDate(last.date)}</span>
@@ -142,7 +142,7 @@ export const HeadToHead = ({ schedule, onOpenGame }) => {
                   title={`${fmtDate(g.date)} · ${g.us}–${g.them}${g.lastPeriodType !== 'REG' ? ` ${g.lastPeriodType}` : ''}`}
                   className={cx(
                     'inline-flex items-center justify-center w-[18px] h-[18px] text-[9px] font-mono font-medium rounded-sm',
-                    g.w ? 'bg-[var(--team-primary)]/20 text-[var(--team-accent)] border border-team/40'
+                    g.w ? 'bg-team/20 text-[var(--team-accent)] border border-team/40'
                         : 'bg-white/[0.05] text-white/45 border border-white/[0.1]'
                   )}
                 >{g.w ? 'W' : 'L'}</span>

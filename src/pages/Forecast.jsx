@@ -233,7 +233,7 @@ export const Forecast = ({ standings }) => {
             <p className="text-[11px] text-white/45 mb-3">
               Lock game outcomes then re-run the simulation. Click a team to lock them as the winner.
             </p>
-            <div className="max-h-[240px] overflow-y-auto space-y-1">
+            <div className="max-h-[240px] overflow-y-auto space-y-1" tabIndex={0}>
               {allRemainingGames
                 .filter((g) => g.home === TEAM_ABBR || g.away === TEAM_ABBR)
                 .slice(0, 15)
@@ -276,7 +276,7 @@ export const Forecast = ({ standings }) => {
                 type="button"
                 onClick={reroll}
                 disabled={running}
-                className="mt-3 w-full h-8 rounded-md bg-[var(--team-primary)]/15 border border-team/30 text-[var(--team-accent)] text-[12px] font-medium hover:bg-[var(--team-primary)]/25 disabled:opacity-50 transition-colors"
+                className="mt-3 w-full h-8 rounded-md bg-team/15 border border-team/30 text-[var(--team-accent)] text-[12px] font-medium hover:bg-team/25 disabled:opacity-50 transition-colors"
               >
                 Re-run with {lockedGames.size} locked {lockedGames.size === 1 ? 'game' : 'games'}
               </button>
@@ -332,8 +332,8 @@ const ForecastRunBar = ({ running, pct, progress, onClickRun, canRun, hasResult 
         className={cx(
           'flex items-center justify-center gap-2 h-11 px-5 rounded-md text-[13px] font-semibold tracking-tight transition-colors shrink-0',
           canRun
-            ? 'bg-[var(--team-primary)] hover:bg-hot text-white cursor-pointer'
-            : 'bg-[var(--team-primary)]/40 text-white/70 cursor-not-allowed',
+            ? 'bg-[var(--team-primary)] hover:bg-hot text-black cursor-pointer'
+            : 'bg-team/40 text-white/70 cursor-not-allowed',
         )}
       >
         {running
@@ -411,7 +411,7 @@ const PhiBreakdown = ({ us }) => {
     { label: 'Win Division',  pct: us.divWinPct,    tone: '#FFA85C',  sub: 'Metro #1 finish' },
     { label: 'Top 3 Division', pct: us.top3Pct,     tone: '#10B981',  sub: 'auto-qualify' },
     { label: 'Wild Card',      pct: us.wildcardPct, tone: '#8AB4FF',  sub: 'east WC1 / WC2' },
-    { label: 'Miss Playoffs',  pct: us.missedPct,   tone: '#EF4444',  sub: 'out of top 8' },
+    { label: 'Miss Playoffs',  pct: us.missedPct,   tone: 'rgb(var(--bad))',  sub: 'out of top 8' },
   ];
   return (
     <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
@@ -464,7 +464,7 @@ const PointsHistogram = ({ us }) => {
                 <div
                   className={cx('w-full rounded-sm transition-[height] duration-150 ease-out',
                     isUs ? 'bg-[var(--team-accent)]'
-                    : inMode ? 'bg-[var(--team-primary)]/60'
+                    : inMode ? 'bg-team/60'
                     : 'bg-white/15',
                   )}
                   style={{ height: `${Math.max(2, h)}%` }}
@@ -481,7 +481,7 @@ const PointsHistogram = ({ us }) => {
         </div>
         <div className="flex items-center justify-between mt-2 text-[10px] font-mono text-white/40 tabular-nums">
           <span>{minPts}</span>
-          <span className="text-emerald-400/70">{PLAYOFF_PT} pts · typical WC cutoff</span>
+          <span className="text-emerald-400">{PLAYOFF_PT} pts · typical WC cutoff</span>
           <span>{maxPts}</span>
         </div>
       </div>
@@ -515,7 +515,7 @@ const ConferenceTable = ({ result }) => {
               return (
                 <tr key={t.abbr} className={cx(
                   'transition-colors',
-                  isUs ? 'bg-[var(--team-primary)]/[0.06] hover:bg-[var(--team-primary)]/[0.10]' : 'hover:bg-white/[0.02]',
+                  isUs ? 'bg-team/[0.06] hover:bg-team/[0.10]' : 'hover:bg-white/[0.02]',
                 )}>
                   <td className={cx('px-4 h-10 text-[11px] font-mono tabular-nums',
                     i === 0 ? 'text-amber-300 font-semibold' : isUs ? 'text-[var(--team-accent)] font-semibold' : 'text-white/40'
@@ -531,7 +531,7 @@ const ConferenceTable = ({ result }) => {
                   <td className="px-2 text-right text-[11px] font-mono tabular-nums text-white/55">{t.pts}</td>
                   <td className="px-2 text-right text-[11px] font-mono tabular-nums text-white/85">{t.expPts.toFixed(1)}</td>
                   <td className="px-2 text-right text-[11px] font-mono tabular-nums text-amber-300/80">{(t.divWinPct * 100).toFixed(1)}</td>
-                  <td className="px-2 text-right text-[11px] font-mono tabular-nums text-emerald-400/80">{(t.top3Pct * 100).toFixed(1)}</td>
+                  <td className="px-2 text-right text-[11px] font-mono tabular-nums text-emerald-400">{(t.top3Pct * 100).toFixed(1)}</td>
                   <td className="px-2 text-right text-[11px] font-mono tabular-nums text-sky-300/80">{(t.wildcardPct * 100).toFixed(1)}</td>
                   <td className={cx('px-4 text-right text-[12px] font-mono tabular-nums font-semibold',
                     t.playoffPct >= 0.85 ? 'text-emerald-400'

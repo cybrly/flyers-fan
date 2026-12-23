@@ -91,7 +91,7 @@ export const OpponentPreview = ({ nextGame, standings }) => {
             <div className="text-[10px] font-mono text-white/30 uppercase tracking-wider">
               {nextGame.home ? 'Home' : 'Away'}
             </div>
-            <div className="text-[28px] font-semibold text-white/20 my-1">VS</div>
+            <div className="text-[28px] font-semibold text-white/40 my-1">VS</div>
             <div className="text-[10px] font-mono text-white/35">
               {nextGame.venue || '—'}
             </div>

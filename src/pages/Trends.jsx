@@ -30,7 +30,7 @@ const PLAYOFF_LINE = Math.round((95 / 82) * SEASON_GAMES);
 const SERIES = {
   diff: { label: 'Goal Diff (running)', color: 'var(--team-primary)', accent: true },
   gf:   { label: 'Goals For (cumulative)', color: '#10B981' },
-  ga:   { label: 'Goals Against (cumulative)', color: '#EF4444' },
+  ga:   { label: 'Goals Against (cumulative)', color: 'rgb(var(--bad))' },
   form: { label: 'Form % (last 5)', color: '#8AB4FF' },
   pts:  { label: 'Points (cumulative)', color: '#FFA85C' },
 };
@@ -392,6 +392,7 @@ export const Trends = ({ schedule, standings, roster, clubStats }) => {
         <div className="flex items-center gap-2 flex-wrap">
           <span className="text-[10px] font-mono text-white/40 uppercase tracking-wider">Player overlay</span>
           <select
+            aria-label="Player overlay"
             value={playerId}
             onChange={(e) => setPlayerId(e.target.value)}
             className="h-7 px-2 bg-white/[0.03] border border-white/[0.08] hover:border-white/20 text-[11px] font-mono text-white/85 rounded-md outline-none focus:border-team-accent/50"
@@ -454,6 +455,7 @@ export const Trends = ({ schedule, standings, roster, clubStats }) => {
           <>
             <span className="text-[10px] font-mono text-white/40 uppercase tracking-wider ml-2">Historical overlay</span>
             <select
+              aria-label="Historical overlay"
               value={histOverlay || ''}
               onChange={(e) => setHistOverlay(e.target.value || null)}
               className="h-7 px-2 bg-white/[0.03] border border-white/[0.08] hover:border-white/20 text-[11px] font-mono text-white/85 rounded-md outline-none focus:border-team-accent/50"
@@ -685,7 +687,7 @@ export const Trends = ({ schedule, standings, roster, clubStats }) => {
                 <rect key={`wl-${i}`}
                   x={x1 - w / 2} y={stripY}
                   width={w} height={STRIP_H}
-                  fill={g.w ? '#10B981' : '#EF4444'}
+                  fill={g.w ? '#10B981' : 'rgb(var(--bad))'}
                   opacity={hoverIdx === i ? 1 : 0.55}
                 />
               );
@@ -748,7 +750,7 @@ export const Trends = ({ schedule, standings, roster, clubStats }) => {
                     Game {hoverIdx + 1} · {g.date.slice(5)}
                   </text>
                   <text x={tx + 8} y={rowY()} fontSize="10"
-                    fill={g.w ? '#10B981' : '#EF4444'} fontFamily="ui-monospace, SF Mono, monospace">
+                    fill={g.w ? '#10B981' : 'rgb(var(--bad))'} fontFamily="ui-monospace, SF Mono, monospace">
                     {g.w ? 'W' : 'L'} {g.us}–{g.them} {g.home ? 'vs' : '@'} {g.opp}
                     {g.lastPeriodType && g.lastPeriodType !== 'REG' ? ` (${g.lastPeriodType})` : ''}
                   </text>
@@ -812,9 +814,9 @@ export const Trends = ({ schedule, standings, roster, clubStats }) => {
       {/* Compact summary tiles for current values */}
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
         {[
-          { l: 'Goal Diff', v: (series.diff[N - 1] > 0 ? '+' : '') + series.diff[N - 1], color: 'var(--team-primary)' },
+          { l: 'Goal Diff', v: (series.diff[N - 1] > 0 ? '+' : '') + series.diff[N - 1], color: 'var(--team-accent)' },
           { l: 'Goals For', v: series.gf[N - 1], color: '#10B981' },
-          { l: 'Goals Ag.', v: series.ga[N - 1], color: '#EF4444' },
+          { l: 'Goals Ag.', v: series.ga[N - 1], color: 'rgb(var(--bad))' },
           { l: 'Points',    v: series.pts[N - 1], color: '#FFA85C' },
           { l: 'L5 Form',   v: `${Math.round(series.form[N - 1])}%`, color: '#8AB4FF' },
         ].map((t) => (
@@ -834,11 +836,11 @@ export const Trends = ({ schedule, standings, roster, clubStats }) => {
           <Section title={`Last ${last10.n} Games`} action={<span className="text-[10px] font-mono text-white/40">rolling window</span>}>
             <div className="grid grid-cols-3 gap-px bg-white/[0.04]">
               {[
-                { l: 'Record',  v: recordStr(gamesRecord(games.slice(-10))),                             tone: last10.w >= last10.l ? '#10B981' : '#EF4444' },
+                { l: 'Record',  v: recordStr(gamesRecord(games.slice(-10))),                             tone: last10.w >= last10.l ? '#10B981' : 'rgb(var(--bad))' },
                 { l: 'Points',  v: `${last10.points} · ${last10.pace}-pt pace`,           tone: '#FFA85C' },
-                { l: 'Goal Diff', v: `${last10.diff > 0 ? '+' : ''}${last10.diff}`,       tone: last10.diff >= 0 ? '#10B981' : '#EF4444' },
+                { l: 'Goal Diff', v: `${last10.diff > 0 ? '+' : ''}${last10.diff}`,       tone: last10.diff >= 0 ? '#10B981' : 'rgb(var(--bad))' },
                 { l: 'Goals For',  v: `${last10.gf} · ${(last10.gf / Math.max(1, last10.n)).toFixed(1)}/g`, tone: '#10B981' },
-                { l: 'Goals Ag.',  v: `${last10.ga} · ${(last10.ga / Math.max(1, last10.n)).toFixed(1)}/g`, tone: '#EF4444' },
+                { l: 'Goals Ag.',  v: `${last10.ga} · ${(last10.ga / Math.max(1, last10.n)).toFixed(1)}/g`, tone: 'rgb(var(--bad))' },
                 { l: 'Win %',      v: `${Math.round(100 * last10.w / Math.max(1, last10.n))}%`,             tone: '#8AB4FF' },
               ].map((t) => (
                 <div key={t.l} className="bg-ink-panel px-3 py-2.5">
@@ -1092,10 +1094,10 @@ const TeamEdgeZoneTime = () => {
           <div className="bg-[var(--team-accent)] flex items-center justify-center text-[10px] font-mono text-black font-semibold" style={{ width: `${edge.zoneTime.offensive || 0}%` }}>
             {edge.zoneTime.offensive}%
           </div>
-          <div className="bg-white/20 flex items-center justify-center text-[10px] font-mono text-white/70 font-medium" style={{ width: `${edge.zoneTime.neutral || 0}%` }}>
+          <div className="bg-white/20 flex items-center justify-center text-[10px] font-mono text-white font-medium" style={{ width: `${edge.zoneTime.neutral || 0}%` }}>
             {edge.zoneTime.neutral}%
           </div>
-          <div className="bg-sky-400/60 flex items-center justify-center text-[10px] font-mono text-white font-semibold" style={{ width: `${edge.zoneTime.defensive || 0}%` }}>
+          <div className="bg-sky-400/60 flex items-center justify-center text-[10px] font-mono text-black font-semibold" style={{ width: `${edge.zoneTime.defensive || 0}%` }}>
             {edge.zoneTime.defensive}%
           </div>
         </div>

@@ -17,7 +17,7 @@ const BrandWordmark = () => {
   return (
     <span className="text-[12px] font-semibold">
       {brand.slice(0, dot)}
-      <span style={{ color: 'var(--team-primary)' }}>{brand.slice(dot)}</span>
+      <span style={{ color: 'var(--team-accent)' }}>{brand.slice(dot)}</span>
     </span>
   );
 };
@@ -55,7 +55,6 @@ export const Topbar = ({ page, liveGame, lastFetch, error, onOpenPalette, onOpen
         <div className="flex items-center gap-2">
           <button
             onClick={onOpenPalette}
-            aria-label="Open command palette"
             className="hidden md:flex items-center gap-2 h-7 pl-2 pr-1.5 border border-white/[0.08] hover:border-white/20 bg-white/[0.02] rounded-md transition-colors"
           >
             <Search size={12} strokeWidth={2} className="text-white/40" />

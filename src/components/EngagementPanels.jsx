@@ -21,7 +21,7 @@ export const ThreeStarsPanel = ({ lastGame }) => {
   const tone = (n) =>
     n === 1 ? { ring: 'ring-amber-400/40', text: 'text-amber-300', bg: 'bg-amber-500/[0.08]' } :
     n === 2 ? { ring: 'ring-white/15',     text: 'text-white/85',  bg: 'bg-white/[0.03]' } :
-    { ring: 'ring-orange-400/30', text: 'text-orange-300/80', bg: 'bg-[var(--team-primary)]/[0.04]' };
+    { ring: 'ring-orange-400/30', text: 'text-orange-300/80', bg: 'bg-team/[0.04]' };
 
   return (
     <Section

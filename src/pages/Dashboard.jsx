@@ -124,7 +124,8 @@ export const Dashboard = ({ schedule, standings, scoreboard, clubStats, roster, 
   const latestNhl = isLeague ? pickLatestNhlGame(scoreboard?.games) : null;
 
   return (
-    <div className="p-4 md:p-6 space-y-6">
+    <div className="p-4 md:p-6 space-y-6 [&>h1+*]:!mt-0">
+      <h1 className="sr-only">{isLeague ? 'NHL dashboard' : 'Philadelphia Flyers dashboard'}</h1>
       {isLeague ? (
         <LatestNhlGameBanner game={latestNhl} onOpen={(id) => onOpenGame?.(id)} />
       ) : (
@@ -476,7 +477,7 @@ export const Dashboard = ({ schedule, standings, scoreboard, clubStats, roster, 
                     <SkaterHotCold playerId={p.id} />
                   </span>
                   <span className="flex items-center gap-2 text-[10px] font-mono tabular-nums shrink-0">
-                    <span className="text-emerald-400/80">{p.g}<span className="text-white/30">G</span></span>
+                    <span className="text-emerald-400">{p.g}<span className="text-white/30">G</span></span>
                     <span className="text-sky-300/80">{p.a}<span className="text-white/30">A</span></span>
                     <span className="text-[13px] font-medium text-[var(--team-accent)]">{p.pts}</span>
                   </span>
@@ -647,7 +648,7 @@ const QuickActionsRail = ({ liveGame, nextGame, lastResult, clubStats, onOpenGam
         const inner = (
           <div className="flex items-baseline gap-1.5">
             <span className="font-medium">{a.label}</span>
-            {a.sub && <span className="text-[10px] font-mono opacity-60">{a.sub}</span>}
+            {a.sub && <span className="text-[10px] font-mono opacity-90">{a.sub}</span>}
           </div>
         );
         const className = cx(
@@ -1039,7 +1040,7 @@ const StandingsPanel = ({ standings }) => {
             )}>
               <span className={cx('text-[10px] font-mono tabular-nums',
                 t.us ? 'text-[var(--team-accent)] font-semibold'
-                  : inPlayoffs ? 'text-emerald-400/80'
+                  : inPlayoffs ? 'text-emerald-400'
                   : outOfPlayoffs ? 'text-red-400/70'
                   : 'text-white/45'
               )}>{i + 1}</span>
@@ -1048,7 +1049,7 @@ const StandingsPanel = ({ standings }) => {
               <MiniBar
                 value={t.w}
                 max={max}
-                color={t.us ? 'var(--team-primary)' : inPlayoffs ? '#10B981' : outOfPlayoffs ? '#EF4444' : '#666'}
+                color={t.us ? 'var(--team-primary)' : inPlayoffs ? '#10B981' : outOfPlayoffs ? 'rgb(var(--bad))' : '#666'}
                 h={3}
               />
               <span className="text-[12px] font-mono tabular-nums text-white/60 shrink-0">{recordStr(t)}</span>
@@ -1201,13 +1202,13 @@ const ScoringPanel = ({ games, us }) => {
 
   const tiles = [
     { l: 'GF / Game',      v: gpf,                                       color: '#10B981' },
-    { l: 'GA / Game',      v: gpa,                                       color: '#EF4444' },
-    { l: 'Goal Diff',      v: us ? `${us.diff >= 0 ? '+' : ''}${us.diff}` : '—', color: (us?.diff ?? 0) >= 0 ? '#10B981' : '#EF4444' },
-    { l: 'Points %',       v: us ? `${(us.pct * 100).toFixed(1)}%` : '—',  color: us ? (us.pct >= 0.6 ? '#10B981' : us.pct >= 0.5 ? 'var(--team-primary)' : us.pct >= 0.4 ? '#F59E0B' : '#EF4444') : '#888' },
+    { l: 'GA / Game',      v: gpa,                                       color: 'rgb(var(--bad))' },
+    { l: 'Goal Diff',      v: us ? `${us.diff >= 0 ? '+' : ''}${us.diff}` : '—', color: (us?.diff ?? 0) >= 0 ? '#10B981' : 'rgb(var(--bad))' },
+    { l: 'Points %',       v: us ? `${(us.pct * 100).toFixed(1)}%` : '—',  color: us ? (us.pct >= 0.6 ? '#10B981' : us.pct >= 0.5 ? 'var(--team-primary)' : us.pct >= 0.4 ? '#F59E0B' : 'rgb(var(--bad))') : '#888' },
     { l: 'Shutouts For',   v: shutoutsFor,                               color: '#10B981' },
-    { l: 'Shutouts Ag.',   v: shutoutsAg,                                color: '#EF4444' },
+    { l: 'Shutouts Ag.',   v: shutoutsAg,                                color: 'rgb(var(--bad))' },
     { l: '3+ Goal Wins',   v: bigWins,                                   color: 'var(--team-accent)' },
-    { l: '3+ Goal Losses', v: bigLosses,                                 color: '#EF4444' },
+    { l: '3+ Goal Losses', v: bigLosses,                                 color: 'rgb(var(--bad))' },
   ];
   return (
     <Section title="Scoring & Rate Stats" action={<span className="text-[10px] font-mono text-white/40">season</span>}>
@@ -1333,14 +1334,14 @@ const YoungGunsPanel = ({ roster, clubStats }) => {
               {p.sk ? (
                 <>
                   <span className="text-white/55">{p.sk.gp ?? 0}<span className="text-white/30">GP</span></span>
-                  <span className="text-emerald-400/80 ml-1">{p.sk.g ?? 0}<span className="text-white/30">G</span></span>
+                  <span className="text-emerald-400 ml-1">{p.sk.g ?? 0}<span className="text-white/30">G</span></span>
                   <span className="text-sky-300/80 ml-1">{p.sk.a ?? 0}<span className="text-white/30">A</span></span>
                   <span className="text-[13px] text-[var(--team-accent)] font-medium ml-1">{p.sk.pts ?? 0}</span>
                 </>
               ) : p.g ? (
                 <>
                   <span className="text-white/55">{p.g.gp ?? 0}<span className="text-white/30">GP</span></span>
-                  <span className="text-emerald-400/80 font-medium ml-1">{p.g.w ?? 0}<span className="text-white/30 font-normal">W</span></span>
+                  <span className="text-emerald-400 font-medium ml-1">{p.g.w ?? 0}<span className="text-white/30 font-normal">W</span></span>
                   <span className="text-sky-300/80 ml-1">{p.g.savePct ?? '—'}<span className="text-white/30">%</span></span>
                 </>
               ) : (

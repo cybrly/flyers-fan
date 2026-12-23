@@ -197,7 +197,7 @@ export const OpponentScout = ({ nextGame }) => {
                     <span className="text-[11px] font-mono tabular-nums text-white/85 shrink-0">
                       <span className="text-[var(--team-accent)] font-semibold">{p.pts}</span>
                       <span className="text-white/30 mx-1">·</span>
-                      <span className="text-emerald-400/80">{p.g}G</span>
+                      <span className="text-emerald-400">{p.g}G</span>
                       <span className="text-white/25 mx-0.5">/</span>
                       <span className="text-sky-300/80">{p.a}A</span>
                     </span>

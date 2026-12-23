@@ -183,7 +183,7 @@ export function MomentumChart({ events, isHome, mode: initialMode, periods = 3 }
           ))}
 
           {/* Y-axis labels */}
-          <text x={PAD.left - 4} y={PAD.top + 4} textAnchor="end" className="fill-[var(--team-accent)]/60 text-[9px] font-mono">
+          <text x={PAD.left - 4} y={PAD.top + 4} textAnchor="end" className="fill-team-accent/60 text-[9px] font-mono">
             +{mode === 'xg' ? maxAbsDiff.toFixed(1) : maxAbsDiff}
           </text>
           <text x={PAD.left - 4} y={PAD.top + plotH} textAnchor="end" className="fill-white/30 text-[9px] font-mono">

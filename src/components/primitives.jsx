@@ -12,7 +12,7 @@ export const Kbd = ({ children }) => (
 export const Chip = ({ children, tone = 'default', pulse = false }) => {
   const tones = {
     default: 'border-white/10 bg-white/[0.02] text-white/65',
-    orange:  'border-team/40 bg-[var(--team-primary)]/10 text-[var(--team-accent)]',
+    orange:  'border-team/40 bg-team/10 text-[var(--team-accent)]',
     green:   'border-emerald-500/30 bg-emerald-500/[0.08] text-emerald-400',
     red:     'border-red-500/30 bg-red-500/[0.08] text-red-400',
     amber:   'border-amber-500/30 bg-amber-500/[0.08] text-amber-400',
@@ -129,7 +129,7 @@ export const CollapsibleBand = ({ id, label, color = 'orange', sub, action, coun
         className="w-full flex items-center gap-3 group transition-colors text-left"
       >
         <span className={cx('w-1 h-6 rounded-sm shrink-0 transition-colors', c.bar, collapsed && 'opacity-50')} />
-        <span className={cx('text-[13px] font-semibold uppercase tracking-[0.14em] transition-opacity', c.text, collapsed && 'opacity-60')}>{label}</span>
+        <span className={cx('text-[13px] font-semibold uppercase tracking-[0.14em] transition-opacity', c.text, collapsed && 'opacity-90')}>{label}</span>
         {count != null && (
           <span className={cx('text-[10px] font-mono px-1.5 py-[1px] rounded-[3px] border border-[color-mix(in_srgb,currentColor_30%,transparent)]', c.text)}>
             {count}

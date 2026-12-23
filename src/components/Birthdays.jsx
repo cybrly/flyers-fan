@@ -53,7 +53,7 @@ export const Birthdays = ({ roster }) => {
                 isToday
                   ? 'border-amber-400/50 bg-amber-500/[0.08]'
                   : past
-                    ? 'border-white/[0.04] bg-white/[0.01] opacity-65'
+                    ? 'border-white/[0.04] bg-white/[0.01] opacity-85'
                     : 'border-white/[0.06] bg-white/[0.02]',
               ].join(' ')}
             >

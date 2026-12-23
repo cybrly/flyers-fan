@@ -214,7 +214,7 @@ const PBPRow = ({ ev }) => {
   return (
     <div className={cx(
       'grid grid-cols-[44px_46px_1fr] items-start gap-3 px-4 py-2 transition-colors',
-      ev.us && 'bg-[var(--team-primary)]/[0.04]',
+      ev.us && 'bg-team/[0.04]',
       isGoal && !ev.us && 'bg-white/[0.02]',
       fresh && 'pulse-row',
     )}>
@@ -256,7 +256,7 @@ const GoalieRow = ({ g, isUs, teamAbbr }) => (
         {g.starter && <span className="text-[9px] font-mono text-white/35">START</span>}
         {g.decision && (
           <span className={cx('text-[10px] font-mono px-1 rounded',
-            g.decision === 'W' ? 'bg-[var(--team-primary)]/15 text-[var(--team-accent)]' :
+            g.decision === 'W' ? 'bg-team/15 text-[var(--team-accent)]' :
             g.decision === 'L' ? 'bg-white/[0.04] text-white/45' :
             'bg-white/[0.04] text-white/55'
           )}>{g.decision}</span>
@@ -469,8 +469,8 @@ export const GameTape = ({ game, loading, pbp, pbpRaw, liveSnap, liveConnected, 
                 </div>
               );
             })}
-            <div className="flex items-center justify-between bg-[var(--team-primary)]/[0.08] border border-team/20 rounded-sm px-3 h-9">
-              <span className="text-[10px] font-mono text-[var(--team-accent)]/70 uppercase">{liveNow ? 'Now' : 'Final'}</span>
+            <div className="flex items-center justify-between bg-team/[0.08] border border-team/20 rounded-sm px-3 h-9">
+              <span className="text-[10px] font-mono text-team-accent uppercase">{liveNow ? 'Now' : 'Final'}</span>
               <span className="font-mono tabular-nums text-[13px] text-[var(--team-accent)] font-medium">
                 {liveScore.us}–{liveScore.them}
               </span>
@@ -536,7 +536,7 @@ export const GameTape = ({ game, loading, pbp, pbpRaw, liveSnap, liveConnected, 
               title={<span className="flex items-center gap-2">Live Events {isLive(game.state) && <Chip tone="live" pulse>LIVE</Chip>}</span>}
               action={<span className="text-[10px] font-mono text-white/40">{pbp.events.length} shown</span>}
             >
-              <div className="divide-y divide-white/[0.04] max-h-[480px] overflow-y-auto">
+              <div className="divide-y divide-white/[0.04] max-h-[480px] overflow-y-auto" tabIndex={0}>
                 {pbp.events.slice(0, 60).map((e) => (
                   <PBPRow key={e.id} ev={e} />
                 ))}
@@ -549,7 +549,7 @@ export const GameTape = ({ game, loading, pbp, pbpRaw, liveSnap, liveConnected, 
               <div className="divide-y divide-white/[0.04]">
                 {game.stars.map((s) => (
                   <div key={s.star} className="flex items-center gap-3 px-4 py-3">
-                    <span className="text-[22px] font-semibold tabular-nums text-[var(--team-primary)]/60 w-8">★{s.star}</span>
+                    <span className="text-[22px] font-semibold tabular-nums text-team-accent w-8">★{s.star}</span>
                     <Headshot playerId={s.id} teamAbbrev={s.teamAbbrev} size={32} />
                     <div className="flex-1 min-w-0">
                       <div className="flex items-baseline justify-between gap-2">
@@ -668,8 +668,8 @@ export const GameTape = ({ game, loading, pbp, pbpRaw, liveSnap, liveConnected, 
                   </thead>
                   <tbody className="divide-y divide-white/[0.04]">
                     {game.goalies.us.length > 0 && (
-                      <tr className="bg-[var(--team-primary)]/[0.04]">
-                        <td colSpan={7} className="px-4 h-7 text-[10px] font-mono text-[var(--team-accent)]/80 uppercase tracking-wider">{TEAM_ABBR}</td>
+                      <tr className="bg-team/[0.04]">
+                        <td colSpan={7} className="px-4 h-7 text-[10px] font-mono text-team-accent uppercase tracking-wider">{TEAM_ABBR}</td>
                       </tr>
                     )}
                     {game.goalies.us.map((g) => <GoalieRow key={`u-${g.num}`} g={g} isUs teamAbbr={TEAM_ABBR} />)}
@@ -691,7 +691,7 @@ export const GameTape = ({ game, loading, pbp, pbpRaw, liveSnap, liveConnected, 
                 {game.timeline.map((g, i) => (
                   <div key={i} className={cx(
                     'grid grid-cols-[36px_56px_1fr_84px_auto] items-center gap-3 px-4 py-2 min-h-[48px]',
-                    g.us ? 'bg-[var(--team-primary)]/[0.04]' : 'hover:bg-white/[0.02]',
+                    g.us ? 'bg-team/[0.04]' : 'hover:bg-white/[0.02]',
                   )}>
                     <span className="text-[10px] font-mono text-white/40 uppercase">
                       P{g.period}{g.periodType === 'OT' ? ' OT' : g.periodType === 'SO' ? ' SO' : ''}
@@ -736,7 +736,7 @@ export const GameTape = ({ game, loading, pbp, pbpRaw, liveSnap, liveConnected, 
                         target="_blank"
                         rel="noopener noreferrer"
                         title="Watch highlight on NHL.com"
-                        className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-team/30 bg-[var(--team-primary)]/10 text-[var(--team-accent)] hover:bg-[var(--team-primary)]/20 hover:border-team/50 transition-colors text-[10px] font-mono leading-none whitespace-nowrap"
+                        className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-team/30 bg-team/10 text-[var(--team-accent)] hover:bg-team/20 hover:border-team/50 transition-colors text-[10px] font-mono leading-none whitespace-nowrap"
                         aria-label="Watch highlight"
                       >
                         <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" className="shrink-0"><path d="M8 5v14l11-7z" /></svg>
@@ -774,10 +774,10 @@ const GameInfoPanel = ({ game }) => {
             <div className="text-[10px] font-mono text-white/40 uppercase tracking-wider mb-2">Officials</div>
             {o.referees.length > 0 && (
               <div className="space-y-1 mb-2">
-                <div className="text-[10px] font-mono text-[var(--team-accent)]/70">Referees</div>
+                <div className="text-[10px] font-mono text-team-accent">Referees</div>
                 {o.referees.map((n, i) => (
                   <div key={i} className="text-[12px] text-white/85 flex items-center gap-2">
-                    <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[var(--team-primary)]/15 border border-team/30 text-[9px] font-mono text-[var(--team-accent)]">R</span>
+                    <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-team/15 border border-team/30 text-[9px] font-mono text-[var(--team-accent)]">R</span>
                     <span>{n}</span>
                   </div>
                 ))}
@@ -820,7 +820,7 @@ const GameInfoPanel = ({ game }) => {
             <div className="text-[10px] font-mono text-white/40 uppercase tracking-wider mb-2">Scratches</div>
             {sc.us?.length > 0 && (
               <div className="mb-2">
-                <div className="text-[10px] font-mono text-[var(--team-accent)]/70 mb-1">{TEAM_ABBR} · {sc.us.length}</div>
+                <div className="text-[10px] font-mono text-team-accent mb-1">{TEAM_ABBR} · {sc.us.length}</div>
                 <div className="flex flex-wrap gap-1">
                   {sc.us.map((p) => (
                     <span key={p.id} className="inline-flex items-center gap-1 text-[11px] font-mono px-2 h-5 rounded-sm bg-white/[0.04] text-white/70">

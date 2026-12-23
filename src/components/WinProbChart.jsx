@@ -138,12 +138,12 @@ export function WinProbChart({ events, gameInfo, oppAbbr = 'OPP' }) {
           ))}
 
           {/* Y-axis labels */}
-          <text x={PAD.left - 4} y={y(1) + 4} textAnchor="end" className="fill-[var(--team-accent)]/50 text-[9px] font-mono">100%</text>
+          <text x={PAD.left - 4} y={y(1) + 4} textAnchor="end" className="fill-team-accent/50 text-[9px] font-mono">100%</text>
           <text x={PAD.left - 4} y={midY + 3} textAnchor="end" className="fill-white/30 text-[9px] font-mono">50%</text>
           <text x={PAD.left - 4} y={y(0)} textAnchor="end" className="fill-white/20 text-[9px] font-mono">0%</text>
 
           {/* Team labels */}
-          <text x={PAD.left + 4} y={y(0.92)} className="fill-[var(--team-accent)]/40 text-[9px] font-mono">{TEAM_ABBR} favored</text>
+          <text x={PAD.left + 4} y={y(0.92)} className="fill-team-accent/40 text-[9px] font-mono">{TEAM_ABBR} favored</text>
           <text x={PAD.left + 4} y={y(0.08) + 10} className="fill-white/20 text-[9px] font-mono">{oppAbbr} favored</text>
         </svg>
       </div>

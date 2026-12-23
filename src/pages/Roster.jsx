@@ -448,7 +448,7 @@ const IceTimeLeaderboard = ({ skaters }) => {
               <div className="relative h-3 bg-white/[0.03] rounded-sm overflow-hidden" style={{ width: `${widthPct}%`, minWidth: 48 }}>
                 <div className="absolute inset-y-0 left-0 bg-sky-500/70" style={{ width: `${(ev / total) * 100}%` }} />
                 <div
-                  className="absolute inset-y-0 bg-[var(--team-primary)]/80"
+                  className="absolute inset-y-0 bg-team/80"
                   style={{ left: `${(ev / total) * 100}%`, width: `${(pp / total) * 100}%` }}
                 />
                 <div
@@ -464,7 +464,7 @@ const IceTimeLeaderboard = ({ skaters }) => {
       {hasSplit && (
       <div className="px-4 py-2 flex items-center gap-4 text-[10px] font-mono text-white/45 border-t border-white/[0.04]">
         <span className="flex items-center gap-1.5"><span className="w-2 h-2 bg-sky-500/70 rounded-sm" /> Even strength</span>
-        <span className="flex items-center gap-1.5"><span className="w-2 h-2 bg-[var(--team-primary)]/80 rounded-sm" /> Power play</span>
+        <span className="flex items-center gap-1.5"><span className="w-2 h-2 bg-team/80 rounded-sm" /> Power play</span>
         <span className="flex items-center gap-1.5"><span className="w-2 h-2 bg-amber-500/80 rounded-sm" /> Shorthanded</span>
       </div>
       )}

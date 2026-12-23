@@ -54,7 +54,7 @@ const SocialLinks = ({ playerId, fullName }) => {
       className={cx(
         'inline-flex items-center gap-1.5 h-7 px-2.5 rounded-md border text-[11px] font-mono transition-colors',
         direct
-          ? 'border-team/30 bg-[var(--team-primary)]/[0.06] text-[var(--team-accent)] hover:bg-[var(--team-primary)]/[0.12]'
+          ? 'border-team/30 bg-team/[0.06] text-[var(--team-accent)] hover:bg-team/[0.12]'
           : 'border-white/[0.08] bg-white/[0.02] text-white/55 hover:text-white hover:border-white/20'
       )}
     >
@@ -523,7 +523,7 @@ export const PlayerProfile = ({ playerId }) => {
 
           {otherSeasons.length > 0 && (
             <Section title="Pre-NHL · Junior / Minors">
-              <div className="divide-y divide-white/[0.04] max-h-[280px] overflow-y-auto">
+              <div className="divide-y divide-white/[0.04] max-h-[280px] overflow-y-auto" tabIndex={0}>
                 {otherSeasons.map((s, i) => (
                   <div key={i} className="px-4 py-2 flex items-center justify-between text-[11px] font-mono">
                     <div className="min-w-0 flex-1">
@@ -899,7 +899,7 @@ const PlayerGameLog = ({ playerId, isSkater }) => {
                 onClick={() => setGameType(2)}
                 className={cx(
                   'px-2 h-6 text-[10px] font-mono transition-colors',
-                  gameType === 2 ? 'bg-[var(--team-primary)]/15 text-[var(--team-accent)]' : 'text-white/45 hover:text-white/75',
+                  gameType === 2 ? 'bg-team/15 text-[var(--team-accent)]' : 'text-white/45 hover:text-white/75',
                 )}
               >REG</button>
               <button

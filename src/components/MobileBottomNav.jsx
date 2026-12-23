@@ -50,7 +50,7 @@ export const MobileBottomNav = ({ page, setPage, onOpenMore, liveGame }) => (
     })}
     <button
       onClick={onOpenMore}
-      aria-label="Open full menu"
+      aria-label="More: open full menu"
       className="flex-1 flex flex-col items-center justify-center gap-0.5 text-white/55 hover:text-white/85 transition-colors"
     >
       <MoreHorizontal size={18} strokeWidth={1.8} />

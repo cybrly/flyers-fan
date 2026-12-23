@@ -34,7 +34,7 @@ export const Scoreboard = ({ data }) => {
           </span>
           <span className="text-[10px] font-mono text-white/30 tabular-nums">{games.length}</span>
         </div>
-        <div className="flex-1 min-w-0 overflow-x-auto" style={{ scrollbarWidth: 'thin' }}>
+        <div tabIndex={0} className="flex-1 min-w-0 overflow-x-auto" style={{ scrollbarWidth: 'thin' }}>
           <div className="flex items-stretch divide-x divide-white/[0.04]">
             {games.map((g) => <TickerPill key={g.id} g={g} />)}
           </div>
@@ -66,7 +66,7 @@ const TickerPill = ({ g }) => {
     <div
       className={cx(
         'shrink-0 px-3 h-10 flex items-center gap-2 transition-colors whitespace-nowrap',
-        hasUs ? 'bg-[var(--team-primary)]/[0.07] hover:bg-[var(--team-primary)]/[0.12]' : 'hover:bg-white/[0.025]',
+        hasUs ? 'bg-team/[0.07] hover:bg-team/[0.12]' : 'hover:bg-white/[0.025]',
       )}
     >
       <span
@@ -82,7 +82,7 @@ const TickerPill = ({ g }) => {
       <span className="text-[11px] font-mono text-white/25">·</span>
       <TeamCell t={g.home} dim={winner === 'away'} bold={winner === 'home'} />
       {g.series && (
-        <span className="text-[8px] font-mono text-[var(--team-accent)]/60 ml-1 shrink-0">
+        <span className="text-[8px] font-mono text-team-accent ml-1 shrink-0">
           G{g.series.gameNum}
         </span>
       )}
@@ -99,7 +99,7 @@ const TeamCell = ({ t, dim, bold }) => {
         className={cx(
           'text-[11px] font-mono tabular-nums tracking-tight',
           bold ? 'text-white font-medium' : dim ? 'text-white/40' : 'text-white/75',
-          isUs && (bold ? 'text-[var(--team-accent)]' : 'text-[var(--team-accent)]/85'),
+          isUs && (bold ? 'text-[var(--team-accent)]' : 'text-team-accent'),
         )}
       >
         {t.abbr}

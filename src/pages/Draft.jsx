@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Search } from 'lucide-react';
-import { cx, fmtDate } from '../config.js';
+import { cx, fmtDate, UPCOMING_DRAFT_YEAR } from '../config.js';
 import { Section, Skeleton } from '../components/primitives.jsx';
 
 // NHL Central Scouting pre-draft rankings — fetched from
@@ -56,7 +56,7 @@ export const Draft = ({ rankings, loading }) => {
         <div>
           <h1 className="text-[20px] font-semibold tracking-tight">Draft Rankings</h1>
           <p className="text-[12px] text-white/45 mt-1 font-mono">
-            NHL Central Scouting · {rankings?.draftYear || '—'} draft · {isFinal ? 'final' : 'midterm'} rankings
+            NHL Central Scouting · {rankings?.draftYear || UPCOMING_DRAFT_YEAR} draft · {list.length ? `${isFinal ? 'final' : 'midterm'} rankings` : 'rankings not published yet'}
           </p>
         </div>
         <div className="flex items-center gap-2">

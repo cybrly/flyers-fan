@@ -77,7 +77,7 @@ export const AwardsTracker = ({ awardContenders }) => {
                   return (
                     <div key={c.id || i} className={cx(
                       'flex items-center gap-3 px-4 py-2.5',
-                      isPHI && 'bg-[var(--team-primary)]/[0.04]',
+                      isPHI && 'bg-team/[0.04]',
                     )}>
                       <span className={cx(
                         'text-[14px] font-semibold tabular-nums w-6 shrink-0',

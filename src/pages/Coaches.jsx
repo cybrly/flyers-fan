@@ -50,7 +50,7 @@ export const Coaches = () => {
             All 32 NHL head coaches · {COACHES.length} bench bosses · {cupWinners.length} Stanley Cup-winning coaches · names checked nightly
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 flex-wrap">
           <div className="flex items-center gap-2 px-2.5 h-7 border border-white/[0.08] focus-within:border-team-accent/50 bg-white/[0.02] rounded-md">
             <Search size={11} className="text-white/40" />
             <input
@@ -157,7 +157,7 @@ const CoachCard = ({ c }) => {
   return (
     <div className={cx(
       'relative overflow-hidden p-4 transition-colors',
-      isUs ? 'bg-[var(--team-primary)]/[0.06]' : 'bg-ink hover:bg-ink-panel',
+      isUs ? 'bg-team/[0.06]' : 'bg-ink hover:bg-ink-panel',
     )}>
       <TeamLogoBg abbr={c.abbr} size={180} opacity={isUs ? 0.10 : 0.08} position="bottom-right" />
       <div className="relative flex items-start gap-3">

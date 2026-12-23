@@ -143,7 +143,7 @@ export const GoalHornToggle = () => {
     <button
       onClick={next}
       title={`Goal cue: ${label} (click to cycle)`}
-      aria-label={`Goal cue ${label}, click to cycle`}
+      aria-label={`goal · ${label}, click to change the goal cue`}
       className={cx('flex items-center gap-1.5 hover:text-white/85 transition-colors', tone)}
     >
       <Icon size={10} />

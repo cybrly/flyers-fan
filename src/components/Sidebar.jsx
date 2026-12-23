@@ -204,11 +204,11 @@ export const Sidebar = ({ page, setPage, team, liveGame, metro, roster, lastFetc
                 key={t.abbr}
                 className={cx(
                   'flex items-center gap-2 px-2 h-6 rounded-sm',
-                  t.us ? 'bg-[var(--team-primary)]/[0.08]' : 'hover:bg-white/[0.02]',
+                  t.us ? 'bg-team/[0.08]' : 'hover:bg-white/[0.02]',
                 )}
               >
                 <span className={cx('text-[10px] font-mono tabular-nums w-3',
-                  t.us ? 'text-[var(--team-primary)]' : i < 3 ? 'text-white/50' : 'text-white/25'
+                  t.us ? 'text-[var(--team-accent)]' : i < 3 ? 'text-white/50' : 'text-white/25'
                 )}>{i + 1}</span>
                 <TeamLogo abbr={t.abbr} size={14} />
                 <span className={cx('text-[11px] font-mono font-medium',
@@ -272,7 +272,7 @@ export const Sidebar = ({ page, setPage, team, liveGame, metro, roster, lastFetc
                   <Flame size={9} className={
                     streak.startsWith('W') ? 'text-emerald-400'
                       : streak.startsWith('L') ? 'text-red-400'
-                      : 'text-[var(--team-primary)]'
+                      : 'text-[var(--team-accent)]'
                   } />
                   Streak
                 </span>

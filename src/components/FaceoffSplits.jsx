@@ -79,7 +79,7 @@ export const FaceoffSplits = ({ pbpRaw }) => {
             'text-red-400';
           const barColor =
             t === 'good' ? 'bg-emerald-500/70' :
-            t === 'warm' ? 'bg-[var(--team-primary)]/80' :
+            t === 'warm' ? 'bg-team/80' :
             t === 'amber' ? 'bg-amber-500/70' :
             'bg-red-500/70';
           return (

@@ -92,7 +92,7 @@ export const LeagueLeaders = ({ data }) => {
           return (
             <div key={p.id} className={cx(
               'grid grid-cols-[28px_1fr_auto_auto] items-center gap-2 px-3 h-10',
-              isUs ? 'bg-[var(--team-primary)]/[0.05]' : 'hover:bg-white/[0.02]',
+              isUs ? 'bg-team/[0.05]' : 'hover:bg-white/[0.02]',
             )}>
               <span className={cx('text-[11px] font-mono tabular-nums',
                 i === 0 ? 'text-amber-300 font-semibold'

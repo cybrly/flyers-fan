@@ -18,7 +18,7 @@ const STATES = ['LEADING', 'TIED', 'TRAILING'];
 const TONE = {
   LEADING:  { color: '#10B981', bg: 'bg-emerald-500/10', text: 'text-emerald-300' },
   TIED:     { color: '#F59E0B', bg: 'bg-amber-500/10',   text: 'text-amber-300' },
-  TRAILING: { color: '#EF4444', bg: 'bg-red-500/10',     text: 'text-red-300' },
+  TRAILING: { color: 'rgb(var(--bad))', bg: 'bg-red-500/10',     text: 'text-red-300' },
 };
 
 const SHOT_KINDS = new Set(['goal', 'shot-on-goal', 'missed-shot', 'blocked-shot']);

@@ -13,7 +13,7 @@ const TONES = {
   good:    { wrap: 'border-emerald-500/15 bg-emerald-500/[0.04] hover:border-emerald-500/30',
              value: 'text-emerald-400', spark: '#10B981', dot: 'bg-emerald-400' },
   bad:     { wrap: 'border-red-500/15 bg-red-500/[0.04] hover:border-red-500/30',
-             value: 'text-red-400', spark: '#EF4444', dot: 'bg-red-400' },
+             value: 'text-red-400', spark: 'rgb(var(--bad))', dot: 'bg-red-400' },
   warm:    { wrap: 'border-white/[0.12] bg-white/[0.02] hover:border-white/[0.18]',
              value: 'text-[var(--team-accent)]', spark: 'var(--team-primary)', dot: 'bg-[var(--team-primary)]' },
   cool:    { wrap: 'border-sky-500/15 bg-sky-500/[0.03] hover:border-sky-500/30',
@@ -53,7 +53,7 @@ export const KPI = ({ label, value, sub, delta, sparkData, trendColor, loading, 
           </div>
           {rank != null && (
             <div className="mt-1 text-[10px] font-mono tabular-nums text-white/28">
-              #{rank} <span className="text-white/20">/ {rankOf}</span>
+              #{rank} <span className="text-white/40">/ {rankOf}</span>
             </div>
           )}
           {sparkData && (

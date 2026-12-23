@@ -179,7 +179,7 @@ export const SpecialTeams = ({ clubStats, ranks }) => {
         <Unit
           title="Discipline Watch"
           sub="highest PIM/g"
-          color="#EF4444"
+          color="rgb(var(--bad))"
           players={discipline}
           valueFor={(p) => p.pimPg}
           valueLabel="PIM/g"

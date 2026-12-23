@@ -85,7 +85,7 @@ export const Hometowns = ({ roster }) => {
                   <span className="text-[11px] text-white/75 truncate">{c.name}</span>
                   <div className="flex-1 h-1.5 bg-white/[0.04] rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-[var(--team-primary)]/70 rounded-full"
+                      className="h-full bg-team/70 rounded-full"
                       style={{ width: `${(c.count / maxCountry) * 100}%` }}
                     />
                   </div>
@@ -99,7 +99,7 @@ export const Hometowns = ({ roster }) => {
         {/* Top hometowns — cities with multiple players, then everyone else */}
         <div className="bg-ink p-3">
           <div className="text-[10px] font-mono text-white/40 uppercase tracking-wider mb-2">Top Hometown Cities</div>
-          <div className="space-y-1.5 max-h-[240px] overflow-y-auto pr-1">
+          <div className="space-y-1.5 max-h-[240px] overflow-y-auto pr-1" tabIndex={0}>
             {cities.slice(0, 14).map((c, i) => (
               <div key={`${c.city}-${c.country}`} className="grid grid-cols-[1fr_auto] items-center gap-2">
                 <span className="flex items-center gap-2 min-w-0 text-[11px] text-white/75 truncate">

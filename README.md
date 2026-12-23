@@ -41,6 +41,10 @@ Data credit: [MoneyPuck.com](https://moneypuck.com/data.htm). Check their terms 
 
 Tooltip wording lives in [src/data/statGlossary.js](src/data/statGlossary.js). Wrap any label in `<StatTip stat="key">` to explain it. Game Tape's "Why They Won/Lost" comes from [src/lib/verdict.js](src/lib/verdict.js) and uses our own live xG model, not MoneyPuck.
 
+## Colors
+
+flyers.fan wears the NHL Hometown Remix jersey (slate grey, burnt orange, cream); scumbag.hockey keeps neutral charcoal. Both palettes live in [src/index.css](src/index.css), the Flyers accent in [src/teamContext.jsx](src/teamContext.jsx), and the share cards in [api/og.js](api/og.js). For see-through team colors use `bg-team/10` or `text-team-accent/70`. `bg-[var(--team-primary)]/10` produces no CSS.
+
 ## Search engines and sharing
 
 - [middleware.js](middleware.js) gives crawlers and link previews each page's own title, description, canonical link, share image and main text. People get the normal app.

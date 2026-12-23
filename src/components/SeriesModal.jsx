@@ -158,7 +158,7 @@ export const SeriesModal = ({ letter, onClose }) => {
                           title={`G${g.number} · ${winnerAbbr} ${Math.max(g.home.score, g.away.score)}-${Math.min(g.home.score, g.away.score)}`}
                           className={cx(
                             'w-6 h-6 rounded-sm flex items-center justify-center text-[9px] font-bold font-mono',
-                            isTop ? 'bg-[var(--team-primary)]/20 text-[var(--team-accent)] border border-team/40' : 'bg-white/[0.08] text-white/75 border border-white/[0.1]',
+                            isTop ? 'bg-team/20 text-[var(--team-accent)] border border-team/40' : 'bg-white/[0.08] text-white/75 border border-white/[0.1]',
                           )}
                         >
                           {winnerAbbr}

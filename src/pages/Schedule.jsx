@@ -84,7 +84,7 @@ export const Schedule = ({ schedule, monthSchedule, onOpenGame, scoreboard, stan
             ].map((v) => (
               <button key={v.id} onClick={() => setView(v.id)}
                 className={cx('px-2.5 h-6 text-[11px] font-medium rounded-[4px] transition-colors',
-                  view === v.id ? 'bg-[var(--team-primary)]/15 text-[var(--team-accent)]' : 'text-white/50 hover:text-white'
+                  view === v.id ? 'bg-team/15 text-[var(--team-accent)]' : 'text-white/50 hover:text-white'
                 )}>{v.l}</button>
             ))}
           </div>
@@ -179,7 +179,7 @@ export const Schedule = ({ schedule, monthSchedule, onOpenGame, scoreboard, stan
                     <td className="px-4 h-11">
                       <span className={cx(
                         'inline-flex items-center justify-center w-[22px] h-[18px] text-[10px] font-mono font-semibold rounded-[3px]',
-                        g.w ? 'bg-[var(--team-primary)]/15 text-[var(--team-accent)] border border-team/30'
+                        g.w ? 'bg-team/15 text-[var(--team-accent)] border border-team/30'
                             : 'bg-white/[0.03] text-white/40 border border-white/10'
                       )}>{g.w ? 'W' : 'L'}</span>
                     </td>
@@ -280,7 +280,7 @@ export const Schedule = ({ schedule, monthSchedule, onOpenGame, scoreboard, stan
                 <div className="relative flex items-center gap-2">
                   <span className={cx(
                     'inline-flex items-center justify-center w-[22px] h-[18px] text-[10px] font-mono font-semibold rounded-[3px] shrink-0',
-                    g.w ? 'bg-[var(--team-primary)]/15 text-[var(--team-accent)] border border-team/30'
+                    g.w ? 'bg-team/15 text-[var(--team-accent)] border border-team/30'
                         : 'bg-white/[0.03] text-white/40 border border-white/10'
                   )}>{g.w ? 'W' : 'L'}</span>
                   <TeamLogo abbr={g.opp} size={18} />
@@ -401,7 +401,7 @@ const CalendarView = ({ monthSchedule, onOpenGame }) => {
           return (
             <div key={i} className={cx(
               'min-h-[88px] p-1.5',
-              isToday ? 'bg-[var(--team-primary)]/[0.08] ring-1 ring-team/30 ring-inset' : 'bg-ink',
+              isToday ? 'bg-team/[0.08] ring-1 ring-team/30 ring-inset' : 'bg-ink',
             )}>
               <div className="flex items-center justify-between mb-1">
                 <span className={cx('text-[10px] font-mono tabular-nums',
@@ -482,7 +482,7 @@ const TravelSummary = ({ games }) => {
     <Section title="Travel & Rest" action={<span className="text-[10px] font-mono text-white/40">{games.length} games</span>}>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-white/[0.04]">
         <Tile label="Miles Flown" value={totalMiles.toLocaleString()} sub="great-circle" color="#8AB4FF" />
-        <Tile label="Back-to-Backs" value={b2b.length} sub={`record ${b2bRecord}`} color="#EF4444" tone={b2b.filter((g) => g.w).length >= b2b.length / 2 ? 'good' : 'bad'} />
+        <Tile label="Back-to-Backs" value={b2b.length} sub={`record ${b2bRecord}`} color="rgb(var(--bad))" tone={b2b.filter((g) => g.w).length >= b2b.length / 2 ? 'good' : 'bad'} />
         <Tile label="2+ Days Rest" value={restedPlus.length} sub={`record ${restedRecord}`} color="#10B981" tone={restedPlus.filter((g) => g.w).length >= restedPlus.length / 2 ? 'good' : null} />
         <Tile label="Long Travel (1.5k+)" value={longTravel.length} sub="cross-country" color="#F59E0B" />
       </div>
@@ -490,13 +490,13 @@ const TravelSummary = ({ games }) => {
         {byFatigue.map(({ lvl, n, w, pct }) => (
           <Tile key={lvl} label={`${FATIGUE_LABEL[lvl]} (${lvl})`} value={n ? `${pct}%` : '—'}
             sub={n ? `${w}–${n - w} in ${n}gm` : 'no games'}
-            color={lvl <= 2 ? '#10B981' : lvl === 3 ? '#F59E0B' : '#EF4444'}
+            color={lvl <= 2 ? '#10B981' : lvl === 3 ? '#F59E0B' : 'rgb(var(--bad))'}
             tone={n ? (w / n >= 0.5 ? 'good' : 'bad') : null} />
         ))}
       </div>
       {threeInFourGames.length > 0 && (
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-white/[0.04] mt-px">
-          <Tile label="3-in-4 Nights" value={threeInFourGames.length} sub={`record ${threeInFourRecord}`} color="#EF4444"
+          <Tile label="3-in-4 Nights" value={threeInFourGames.length} sub={`record ${threeInFourRecord}`} color="rgb(var(--bad))"
             tone={threeInFourGames.filter((g) => g.w).length >= threeInFourGames.length / 2 ? 'good' : 'bad'} />
         </div>
       )}

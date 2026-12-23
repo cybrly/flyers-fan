@@ -145,7 +145,7 @@ export const LinemateAnalysis = ({ gameId, focusPlayerId = null }) => {
               )}
               <div className="relative h-1.5 bg-white/[0.04] rounded-full overflow-hidden">
                 <div
-                  className="absolute inset-y-0 left-0 bg-[var(--team-primary)]/70 rounded-full"
+                  className="absolute inset-y-0 left-0 bg-team/70 rounded-full"
                   style={{ width: `${widthPct}%` }}
                 />
               </div>

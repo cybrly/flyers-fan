@@ -57,7 +57,7 @@ const Cell = ({ cell, isFirst, name }) => {
 const Row = ({ player, contract, seasons }) => {
   const status = (contract?.next || contract)?.expiryStatus;
   return (
-  <div className="grid grid-cols-[44px_1fr_repeat(5,minmax(74px,1fr))_56px] items-center gap-2 px-3 h-12 border-b border-white/[0.04] last:border-b-0 hover:bg-white/[0.02]">
+  <div className="grid grid-cols-[44px_minmax(170px,1fr)_repeat(5,minmax(74px,1fr))_56px] items-center gap-2 px-3 h-12 border-b border-white/[0.04] last:border-b-0 hover:bg-white/[0.02]">
     <Headshot src={player.headshot} num={player.num} size={32} />
     <div className="min-w-0 flex items-center gap-2">
       <PlayerLink playerId={player.id} className="text-[13px] truncate hover:text-white text-white/85">
@@ -89,7 +89,7 @@ const Group = ({ title, players, totals, seasons, color }) => {
   if (players.length === 0) return null;
   return (
     <div>
-      <div className="grid grid-cols-[44px_1fr_repeat(5,minmax(74px,1fr))_56px] items-center gap-2 px-3 py-2 border-y border-white/[0.05] bg-white/[0.015]">
+      <div className="grid grid-cols-[44px_minmax(170px,1fr)_repeat(5,minmax(74px,1fr))_56px] items-center gap-2 px-3 py-2 border-y border-white/[0.05] bg-white/[0.015]">
         <span />
         <div className="flex items-center gap-2">
           <span className={cx('w-1.5 h-1.5 rounded-full', color)} />
@@ -145,8 +145,8 @@ export const ContractGrid = ({ roster }) => {
       action={<span className="text-[10px] font-mono text-white/40 uppercase tracking-wider">current + next 4 seasons</span>}
     >
       {/* Header scrolls sideways with the rows on phones */}
-      <div className="overflow-x-auto"><div className="min-w-[680px]">
-      <div className="grid grid-cols-[44px_1fr_repeat(5,minmax(74px,1fr))_56px] items-center gap-2 px-3 h-9 border-b border-white/[0.05] text-[10px] font-mono text-white/40 uppercase tracking-wider">
+      <div className="overflow-x-auto"><div className="min-w-[770px]">
+      <div className="grid grid-cols-[44px_minmax(170px,1fr)_repeat(5,minmax(74px,1fr))_56px] items-center gap-2 px-3 h-9 border-b border-white/[0.05] text-[10px] font-mono text-white/40 uppercase tracking-wider">
         <span></span>
         <span>Player</span>
         {seasons.map((y) => <span key={y} className="text-right">{seasonHeader(y)}</span>)}

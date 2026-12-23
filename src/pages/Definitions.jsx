@@ -291,12 +291,12 @@ const CategoryChip = ({ id, label, count, active, onClick }) => (
     className={cx(
       'px-2.5 h-7 inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider rounded-md border transition-colors',
       active
-        ? 'border-team/55 bg-[var(--team-primary)]/[0.10] text-[var(--team-accent)]'
+        ? 'border-team/55 bg-team/[0.10] text-[var(--team-accent)]'
         : 'border-white/[0.08] bg-white/[0.02] text-white/55 hover:text-white hover:border-white/20',
     )}
   >
     <span>{label}</span>
-    <span className={cx('text-[9px] tabular-nums', active ? 'text-[var(--team-accent)]/70' : 'text-white/30')}>
+    <span className={cx('text-[9px] tabular-nums', active ? 'text-team-accent' : 'text-white/30')}>
       {count}
     </span>
   </button>
@@ -311,7 +311,7 @@ const DefinitionRow = ({ item, highlight }) => {
           <Highlighted text={item.term} q={hl} />
         </span>
         {item.abbr && item.abbr !== '—' && (
-          <span className="text-[10px] font-mono text-[var(--team-accent)] uppercase tracking-wider px-1.5 py-0.5 rounded border border-team/30 bg-[var(--team-primary)]/[0.06]">
+          <span className="text-[10px] font-mono text-[var(--team-accent)] uppercase tracking-wider px-1.5 py-0.5 rounded border border-team/30 bg-team/[0.06]">
             <Highlighted text={item.abbr} q={hl} />
           </span>
         )}
@@ -350,7 +350,7 @@ const Highlighted = ({ text, q }) => {
     if (idx === -1) { out.push(text.slice(i)); break; }
     if (idx > i) out.push(text.slice(i, idx));
     out.push(
-      <span key={idx} className="bg-[var(--team-primary)]/20 text-[var(--team-accent)] rounded-sm">
+      <span key={idx} className="bg-team/20 text-[var(--team-accent)] rounded-sm">
         {text.slice(idx, idx + needle.length)}
       </span>
     );

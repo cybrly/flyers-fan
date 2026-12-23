@@ -6,7 +6,7 @@ import { createContext, useContext, useState, useMemo, useCallback } from 'react
 import { getHostScope } from './host.js';
 
 // flyers.fan wears the Hometown Remix jersey colors; surfaces are in index.css.
-const REMIX_COLORS = { primary: '#E5552B', accent: '#F5976F', name: 'Philadelphia Flyers' };
+const REMIX_COLORS = { primary: '#EC5F33', accent: '#F9A27C', name: 'Philadelphia Flyers' };
 
 const STORAGE_KEY = 'flyersfan.selected-team';
 

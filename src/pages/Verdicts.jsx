@@ -74,7 +74,7 @@ export const Verdicts = ({ schedule }) => {
       {tally && (
         <div className="flex gap-1.5" role="group" aria-label="Filter games">
           {[['all', 'All games'], ['wins', 'Wins'], ['losses', 'Losses']].map(([id, label]) => (
-            <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)} className={cx('h-8 px-3 rounded-md border text-[12px] transition-colors', filter === id ? 'border-[var(--team-primary)]/50 text-[var(--team-accent)]' : 'border-white/10 text-white/60 hover:text-white')}>{label}</button>
+            <button key={id} type="button" aria-pressed={filter === id} onClick={() => setFilter(id)} className={cx('h-8 px-3 rounded-md border text-[12px] transition-colors', filter === id ? 'border-team/50 text-[var(--team-accent)]' : 'border-white/10 text-white/60 hover:text-white')}>{label}</button>
           ))}
         </div>
       )}

@@ -76,7 +76,7 @@ const SeriesCell = ({ s, onOpen }) => {
       className={cx(
         'group block w-full text-left border rounded-md overflow-hidden transition-all',
         s.hasUs
-          ? 'border-[var(--team-primary)]/40 bg-[var(--team-primary)]/[0.04] hover:bg-[var(--team-primary)]/[0.08] hover:border-[var(--team-primary)]/60'
+          ? 'border-team/40 bg-[var(--team-primary)]/[0.04] hover:bg-[var(--team-primary)]/[0.08] hover:border-team/60'
           : 'border-white/[0.08] bg-ink-panel/[0.80] hover:bg-ink-raised hover:border-white/20',
       )}
     >
@@ -149,8 +149,8 @@ const ScfCell = ({ s, onOpen }) => {
               className={cx(
                 'w-full block text-left border rounded-md overflow-hidden transition-all',
                 champ?.abbr === TEAM_ABBR
-                  ? 'border-[var(--team-primary)]/60 bg-[var(--team-primary)]/[0.10] hover:bg-[var(--team-primary)]/[0.15]'
-                  : 'border-[var(--team-primary)]/30 bg-gradient-to-br from-ink-raised via-ink-raised to-ink-panel hover:border-[var(--team-primary)]/50',
+                  ? 'border-team/60 bg-[var(--team-primary)]/[0.10] hover:bg-[var(--team-primary)]/[0.15]'
+                  : 'border-team/30 bg-gradient-to-br from-ink-raised via-ink-raised to-ink-panel hover:border-team/50',
               )}
             >
               <div className="px-2.5 py-1 border-b border-white/[0.08] flex items-center justify-between">
@@ -187,7 +187,7 @@ const ScfCell = ({ s, onOpen }) => {
               </div>
             </button>
           ) : (
-            <div className="border border-dashed border-[var(--team-primary)]/20 bg-[var(--team-primary)]/[0.02] rounded-md py-8 text-center">
+            <div className="border border-dashed border-team/20 bg-[var(--team-primary)]/[0.02] rounded-md py-8 text-center">
               <Trophy size={20} className="text-[var(--team-primary)]/40 mx-auto mb-2" />
               <div className="text-[10px] font-mono text-white/30 uppercase tracking-wider">awaiting champions</div>
             </div>
@@ -239,7 +239,7 @@ export const Playoffs = ({ bracket, onOpenSeries }) => {
           </p>
         </div>
         <div className="flex items-center gap-3 text-[10px] font-mono text-white/40">
-          <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-sm bg-[var(--team-primary)]/40 border border-[var(--team-primary)]/60" /> {teamAbbr}</span>
+          <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-sm bg-[var(--team-primary)]/40 border border-team/60" /> {teamAbbr}</span>
           <span className="flex items-center gap-1.5"><span className="w-2 h-2 rounded-sm bg-white/10 border border-white/20" /> other</span>
         </div>
       </div>

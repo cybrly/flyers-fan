@@ -295,7 +295,7 @@ export const GameTape = ({ game, loading, pbp, pbpRaw, liveSnap, liveConnected, 
   if (!game) {
     return (
       <div className="p-4 md:p-6">
-        <div className="border border-[var(--team-primary)]/[0.18] bg-ink-panel/[0.60] rounded-md p-10 text-center relative overflow-hidden">
+        <div className="border border-team/[0.18] bg-ink-panel/[0.60] rounded-md p-10 text-center relative overflow-hidden">
           <div className="absolute -top-20 -right-20 w-60 h-60 rounded-full pointer-events-none"
             style={{ background: 'radial-gradient(circle, rgb(var(--paper)/0.03), transparent 60%)' }} />
           <div className="flex justify-center"><TeamLogo abbr={TEAM_ABBR} size={28} /></div>
@@ -453,7 +453,7 @@ export const GameTape = ({ game, loading, pbp, pbpRaw, liveSnap, liveConnected, 
       {/* Periods strip — kept under the Hero since it's a Game Tape
           specific surface (scoring by period across the full game) and
           doesn't live on the Dashboard Hero. */}
-      <div className="border border-[var(--team-primary)]/[0.18] bg-ink-panel/[0.60] rounded-md p-4 relative overflow-hidden">
+      <div className="border border-team/[0.18] bg-ink-panel/[0.60] rounded-md p-4 relative overflow-hidden">
         {periods.length > 0 && (
           <div className="relative grid grid-cols-4 gap-2">
             {periods.map((p) => {
@@ -469,7 +469,7 @@ export const GameTape = ({ game, loading, pbp, pbpRaw, liveSnap, liveConnected, 
                 </div>
               );
             })}
-            <div className="flex items-center justify-between bg-[var(--team-primary)]/[0.08] border border-[var(--team-primary)]/20 rounded-sm px-3 h-9">
+            <div className="flex items-center justify-between bg-[var(--team-primary)]/[0.08] border border-team/20 rounded-sm px-3 h-9">
               <span className="text-[10px] font-mono text-[var(--team-accent)]/70 uppercase">{liveNow ? 'Now' : 'Final'}</span>
               <span className="font-mono tabular-nums text-[13px] text-[var(--team-accent)] font-medium">
                 {liveScore.us}–{liveScore.them}
@@ -736,7 +736,7 @@ export const GameTape = ({ game, loading, pbp, pbpRaw, liveSnap, liveConnected, 
                         target="_blank"
                         rel="noopener noreferrer"
                         title="Watch highlight on NHL.com"
-                        className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-[var(--team-primary)]/30 bg-[var(--team-primary)]/10 text-[var(--team-accent)] hover:bg-[var(--team-primary)]/20 hover:border-[var(--team-primary)]/50 transition-colors text-[10px] font-mono leading-none whitespace-nowrap"
+                        className="inline-flex items-center gap-1 px-2 py-1 rounded-md border border-team/30 bg-[var(--team-primary)]/10 text-[var(--team-accent)] hover:bg-[var(--team-primary)]/20 hover:border-team/50 transition-colors text-[10px] font-mono leading-none whitespace-nowrap"
                         aria-label="Watch highlight"
                       >
                         <svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor" className="shrink-0"><path d="M8 5v14l11-7z" /></svg>
@@ -777,7 +777,7 @@ const GameInfoPanel = ({ game }) => {
                 <div className="text-[10px] font-mono text-[var(--team-accent)]/70">Referees</div>
                 {o.referees.map((n, i) => (
                   <div key={i} className="text-[12px] text-white/85 flex items-center gap-2">
-                    <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[var(--team-primary)]/15 border border-[var(--team-primary)]/30 text-[9px] font-mono text-[var(--team-accent)]">R</span>
+                    <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-[var(--team-primary)]/15 border border-team/30 text-[9px] font-mono text-[var(--team-accent)]">R</span>
                     <span>{n}</span>
                   </div>
                 ))}

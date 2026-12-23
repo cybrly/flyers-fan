@@ -229,7 +229,7 @@ export const Definitions = () => {
             <span className="hidden sm:inline"> {ALL_ITEMS.length} entries · search any column.</span>
           </p>
         </div>
-        <div className="flex items-center gap-2 px-2.5 h-8 border border-white/[0.08] focus-within:border-[var(--team-accent)]/50 bg-white/[0.02] rounded-md">
+        <div className="flex items-center gap-2 px-2.5 h-8 border border-white/[0.08] focus-within:border-team-accent/50 bg-white/[0.02] rounded-md">
           <Search size={12} className="text-white/40" />
           <input
             type="text"
@@ -291,7 +291,7 @@ const CategoryChip = ({ id, label, count, active, onClick }) => (
     className={cx(
       'px-2.5 h-7 inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-wider rounded-md border transition-colors',
       active
-        ? 'border-[var(--team-primary)]/55 bg-[var(--team-primary)]/[0.10] text-[var(--team-accent)]'
+        ? 'border-team/55 bg-[var(--team-primary)]/[0.10] text-[var(--team-accent)]'
         : 'border-white/[0.08] bg-white/[0.02] text-white/55 hover:text-white hover:border-white/20',
     )}
   >
@@ -311,7 +311,7 @@ const DefinitionRow = ({ item, highlight }) => {
           <Highlighted text={item.term} q={hl} />
         </span>
         {item.abbr && item.abbr !== '—' && (
-          <span className="text-[10px] font-mono text-[var(--team-accent)] uppercase tracking-wider px-1.5 py-0.5 rounded border border-[var(--team-primary)]/30 bg-[var(--team-primary)]/[0.06]">
+          <span className="text-[10px] font-mono text-[var(--team-accent)] uppercase tracking-wider px-1.5 py-0.5 rounded border border-team/30 bg-[var(--team-primary)]/[0.06]">
             <Highlighted text={item.abbr} q={hl} />
           </span>
         )}

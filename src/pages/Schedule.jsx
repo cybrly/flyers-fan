@@ -179,7 +179,7 @@ export const Schedule = ({ schedule, monthSchedule, onOpenGame, scoreboard, stan
                     <td className="px-4 h-11">
                       <span className={cx(
                         'inline-flex items-center justify-center w-[22px] h-[18px] text-[10px] font-mono font-semibold rounded-[3px]',
-                        g.w ? 'bg-[var(--team-primary)]/15 text-[var(--team-accent)] border border-[var(--team-primary)]/30'
+                        g.w ? 'bg-[var(--team-primary)]/15 text-[var(--team-accent)] border border-team/30'
                             : 'bg-white/[0.03] text-white/40 border border-white/10'
                       )}>{g.w ? 'W' : 'L'}</span>
                     </td>
@@ -280,7 +280,7 @@ export const Schedule = ({ schedule, monthSchedule, onOpenGame, scoreboard, stan
                 <div className="relative flex items-center gap-2">
                   <span className={cx(
                     'inline-flex items-center justify-center w-[22px] h-[18px] text-[10px] font-mono font-semibold rounded-[3px] shrink-0',
-                    g.w ? 'bg-[var(--team-primary)]/15 text-[var(--team-accent)] border border-[var(--team-primary)]/30'
+                    g.w ? 'bg-[var(--team-primary)]/15 text-[var(--team-accent)] border border-team/30'
                         : 'bg-white/[0.03] text-white/40 border border-white/10'
                   )}>{g.w ? 'W' : 'L'}</span>
                   <TeamLogo abbr={g.opp} size={18} />
@@ -401,7 +401,7 @@ const CalendarView = ({ monthSchedule, onOpenGame }) => {
           return (
             <div key={i} className={cx(
               'min-h-[88px] p-1.5',
-              isToday ? 'bg-[var(--team-primary)]/[0.08] ring-1 ring-[var(--team-primary)]/30 ring-inset' : 'bg-ink',
+              isToday ? 'bg-[var(--team-primary)]/[0.08] ring-1 ring-team/30 ring-inset' : 'bg-ink',
             )}>
               <div className="flex items-center justify-between mb-1">
                 <span className={cx('text-[10px] font-mono tabular-nums',
@@ -511,7 +511,7 @@ const TravelSummary = ({ games }) => {
 // double-print the same logo.
 //
 // Per-network classes give us text + bg in one shot so we don't need a
-// `border-current/30` (which Tailwind doesn't support — opacity modifiers
+// `border-[color-mix(in_srgb,currentColor_30%,transparent)]` (which Tailwind doesn't support — opacity modifiers
 // only work on named colors, not currentColor — and was rendering as a
 // fully-saturated border that visually overflowed adjacent pills).
 const NETWORK_PILL = {

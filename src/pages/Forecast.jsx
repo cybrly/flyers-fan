@@ -276,7 +276,7 @@ export const Forecast = ({ standings }) => {
                 type="button"
                 onClick={reroll}
                 disabled={running}
-                className="mt-3 w-full h-8 rounded-md bg-[var(--team-primary)]/15 border border-[var(--team-primary)]/30 text-[var(--team-accent)] text-[12px] font-medium hover:bg-[var(--team-primary)]/25 disabled:opacity-50 transition-colors"
+                className="mt-3 w-full h-8 rounded-md bg-[var(--team-primary)]/15 border border-team/30 text-[var(--team-accent)] text-[12px] font-medium hover:bg-[var(--team-primary)]/25 disabled:opacity-50 transition-colors"
               >
                 Re-run with {lockedGames.size} locked {lockedGames.size === 1 ? 'game' : 'games'}
               </button>

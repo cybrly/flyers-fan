@@ -59,7 +59,7 @@ export const Standings = ({ standings, offseason }) => {
 
       {us && view === 'metro' && (
         <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
-          <div className="md:col-span-1 border border-[var(--team-primary)]/30 bg-[var(--team-primary)]/[0.05] rounded-md p-4 relative overflow-hidden">
+          <div className="md:col-span-1 border border-team/30 bg-[var(--team-primary)]/[0.05] rounded-md p-4 relative overflow-hidden">
             <div className="absolute -top-12 -right-12 w-32 h-32 rounded-full pointer-events-none"
               style={{ background: 'radial-gradient(circle, rgb(var(--paper)/0.04), transparent 70%)' }} />
             <TeamLogoBg abbr={TEAM_ABBR} size={180} opacity={0.07} position="bottom-right" />

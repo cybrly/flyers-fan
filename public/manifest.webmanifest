@@ -4,8 +4,8 @@
   "description": "Live Philadelphia Flyers stats, schedule, standings, and game tape.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#151E25",
-  "theme_color": "#151E25",
+  "background_color": "#2C373F",
+  "theme_color": "#2C373F",
   "orientation": "any",
   "icons": [
     {

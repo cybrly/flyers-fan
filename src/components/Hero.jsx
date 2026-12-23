@@ -183,7 +183,8 @@ const CenterShield = () => {
 // `logoSm` and `logoLg` accept pre-rendered logo elements at distinct sizes
 // so the same component can show a tight 44 px logo on mobile and an 88 px
 // one on desktop without juggling responsive Tailwind classes inside an SVG
-// img tag (whose width/height are baked at render time).
+// img tag (whose width/height are baked at render time). Desktop sizes use cqw
+// (hero card width) so the two sides and the centerpiece shrink together.
 const TeamSide = ({ logoSm, logoLg, abbr, side, sub, tone }) => {
   const isLeft = side === 'left';
   return (
@@ -191,13 +192,13 @@ const TeamSide = ({ logoSm, logoLg, abbr, side, sub, tone }) => {
       {isLeft && (
         <>
           <span className="block sm:hidden">{logoSm}</span>
-          <span className="hidden sm:block">{logoLg}</span>
+          <span className="hidden sm:block [&>*]:!w-[clamp(44px,8.8cqw,88px)] [&>*]:!h-[clamp(44px,8.8cqw,88px)]">{logoLg}</span>
         </>
       )}
       <div className={cx('min-w-0', isLeft ? '' : 'text-right')}>
         <div
           className={cx(
-            'text-[34px] sm:text-[76px] font-semibold tabular-nums tracking-tight leading-none',
+            'text-[34px] sm:text-[clamp(38px,7.6cqw,76px)] font-semibold tabular-nums tracking-tight leading-none',
             tone === 'muted' ? 'text-white/85' : 'text-white',
           )}
           style={{ textShadow: '0 2px 4px rgba(0,0,0,0.6)' }}
@@ -211,7 +212,7 @@ const TeamSide = ({ logoSm, logoLg, abbr, side, sub, tone }) => {
       {!isLeft && (
         <>
           <span className="block sm:hidden">{logoSm}</span>
-          <span className="hidden sm:block">{logoLg}</span>
+          <span className="hidden sm:block [&>*]:!w-[clamp(44px,8.8cqw,88px)] [&>*]:!h-[clamp(44px,8.8cqw,88px)]">{logoLg}</span>
         </>
       )}
     </div>
@@ -326,7 +327,7 @@ const HeroLive = ({ liveGame, liveDetail, liveSnap, oppFull, recentGames, oppRow
           {liveGame.home ? 'Home' : 'Away'}{liveGame.venue ? ` · ${liveGame.venue}` : ''}
         </span>
       </div>
-      <div className="relative grid grid-cols-2 sm:grid-cols-[1fr_auto_1fr] items-center gap-y-4 gap-x-3 sm:gap-x-8 mt-5">
+      <div className="relative grid grid-cols-2 sm:grid-cols-[1fr_auto_1fr] items-center gap-y-4 gap-x-3 sm:gap-x-[clamp(12px,3.2cqw,32px)] mt-5">
         {goalBurst && <GoalCelebration />}
         <TeamSide
           logoSm={<TeamLogo abbr={TEAM_ABBR} size={44} />}
@@ -353,14 +354,14 @@ const HeroLive = ({ liveGame, liveDetail, liveSnap, oppFull, recentGames, oppRow
         <div className="col-span-2 sm:col-span-1 sm:row-start-1 sm:col-start-2 flex items-baseline justify-center gap-3 sm:gap-4">
           <span
             className={cx(
-              'text-[44px] sm:text-[76px] font-semibold tabular-nums tracking-tight text-[var(--team-accent)] leading-none',
+              'text-[44px] sm:text-[clamp(38px,7.6cqw,76px)] font-semibold tabular-nums tracking-tight text-[var(--team-accent)] leading-none',
               goalBurst && 'score-flash',
             )}
             style={{ textShadow: '0 0 24px color-mix(in srgb, var(--team-primary) 40%, transparent), 0 2px 4px rgba(0,0,0,0.6)' }}
           >{usScore}</span>
-          <span className="text-[28px] sm:text-[44px] text-white/20 leading-none">–</span>
+          <span className="text-[28px] sm:text-[clamp(22px,4.4cqw,44px)] text-white/20 leading-none">–</span>
           <span
-            className="text-[44px] sm:text-[76px] font-semibold tabular-nums tracking-tight text-white/85 leading-none"
+            className="text-[44px] sm:text-[clamp(38px,7.6cqw,76px)] font-semibold tabular-nums tracking-tight text-white/85 leading-none"
             style={{ textShadow: '0 2px 4px rgba(0,0,0,0.6)' }}
           >{themScore}</span>
         </div>
@@ -441,7 +442,7 @@ const HeroNext = ({ nextGame, oppFull, recentGames, oppRow }) => {
         </span>
         {nextGame.gameType === 3 && <Chip tone="amber">PLAYOFFS</Chip>}
       </div>
-      <div className="grid grid-cols-2 sm:grid-cols-[1fr_auto_1fr] items-center gap-y-4 gap-x-3 sm:gap-x-8 mt-5">
+      <div className="grid grid-cols-2 sm:grid-cols-[1fr_auto_1fr] items-center gap-y-4 gap-x-3 sm:gap-x-[clamp(12px,3.2cqw,32px)] mt-5">
         <TeamSide
           logoSm={<TeamLogo abbr={TEAM_ABBR} size={44} />}
           logoLg={<TeamLogo abbr={TEAM_ABBR} size={88} />}
@@ -474,19 +475,19 @@ const HeroNext = ({ nextGame, oppFull, recentGames, oppRow }) => {
                 style={{ textShadow: '0 0 22px color-mix(in srgb, var(--team-primary) 40%, transparent), 0 2px 4px rgba(0,0,0,0.6)' }}>
                 {cd.d > 0 && (
                   <>
-                    <span className="text-[36px] sm:text-[76px]">{cd.d}</span>
-                    <span className="text-[14px] sm:text-[28px] text-white/40 font-mono mr-1.5 sm:mr-2">d</span>
+                    <span className="text-[36px] sm:text-[clamp(38px,7.6cqw,76px)]">{cd.d}</span>
+                    <span className="text-[14px] sm:text-[clamp(14px,2.8cqw,28px)] text-white/40 font-mono mr-1.5 sm:mr-2">d</span>
                   </>
                 )}
-                <span className="text-[36px] sm:text-[76px]">{String(cd.h).padStart(2, '0')}</span>
-                <span className="text-[18px] sm:text-[40px] text-white/35 mx-0.5">:</span>
-                <span className="text-[36px] sm:text-[76px]">{String(cd.m).padStart(2, '0')}</span>
-                <span className="text-[18px] sm:text-[40px] text-white/35 mx-0.5">:</span>
-                <span className="text-[36px] sm:text-[76px]">{String(cd.s).padStart(2, '0')}</span>
+                <span className="text-[36px] sm:text-[clamp(38px,7.6cqw,76px)]">{String(cd.h).padStart(2, '0')}</span>
+                <span className="text-[18px] sm:text-[clamp(20px,4cqw,40px)] text-white/35 mx-0.5">:</span>
+                <span className="text-[36px] sm:text-[clamp(38px,7.6cqw,76px)]">{String(cd.m).padStart(2, '0')}</span>
+                <span className="text-[18px] sm:text-[clamp(20px,4cqw,40px)] text-white/35 mx-0.5">:</span>
+                <span className="text-[36px] sm:text-[clamp(38px,7.6cqw,76px)]">{String(cd.s).padStart(2, '0')}</span>
               </div>
             </>
           ) : (
-            <div className="text-[44px] sm:text-[76px] font-semibold tabular-nums tracking-tight text-white/40 leading-none">VS</div>
+            <div className="text-[44px] sm:text-[clamp(38px,7.6cqw,76px)] font-semibold tabular-nums tracking-tight text-white/40 leading-none">VS</div>
           )}
         </div>
       </div>
@@ -500,7 +501,7 @@ const HeroLatest = ({ lastResult, oppFull, recentGames, oppRow }) => (
       <Chip tone={lastResult.w ? 'orange' : 'muted'}>{lastResult.w ? '● WIN' : '● LOSS'}</Chip>
       <span className="text-[11px] font-mono text-white/55 uppercase tracking-wider">{fmtDateFull(lastResult.date)} · Final</span>
     </div>
-    <div className="grid grid-cols-2 sm:grid-cols-[1fr_auto_1fr] items-center gap-y-4 gap-x-3 sm:gap-x-8 mt-5">
+    <div className="grid grid-cols-2 sm:grid-cols-[1fr_auto_1fr] items-center gap-y-4 gap-x-3 sm:gap-x-[clamp(12px,3.2cqw,32px)] mt-5">
       <TeamSide
         logoSm={<TeamLogo abbr={TEAM_ABBR} size={44} />}
         logoLg={<TeamLogo abbr={TEAM_ABBR} size={88} />}
@@ -522,16 +523,16 @@ const HeroLatest = ({ lastResult, oppFull, recentGames, oppRow }) => (
       />
       <div className="col-span-2 sm:col-span-1 sm:row-start-1 sm:col-start-2 flex items-baseline justify-center gap-3 sm:gap-4">
         <span
-          className={cx('text-[44px] sm:text-[76px] font-semibold tabular-nums tracking-tight leading-none',
+          className={cx('text-[44px] sm:text-[clamp(38px,7.6cqw,76px)] font-semibold tabular-nums tracking-tight leading-none',
             lastResult.w ? 'text-emerald-400' : 'text-white/55'
           )}
           style={{ textShadow: lastResult.w
             ? '0 0 22px rgba(16,185,129,0.35), 0 2px 4px rgba(0,0,0,0.6)'
             : '0 2px 4px rgba(0,0,0,0.6)' }}
         >{lastResult.us}</span>
-        <span className="text-[28px] sm:text-[44px] text-white/20 leading-none">–</span>
+        <span className="text-[28px] sm:text-[clamp(22px,4.4cqw,44px)] text-white/20 leading-none">–</span>
         <span
-          className={cx('text-[44px] sm:text-[76px] font-semibold tabular-nums tracking-tight leading-none',
+          className={cx('text-[44px] sm:text-[clamp(38px,7.6cqw,76px)] font-semibold tabular-nums tracking-tight leading-none',
             !lastResult.w ? 'text-red-400' : 'text-white/55'
           )}
           style={{ textShadow: !lastResult.w
@@ -570,7 +571,7 @@ export const Hero = ({ liveGame, liveDetail, liveSnap, nextGame, lastResult, us,
   const streak = computeStreak(recentGames);
 
   return (
-    <div className="relative overflow-hidden rounded-xl bg-ink px-5 sm:px-8 py-7 sm:py-10" style={{ border: '1px solid color-mix(in srgb, var(--team-primary) 30%, transparent)', boxShadow: '0 0 40px -12px color-mix(in srgb, var(--team-primary) 15%, transparent), 0 0 0 1px rgb(var(--paper)/0.03) inset, 0 24px 48px -24px rgba(0,0,0,0.9)' }}>
+    <div className="[container-type:inline-size] relative overflow-hidden rounded-xl bg-ink px-5 sm:px-8 py-7 sm:py-10" style={{ border: '1px solid color-mix(in srgb, var(--team-primary) 30%, transparent)', boxShadow: '0 0 40px -12px color-mix(in srgb, var(--team-primary) 15%, transparent), 0 0 0 1px rgb(var(--paper)/0.03) inset, 0 24px 48px -24px rgba(0,0,0,0.9)' }}>
         {/* ── Layered background for depth ────────────────────────────────── */}
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink-raised via-ink-panel to-ink-deep" />
         {/* Orange ambient glow at the top edge — gives the hero a warm "lit from above" feel */}

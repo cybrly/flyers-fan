@@ -54,7 +54,7 @@ const SocialLinks = ({ playerId, fullName }) => {
       className={cx(
         'inline-flex items-center gap-1.5 h-7 px-2.5 rounded-md border text-[11px] font-mono transition-colors',
         direct
-          ? 'border-[var(--team-primary)]/30 bg-[var(--team-primary)]/[0.06] text-[var(--team-accent)] hover:bg-[var(--team-primary)]/[0.12]'
+          ? 'border-team/30 bg-[var(--team-primary)]/[0.06] text-[var(--team-accent)] hover:bg-[var(--team-primary)]/[0.12]'
           : 'border-white/[0.08] bg-white/[0.02] text-white/55 hover:text-white hover:border-white/20'
       )}
     >
@@ -75,7 +75,7 @@ const SocialLinks = ({ playerId, fullName }) => {
 const HEIGHT = (inches) => inches ? `${Math.floor(inches / 12)}'${inches % 12}"` : '—';
 
 const StatCell = ({ label, value, sub, accent = false }) => (
-  <div className="flex flex-col gap-0.5 px-3 py-2.5 border border-[var(--team-primary)]/[0.18] rounded-md bg-white/[0.02]">
+  <div className="flex flex-col gap-0.5 px-3 py-2.5 border border-team/[0.18] rounded-md bg-white/[0.02]">
     <span className="text-[10px] font-mono text-white/40 uppercase tracking-wider">{label}</span>
     <span className={cx('text-[18px] font-semibold tabular-nums', accent && 'text-[var(--team-accent)]')}>
       {value ?? '—'}
@@ -134,7 +134,7 @@ export const PlayerProfile = ({ playerId }) => {
   if (error && !data) {
     return (
       <div className="p-4 md:p-6">
-        <div className="border border-[var(--team-primary)]/[0.18] bg-ink-panel/[0.60] rounded-md p-10 text-center">
+        <div className="border border-team/[0.18] bg-ink-panel/[0.60] rounded-md p-10 text-center">
           <AlertCircle size={20} className="text-red-400 mx-auto mb-2" />
           <div className="text-[13px] text-white/70">Couldn't load player.</div>
           <div className="text-[11px] font-mono text-white/40 mt-1">{error}</div>
@@ -180,7 +180,7 @@ export const PlayerProfile = ({ playerId }) => {
       </div>
 
       {/* Hero — headshot, name, bio, draft */}
-      <div className="border border-[var(--team-primary)]/[0.20] bg-gradient-to-br from-ink-raised via-ink-raised to-ink rounded-md p-5 sm:p-6 relative overflow-hidden">
+      <div className="border border-team/[0.20] bg-gradient-to-br from-ink-raised via-ink-raised to-ink rounded-md p-5 sm:p-6 relative overflow-hidden">
         <div className="absolute -top-16 -right-16 w-72 h-72 rounded-full pointer-events-none opacity-50"
           style={{ background: 'radial-gradient(circle, rgb(var(--paper)/0.03), transparent 65%)' }} />
         <TeamLogoBg abbr={data.currentTeamAbbrev} size={260} opacity={0.06} position="top-right" />

@@ -132,7 +132,7 @@ const SkaterTable = ({ skaters }) => {
       action={
         <div className="flex items-center gap-1">
           {Object.entries(SORTS).map(([k, v]) => (
-            <button key={k} onClick={() => setSort(k)} className={cx('px-2 h-6 text-[10px] font-mono rounded border', sort === k ? 'border-[var(--team-primary)]/50 text-[var(--team-accent)]' : 'border-white/10 text-white/45 hover:text-white/70')}>{v.label}</button>
+            <button key={k} onClick={() => setSort(k)} className={cx('px-2 h-6 text-[10px] font-mono rounded border', sort === k ? 'border-team/50 text-[var(--team-accent)]' : 'border-white/10 text-white/45 hover:text-white/70')}>{v.label}</button>
           ))}
           <button onClick={() => setMinGp(minGp ? 0 : 10)} className="px-2 h-6 text-[10px] font-mono rounded border border-white/10 text-white/45 hover:text-white/70">{minGp ? '10+ GP' : 'All'}</button>
         </div>

@@ -193,7 +193,7 @@ const LeaderRow = ({ entry, rank, formatVal, valueLabel, accent }) => {
     <div
       className={cx(
         'grid grid-cols-[28px_28px_1fr_auto] items-center gap-2 px-3 h-10',
-        isPhi ? 'bg-[var(--team-primary)]/[0.08] border-l-2 border-[var(--team-primary)]/70' : 'hover:bg-white/[0.02] border-l-2 border-transparent',
+        isPhi ? 'bg-[var(--team-primary)]/[0.08] border-l-2 border-team/70' : 'hover:bg-white/[0.02] border-l-2 border-transparent',
       )}
     >
       <span className={cx('text-[11px] font-mono tabular-nums',

@@ -16,7 +16,7 @@ const ITEMS = [
 export const MobileBottomNav = ({ page, setPage, onOpenMore, liveGame }) => (
   <nav
     aria-label="Primary"
-    className="sm:hidden fixed bottom-0 inset-x-0 z-30 h-14 border-t border-[var(--team-primary)]/[0.22] bg-ink-deep/[0.96] backdrop-blur-md flex items-stretch"
+    className="sm:hidden fixed bottom-0 inset-x-0 z-30 h-14 border-t border-team/[0.22] bg-ink-deep/[0.96] backdrop-blur-md flex items-stretch"
     style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
   >
     {ITEMS.map((it) => {

@@ -74,7 +74,7 @@ const PlayerSearch = ({ onPick, label }) => {
       <label className="block text-[10px] font-mono text-white/40 uppercase tracking-wider mb-1">
         {label}
       </label>
-      <div className="flex items-center gap-2 px-2.5 h-9 border border-white/[0.08] hover:border-white/15 focus-within:border-[var(--team-accent)]/50 bg-white/[0.02] rounded-md transition-colors">
+      <div className="flex items-center gap-2 px-2.5 h-9 border border-white/[0.08] hover:border-white/15 focus-within:border-team-accent/50 bg-white/[0.02] rounded-md transition-colors">
         <Search size={12} className="text-white/40 shrink-0" />
         <input
           type="text"

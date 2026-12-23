@@ -30,7 +30,7 @@ const KIND_BADGE = {
 };
 
 const KIND_TONE = {
-  orange: 'border-[var(--team-primary)]/40 bg-[var(--team-primary)]/[0.10] text-[var(--team-accent)]',
+  orange: 'border-team/40 bg-[var(--team-primary)]/[0.10] text-[var(--team-accent)]',
   sky:    'border-sky-500/30 bg-sky-500/[0.06] text-sky-300',
   muted:  'border-white/[0.06] bg-white/[0.02] text-white/45',
 };

@@ -60,7 +60,7 @@ export const Draft = ({ rankings, loading }) => {
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <div className="flex items-center gap-2 px-2.5 h-7 border border-white/[0.08] focus-within:border-[var(--team-accent)]/50 bg-white/[0.02] rounded-md">
+          <div className="flex items-center gap-2 px-2.5 h-7 border border-white/[0.08] focus-within:border-team-accent/50 bg-white/[0.02] rounded-md">
             <Search size={11} className="text-white/40" />
             <input
               type="text"

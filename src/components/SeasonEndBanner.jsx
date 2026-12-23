@@ -35,7 +35,7 @@ export const SeasonEndBanner = ({ offseason }) => {
 
   return (
     <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm" style={{ animation: 'fadeIn 0.3s ease-out' }}>
-      <div className="relative w-full max-w-lg rounded-xl border border-[var(--team-primary)]/30 bg-gradient-to-b from-ink-raised to-ink shadow-[0_0_60px_-12px_rgb(var(--glow)/0.2)] overflow-hidden">
+      <div className="relative w-full max-w-lg rounded-xl border border-team/30 bg-gradient-to-b from-ink-raised to-ink shadow-[0_0_60px_-12px_rgb(var(--glow)/0.2)] overflow-hidden">
         {/* Orange glow at top */}
         <div className="absolute inset-x-0 top-0 h-32 pointer-events-none" style={{ background: 'radial-gradient(ellipse 70% 100% at 50% 0%, rgb(var(--glow)/0.12), transparent)' }} />
         <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[var(--team-primary)]/50 to-transparent" />

@@ -394,7 +394,7 @@ export const Trends = ({ schedule, standings, roster, clubStats }) => {
           <select
             value={playerId}
             onChange={(e) => setPlayerId(e.target.value)}
-            className="h-7 px-2 bg-white/[0.03] border border-white/[0.08] hover:border-white/20 text-[11px] font-mono text-white/85 rounded-md outline-none focus:border-[var(--team-accent)]/50"
+            className="h-7 px-2 bg-white/[0.03] border border-white/[0.08] hover:border-white/20 text-[11px] font-mono text-white/85 rounded-md outline-none focus:border-team-accent/50"
           >
             <option value="">— none —</option>
             {skaters.length > 0 && (
@@ -456,7 +456,7 @@ export const Trends = ({ schedule, standings, roster, clubStats }) => {
             <select
               value={histOverlay || ''}
               onChange={(e) => setHistOverlay(e.target.value || null)}
-              className="h-7 px-2 bg-white/[0.03] border border-white/[0.08] hover:border-white/20 text-[11px] font-mono text-white/85 rounded-md outline-none focus:border-[var(--team-accent)]/50"
+              className="h-7 px-2 bg-white/[0.03] border border-white/[0.08] hover:border-white/20 text-[11px] font-mono text-white/85 rounded-md outline-none focus:border-team-accent/50"
             >
               <option value="">— none —</option>
               {notableSeasons.map((s) => (

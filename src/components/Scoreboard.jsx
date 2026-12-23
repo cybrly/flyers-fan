@@ -26,7 +26,7 @@ export const Scoreboard = ({ data }) => {
   const tickerLabel = anyLive ? 'League · Live' : isStaleAsOf(newest) ? 'League · Recent' : 'League · Tonight';
 
   return (
-    <div className="border border-[var(--team-primary)]/[0.18] bg-ink-panel/[0.40] rounded-md overflow-hidden">
+    <div className="border border-team/[0.18] bg-ink-panel/[0.40] rounded-md overflow-hidden">
       <div className="flex items-stretch">
         <div className="shrink-0 px-3 flex items-center gap-2 border-r border-white/[0.05] bg-white/[0.02]">
           <span className="text-[9px] font-mono uppercase tracking-[0.18em] text-white/45">

@@ -66,7 +66,7 @@ export const HistoricalStandings = ({ currentUs }) => {
             </div>
           </div>
           {/* This year */}
-          <div className="border border-[var(--team-primary)]/[0.18] rounded-lg p-3 bg-[var(--team-primary)]/[0.03]">
+          <div className="border border-team/[0.18] rounded-lg p-3 bg-[var(--team-primary)]/[0.03]">
             <Label>This Season</Label>
             <div className="text-[18px] font-semibold tabular-nums mt-1 text-[var(--team-accent)]">
               {currentUs.w}–{currentUs.l}–{currentUs.ot || 0}

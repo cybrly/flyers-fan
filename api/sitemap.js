@@ -1,5 +1,6 @@
 // /sitemap.xml: every page, plus this season's Flyers games and roster.
 import { finishedGames, nhl } from './_lib/verdict.js';
+import { currentSeason } from './_lib/moneypuck.js';
 import { PAGE_IDS, SITES, siteFor } from '../src/lib/pageMeta.js';
 
 export const config = { runtime: 'edge' };
@@ -9,7 +10,9 @@ export default async function handler(req) {
   const urls = ['/', ...PAGE_IDS.map((p) => `/${p}`)].map((p) => ({ loc: site.url + p }));
   let complete = true;
   if (site === SITES.team) {
-    const [games, roster] = await Promise.all([finishedGames('PHI').catch(() => null), nhl('roster/PHI/current').catch(() => null)]);
+    // Not /current: it redirects, and Vercel's edge runtime breaks that redirect.
+    const y = currentSeason();
+    const [games, roster] = await Promise.all([finishedGames('PHI').catch(() => null), nhl(`roster/PHI/${y}${y + 1}`).catch(() => null)]);
     complete = !!(games && roster);
     for (const g of games || []) urls.push({ loc: `${site.url}/game/${g.id}`, lastmod: g.gameDate });
     for (const p of ['forwards', 'defensemen', 'goalies'].flatMap((k) => roster?.[k] || [])) urls.push({ loc: `${site.url}/player/${p.id}` });

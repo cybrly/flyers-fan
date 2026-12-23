@@ -203,7 +203,7 @@ const ShiftRow = ({ player, totalSec, isUs }) => {
       </div>
       <div className="relative">
         <svg width="100%" height={trackHeight} viewBox={`0 0 ${totalSec} ${trackHeight}`} preserveAspectRatio="none" className="block">
-          <rect x={0} y={trackHeight / 2 - 1} width={totalSec} height={2} fill="rgba(255,255,255,0.04)" />
+          <rect x={0} y={trackHeight / 2 - 1} width={totalSec} height={2} fill="rgb(var(--paper)/0.04)" />
           {player.shifts.map((s, i) => (
             <rect
               key={i}
@@ -211,7 +211,7 @@ const ShiftRow = ({ player, totalSec, isUs }) => {
               y={2}
               width={Math.max(2, s.dur)}
               height={trackHeight - 4}
-              fill={isUs ? 'var(--team-primary)' : 'rgba(255,255,255,0.55)'}
+              fill={isUs ? 'var(--team-primary)' : 'rgb(var(--paper)/0.55)'}
               opacity={hover && hover !== i ? 0.4 : 0.92}
               onMouseEnter={() => setHover(i)}
               onMouseLeave={() => setHover(null)}

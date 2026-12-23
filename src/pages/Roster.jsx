@@ -152,9 +152,9 @@ const PtsBar = ({ goals, assists, max }) => {
   const gw = total > 0 ? (goals / total) * tw : 0;
   return (
     <svg width={w} height={6} viewBox={`0 0 ${w} 6`} className="block">
-      <rect x={0} y={2} width={w} height={2} fill="rgba(255,255,255,0.04)" />
+      <rect x={0} y={2} width={w} height={2} fill="rgb(var(--paper)/0.04)" />
       <rect x={0} y={1} width={gw} height={4} fill="var(--team-primary)" />
-      <rect x={gw} y={1} width={tw - gw} height={4} fill="rgba(255,255,255,0.45)" />
+      <rect x={gw} y={1} width={tw - gw} height={4} fill="rgb(var(--paper)/0.45)" />
     </svg>
   );
 };
@@ -353,7 +353,7 @@ const ProspectsPanel = ({ prospects }) => {
   if (!total) return null;
 
   const Group = ({ label, list }) => list.length === 0 ? null : (
-    <div className="bg-[#0A0A0A] p-3">
+    <div className="bg-ink p-3">
       <div className="flex items-center justify-between mb-2">
         <span className="text-[10px] font-mono text-white/40 uppercase tracking-[0.18em]">{label}</span>
         <span className="text-[10px] font-mono text-white/30 tabular-nums">{list.length}</span>

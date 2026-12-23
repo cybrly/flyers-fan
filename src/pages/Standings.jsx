@@ -61,7 +61,7 @@ export const Standings = ({ standings, offseason }) => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
           <div className="md:col-span-1 border border-[var(--team-primary)]/30 bg-[var(--team-primary)]/[0.05] rounded-md p-4 relative overflow-hidden">
             <div className="absolute -top-12 -right-12 w-32 h-32 rounded-full pointer-events-none"
-              style={{ background: 'radial-gradient(circle, rgba(255,255,255,0.04), transparent 70%)' }} />
+              style={{ background: 'radial-gradient(circle, rgb(var(--paper)/0.04), transparent 70%)' }} />
             <TeamLogoBg abbr={TEAM_ABBR} size={180} opacity={0.07} position="bottom-right" />
             <div className="relative flex items-center gap-2 mb-3">
               <TeamLogo abbr={TEAM_ABBR} size={16} />
@@ -79,7 +79,7 @@ export const Standings = ({ standings, offseason }) => {
             </div>
           </div>
 
-          <div className="md:col-span-3 border border-white/[0.06] bg-[#0C0C0C]/60 rounded-md p-4 space-y-3">
+          <div className="md:col-span-3 border border-white/[0.06] bg-ink-panel/[0.60] rounded-md p-4 space-y-3">
             <div className="flex items-center justify-between">
               <Label>Playoff Picture · Metro</Label>
               <span className="text-[10px] font-mono text-white/40">Top 3 auto-qualify</span>

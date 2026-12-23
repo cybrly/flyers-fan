@@ -570,16 +570,16 @@ export const Hero = ({ liveGame, liveDetail, liveSnap, nextGame, lastResult, us,
   const streak = computeStreak(recentGames);
 
   return (
-    <div className="relative overflow-hidden rounded-xl bg-[#0A0A0A] px-5 sm:px-8 py-7 sm:py-10" style={{ border: '1px solid color-mix(in srgb, var(--team-primary) 30%, transparent)', boxShadow: '0 0 40px -12px color-mix(in srgb, var(--team-primary) 15%, transparent), 0 0 0 1px rgba(255,255,255,0.03) inset, 0 24px 48px -24px rgba(0,0,0,0.9)' }}>
+    <div className="relative overflow-hidden rounded-xl bg-ink px-5 sm:px-8 py-7 sm:py-10" style={{ border: '1px solid color-mix(in srgb, var(--team-primary) 30%, transparent)', boxShadow: '0 0 40px -12px color-mix(in srgb, var(--team-primary) 15%, transparent), 0 0 0 1px rgb(var(--paper)/0.03) inset, 0 24px 48px -24px rgba(0,0,0,0.9)' }}>
         {/* ── Layered background for depth ────────────────────────────────── */}
-        <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#1a1210] via-[#0E0E0E] to-[#050505]" />
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink-raised via-ink-panel to-ink-deep" />
         {/* Orange ambient glow at the top edge — gives the hero a warm "lit from above" feel */}
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-40" style={{ background: 'radial-gradient(ellipse 60% 100% at 50% 0%, color-mix(in srgb, var(--team-primary) 8%, transparent), transparent)' }} />
         <div
           aria-hidden
           className="pointer-events-none absolute inset-0"
           style={{
-            background: 'radial-gradient(closest-side at 12% 50%, rgba(255,255,255,0.06), transparent 70%), radial-gradient(closest-side at 88% 50%, rgba(255,255,255,0.05), transparent 70%)',
+            background: 'radial-gradient(closest-side at 12% 50%, rgb(var(--paper)/0.06), transparent 70%), radial-gradient(closest-side at 88% 50%, rgb(var(--paper)/0.05), transparent 70%)',
           }}
         />
         <div
@@ -587,7 +587,7 @@ export const Hero = ({ liveGame, liveDetail, liveSnap, nextGame, lastResult, us,
           className="pointer-events-none absolute inset-0 opacity-[0.05]"
           style={{
             backgroundImage:
-              'repeating-linear-gradient(90deg, rgba(255,255,255,0.5) 0 1px, transparent 1px 64px), repeating-linear-gradient(0deg, rgba(255,255,255,0.5) 0 1px, transparent 1px 64px)',
+              'repeating-linear-gradient(90deg, rgb(var(--paper)/0.5) 0 1px, transparent 1px 64px), repeating-linear-gradient(0deg, rgb(var(--paper)/0.5) 0 1px, transparent 1px 64px)',
             maskImage: 'radial-gradient(ellipse at center, black 30%, transparent 75%)',
             WebkitMaskImage: 'radial-gradient(ellipse at center, black 30%, transparent 75%)',
           }}
@@ -609,7 +609,7 @@ export const Hero = ({ liveGame, liveDetail, liveSnap, nextGame, lastResult, us,
         <CenterShield />
         {/* Top edge highlight + bottom shadow for the "raised card" feel. */}
         <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-px" style={{ background: 'linear-gradient(to right, transparent, color-mix(in srgb, var(--team-primary) 40%, transparent), transparent)' }} />
-        <div aria-hidden className="pointer-events-none absolute inset-x-8 bottom-0 h-12 bg-gradient-to-t from-black/60 to-transparent" />
+        <div aria-hidden className="pointer-events-none absolute inset-x-8 bottom-0 h-12 bg-gradient-to-t from-ink-deep/60 to-transparent" />
 
       <div className="relative">
         {liveGame ? <HeroLive liveGame={liveGame} liveDetail={liveDetail} liveSnap={liveSnap} oppFull={oppFull} recentGames={recentGames} oppRow={oppRow} /> :

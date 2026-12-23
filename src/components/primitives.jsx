@@ -45,7 +45,7 @@ export const Section = ({ title, action, children, className = '', branded = fal
   <div
     className={cx(
       'rounded-lg border',
-      branded ? 'bg-[#0C0C0C]/70' : 'bg-[#0A0A0A]/40 border-white/[0.06]',
+      branded ? 'bg-ink-panel/[0.70]' : 'bg-ink/[0.40] border-white/[0.06]',
       className,
     )}
     style={branded ? { borderColor: 'color-mix(in srgb, var(--team-primary) 18%, transparent)' } : undefined}
@@ -53,7 +53,7 @@ export const Section = ({ title, action, children, className = '', branded = fal
     {(title || action) && (
       <div
         className="flex items-center justify-between px-4 h-9 border-b"
-        style={branded ? { borderColor: 'color-mix(in srgb, var(--team-primary) 15%, transparent)' } : { borderColor: 'rgba(255,255,255,0.05)' }}
+        style={branded ? { borderColor: 'color-mix(in srgb, var(--team-primary) 15%, transparent)' } : { borderColor: 'rgb(var(--paper)/0.05)' }}
       >
         <span className="text-[11px] font-medium text-white/80 tracking-tight">{title}</span>
         {action}

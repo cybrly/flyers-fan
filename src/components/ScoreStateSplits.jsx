@@ -114,7 +114,7 @@ export const ScoreStateSplits = ({ pbpRaw }) => {
           const totalShots = s.shotsFor + s.shotsAg;
           const sharePct = totalShots > 0 ? (s.shotsFor / totalShots) * 100 : null;
           return (
-            <div key={state} className="bg-[#0A0A0A] p-4">
+            <div key={state} className="bg-ink p-4">
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center gap-2">
                   <span className="w-2 h-2 rounded-full" style={{ background: tone.color }} />

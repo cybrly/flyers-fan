@@ -82,7 +82,7 @@ export const Draft = ({ rankings, loading }) => {
             className={cx(
               'flex-1 flex items-center justify-center gap-2 px-3 h-9 text-[11px] font-mono transition-colors border-r border-white/[0.05] last:border-r-0',
               cat === c.id
-                ? `bg-[#0F0F0F] ${c.tone}`
+                ? `bg-ink-panel ${c.tone}`
                 : 'text-white/55 hover:text-white/85 hover:bg-white/[0.02]',
             )}
           >
@@ -108,7 +108,7 @@ export const Draft = ({ rankings, loading }) => {
           <>
             <div className="overflow-x-auto">
               <table className="w-full">
-                <thead className="sticky top-0 bg-[#0C0C0C]/95 backdrop-blur-sm z-[1]">
+                <thead className="sticky top-0 bg-ink-panel/[0.95] backdrop-blur-sm z-[1]">
                   <tr className="text-[10px] font-mono text-white/35 uppercase tracking-wider border-b border-white/[0.06]">
                     <th className="font-normal text-left px-4 h-8 w-[44px]">Rank</th>
                     <th className="font-normal text-left px-2 h-8">Prospect</th>

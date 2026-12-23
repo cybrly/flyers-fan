@@ -487,7 +487,7 @@ export const Trends = ({ schedule, standings, roster, clubStats }) => {
             onClick={handleClick}
           >
             {/* Plot area background */}
-            <rect x={PAD.left} y={PAD.top} width={PLOT_W} height={PLOT_H} fill="rgba(255,255,255,0.01)" />
+            <rect x={PAD.left} y={PAD.top} width={PLOT_W} height={PLOT_H} fill="rgb(var(--paper)/0.01)" />
 
             {/* Y grid + labels (cumulative scale) */}
             {ticks.map((t) => {
@@ -495,9 +495,9 @@ export const Trends = ({ schedule, standings, roster, clubStats }) => {
               return (
                 <g key={t}>
                   <line x1={PAD.left} y1={y} x2={PAD.left + PLOT_W} y2={y}
-                    stroke="rgba(255,255,255,0.05)" strokeDasharray="2 4" />
+                    stroke="rgb(var(--paper)/0.05)" strokeDasharray="2 4" />
                   <text x={PAD.left - 6} y={y + 3} textAnchor="end"
-                    fontSize="9" fill="rgba(255,255,255,0.35)" fontFamily="ui-monospace, SF Mono, monospace">
+                    fontSize="9" fill="rgb(var(--paper)/0.35)" fontFamily="ui-monospace, SF Mono, monospace">
                     {t}
                   </text>
                 </g>
@@ -544,7 +544,7 @@ export const Trends = ({ schedule, standings, roster, clubStats }) => {
               <line
                 x1={PAD.left} x2={PAD.left + PLOT_W}
                 y1={yForCum(0, yScales.cum)} y2={yForCum(0, yScales.cum)}
-                stroke="rgba(255,255,255,0.18)" strokeWidth="1"
+                stroke="rgb(var(--paper)/0.18)" strokeWidth="1"
               />
             )}
 
@@ -697,9 +697,9 @@ export const Trends = ({ schedule, standings, roster, clubStats }) => {
               return (
                 <g key={`m-${m.idx}`}>
                   <line x1={x} y1={PAD.top} x2={x} y2={PAD.top + PLOT_H}
-                    stroke="rgba(255,255,255,0.05)" strokeDasharray="1 4" />
+                    stroke="rgb(var(--paper)/0.05)" strokeDasharray="1 4" />
                   <text x={x} y={PAD.top + PLOT_H + STRIP_H + 16} textAnchor="middle"
-                    fontSize="10" fill="rgba(255,255,255,0.55)" fontFamily="ui-monospace, SF Mono, monospace">
+                    fontSize="10" fill="rgb(var(--paper)/0.55)" fontFamily="ui-monospace, SF Mono, monospace">
                     {m.label}
                   </text>
                 </g>
@@ -711,7 +711,7 @@ export const Trends = ({ schedule, standings, roster, clubStats }) => {
               const x = xForIndex(i, N);
               return (
                 <text key={`g-${i}`} x={x} y={PAD.top + PLOT_H + STRIP_H + 32} textAnchor="middle"
-                  fontSize="9" fill="rgba(255,255,255,0.32)" fontFamily="ui-monospace, SF Mono, monospace">
+                  fontSize="9" fill="rgb(var(--paper)/0.32)" fontFamily="ui-monospace, SF Mono, monospace">
                   #{i + 1}
                 </text>
               );
@@ -740,10 +740,10 @@ export const Trends = ({ schedule, standings, roster, clubStats }) => {
               return (
                 <g pointerEvents="none">
                   <line x1={x} x2={x} y1={PAD.top} y2={PAD.top + PLOT_H}
-                    stroke="rgba(255,255,255,0.25)" strokeWidth="1" />
+                    stroke="rgb(var(--paper)/0.25)" strokeWidth="1" />
                   <rect x={tx} y={ty} width={TT_W} height={TT_H} rx="4"
-                    fill="rgba(8,8,8,0.96)" stroke="rgba(255,255,255,0.12)" />
-                  <text x={tx + 8} y={ty + 14} fontSize="10" fill="rgba(255,255,255,0.85)"
+                    fill="rgb(var(--ink-deep)/0.96)" stroke="rgb(var(--paper)/0.12)" />
+                  <text x={tx + 8} y={ty + 14} fontSize="10" fill="rgb(var(--paper)/0.85)"
                     fontFamily="ui-monospace, SF Mono, monospace" fontWeight="600">
                     Game {hoverIdx + 1} · {g.date.slice(5)}
                   </text>
@@ -795,7 +795,7 @@ export const Trends = ({ schedule, standings, roster, clubStats }) => {
                       {histSeason.id} · {histSeason.pts[hoverIdx]} pts
                     </text>
                   )}
-                  <text x={tx + 8} y={ty + TT_H - 5} fontSize="9" fill="rgba(255,255,255,0.4)" fontFamily="ui-monospace, SF Mono, monospace">
+                  <text x={tx + 8} y={ty + TT_H - 5} fontSize="9" fill="rgb(var(--paper)/0.4)" fontFamily="ui-monospace, SF Mono, monospace">
                     click → game tape
                   </text>
                 </g>
@@ -818,7 +818,7 @@ export const Trends = ({ schedule, standings, roster, clubStats }) => {
           { l: 'Points',    v: series.pts[N - 1], color: '#FFA85C' },
           { l: 'L5 Form',   v: `${Math.round(series.form[N - 1])}%`, color: '#8AB4FF' },
         ].map((t) => (
-          <div key={t.l} className="border border-white/[0.06] bg-[#0C0C0C]/60 rounded-md px-3 py-2.5">
+          <div key={t.l} className="border border-white/[0.06] bg-ink-panel/[0.60] rounded-md px-3 py-2.5">
             <div className="flex items-center gap-1.5">
               <span className="w-2 h-2 rounded-full" style={{ background: t.color }} />
               <span className="text-[10px] font-mono text-white/40 uppercase tracking-wider">{t.l}</span>
@@ -841,7 +841,7 @@ export const Trends = ({ schedule, standings, roster, clubStats }) => {
                 { l: 'Goals Ag.',  v: `${last10.ga} · ${(last10.ga / Math.max(1, last10.n)).toFixed(1)}/g`, tone: '#EF4444' },
                 { l: 'Win %',      v: `${Math.round(100 * last10.w / Math.max(1, last10.n))}%`,             tone: '#8AB4FF' },
               ].map((t) => (
-                <div key={t.l} className="bg-[#0C0C0C] px-3 py-2.5">
+                <div key={t.l} className="bg-ink-panel px-3 py-2.5">
                   <div className="text-[10px] font-mono text-white/40 uppercase tracking-wider">{t.l}</div>
                   <div className="text-[14px] font-semibold tabular-nums mt-1" style={{ color: t.tone }}>{t.v}</div>
                 </div>
@@ -866,7 +866,7 @@ export const Trends = ({ schedule, standings, roster, clubStats }) => {
                     <div className="text-[18px] font-semibold tabular-nums mt-1">
                       <span className="text-[#10B981]">{d.w}</span>
                       <span className="text-white/30 mx-1">–</span>
-                      <span className="text-[#EF4444]">{d.l_}</span>
+                      <span className="text-bad">{d.l_}</span>
                     </div>
                     <div className="mt-2 h-1 w-full bg-white/[0.04] rounded-full overflow-hidden">
                       <div className="h-full bg-[#10B981]" style={{ width: `${wPct}%` }} />
@@ -913,7 +913,7 @@ const SplitCard = ({ label, sub, b }) => {
       <div className="text-[18px] font-semibold tabular-nums mt-1">
         <span className="text-[#10B981]">{w}</span>
         <span className="text-white/30 mx-1">–</span>
-        <span className="text-[#EF4444]">{l}</span>
+        <span className="text-bad">{l}</span>
         <span className="text-white/30 mx-1">–</span>
         <span className="text-white/55">{otl}</span>
       </div>
@@ -928,7 +928,7 @@ const SplitCard = ({ label, sub, b }) => {
         </div>
         <div>
           <div className="text-white/30 text-[9px] uppercase tracking-wider">GA/g</div>
-          <div className="text-[#EF4444]">{gaPg.toFixed(2)}</div>
+          <div className="text-bad">{gaPg.toFixed(2)}</div>
         </div>
         <div>
           <div className="text-white/30 text-[9px] uppercase tracking-wider">Diff</div>
@@ -1045,12 +1045,12 @@ const SituationalSplits = ({ splits, clubStats }) => {
                       <td className="px-2 text-right text-[12px] font-mono tabular-nums">
                         <span className="text-[#10B981]">{m.w}</span>
                         <span className="text-white/25">–</span>
-                        <span className="text-[#EF4444]">{l}</span>
+                        <span className="text-bad">{l}</span>
                         <span className="text-white/25">–</span>
                         <span className="text-white/55">{m.otl}</span>
                       </td>
                       <td className="px-2 text-right text-[11px] font-mono tabular-nums text-[#10B981]">{m.gf}</td>
-                      <td className="px-2 text-right text-[11px] font-mono tabular-nums text-[#EF4444]">{m.ga}</td>
+                      <td className="px-2 text-right text-[11px] font-mono tabular-nums text-bad">{m.ga}</td>
                       <td className={cx('px-2 text-right text-[11px] font-mono tabular-nums',
                         diff > 0 ? 'text-[var(--team-accent)]' : diff < 0 ? 'text-red-400' : 'text-white/50'
                       )}>

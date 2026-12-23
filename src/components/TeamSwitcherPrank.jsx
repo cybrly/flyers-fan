@@ -85,7 +85,7 @@ export const TeamSwitcherPrank = () => {
         {open && (
           <div
             role="listbox"
-            className="absolute left-0 top-full mt-1.5 w-[260px] max-h-[70vh] overflow-y-auto rounded-md border border-white/[0.08] bg-[#0C0C0C]/98 backdrop-blur-md shadow-[0_18px_42px_-18px_rgba(0,0,0,0.9)] z-50"
+            className="absolute left-0 top-full mt-1.5 w-[260px] max-h-[70vh] overflow-y-auto rounded-md border border-white/[0.08] bg-ink-panel/[0.98] backdrop-blur-md shadow-[0_18px_42px_-18px_rgba(0,0,0,0.9)] z-50"
           >
             <div className="px-3 py-2 border-b border-white/[0.06] flex items-center justify-between">
               <span className="text-[10px] font-mono uppercase tracking-wider text-white/45">Switch team</span>
@@ -152,12 +152,12 @@ const PrankModal = ({ abbr, onClose }) => {
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-[760px] max-h-[90vh] overflow-y-auto rounded-2xl border border-white/[0.10] bg-gradient-to-b from-[#141414] via-[#0C0C0C] to-[#070707] shadow-[0_40px_80px_-20px_rgba(0,0,0,0.95)]"
+        className="relative w-full max-w-[760px] max-h-[90vh] overflow-y-auto rounded-2xl border border-white/[0.10] bg-gradient-to-b from-ink-raised via-ink-panel to-ink-deep shadow-[0_40px_80px_-20px_rgba(0,0,0,0.95)]"
         style={{ animation: 'pmIn 0.28s cubic-bezier(0.2, 0.8, 0.2, 1)' }}
       >
         <style>{`
           @keyframes pmIn { from { opacity: 0; transform: scale(0.94); } to { opacity: 1; transform: scale(1); } }
-          @keyframes pmGlow { 0%, 100% { filter: drop-shadow(0 0 24px rgba(247,73,2,0.45)); } 50% { filter: drop-shadow(0 0 48px rgba(247,73,2,0.85)); } }
+          @keyframes pmGlow { 0%, 100% { filter: drop-shadow(0 0 24px rgb(var(--glow)/0.45)); } 50% { filter: drop-shadow(0 0 48px rgb(var(--glow)/0.85)); } }
         `}</style>
 
         <div className="flex flex-col items-center text-center px-6 sm:px-12 py-12 sm:py-16 gap-8">
@@ -173,7 +173,7 @@ const PrankModal = ({ abbr, onClose }) => {
               </span>
             </div>
             <h2 className="text-[64px] sm:text-[112px] font-semibold tracking-tight leading-none"
-              style={{ textShadow: '0 0 40px rgba(247,73,2,0.4), 0 6px 12px rgba(0,0,0,0.7)' }}>
+              style={{ textShadow: '0 0 40px rgb(var(--glow)/0.4), 0 6px 12px rgba(0,0,0,0.7)' }}>
               <span className="text-white/85">{abbr}</span>
               <span className="text-[var(--team-accent)]"> sucks</span>
             </h2>
@@ -185,7 +185,7 @@ const PrankModal = ({ abbr, onClose }) => {
           <button
             onClick={onClose}
             autoFocus
-            className="mt-2 px-8 py-3 rounded-md bg-[var(--team-primary)] hover:bg-[#FF5C1F] text-black text-[14px] font-semibold uppercase tracking-wider transition-colors shadow-[0_0_24px_rgba(247,73,2,0.3)]"
+            className="mt-2 px-8 py-3 rounded-md bg-[var(--team-primary)] hover:bg-hot text-black text-[14px] font-semibold uppercase tracking-wider transition-colors shadow-[0_0_24px_rgb(var(--glow)/0.3)]"
           >
             I know
           </button>

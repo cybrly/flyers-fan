@@ -76,7 +76,7 @@ export const StatTip = ({ stat, children, className = '' }) => {
           role="tooltip"
           onPointerEnter={keepOpen}
           onPointerLeave={onLeave}
-          className="fixed z-[200] rounded-lg border border-white/[0.14] bg-[#0C0C0C] px-3 py-2.5 text-left shadow-[0_18px_42px_-12px_rgba(0,0,0,0.85)]"
+          className="fixed z-[200] rounded-lg border border-white/[0.14] bg-ink-panel px-3 py-2.5 text-left shadow-[0_18px_42px_-12px_rgba(0,0,0,0.85)]"
           style={place()}
         >
           <div className="text-[12px] font-medium text-white">{info.term}</div>

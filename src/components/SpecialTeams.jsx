@@ -109,7 +109,7 @@ export const SpecialTeams = ({ clubStats, ranks }) => {
       {/* Team-level PP/PK summary tiles */}
       {teamST && (
         <div className="grid grid-cols-3 gap-px bg-white/[0.05] rounded-md overflow-hidden">
-          <div className="bg-[#0A0A0A] px-3 py-2.5">
+          <div className="bg-ink px-3 py-2.5">
             <div className="flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[var(--team-accent)]" />
               <span className="text-[9px] font-mono text-white/40 uppercase tracking-wider">PP Goals</span>
@@ -118,7 +118,7 @@ export const SpecialTeams = ({ clubStats, ranks }) => {
             {teamST.ppPct && <div className="text-[9px] font-mono text-white/35 mt-0.5">{teamST.ppPct}% of all goals</div>}
           </div>
           {teamST.ppPts > 0 && (
-          <div className="bg-[#0A0A0A] px-3 py-2.5">
+          <div className="bg-ink px-3 py-2.5">
             <div className="flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[var(--team-accent)]" />
               <span className="text-[9px] font-mono text-white/40 uppercase tracking-wider">PP Points</span>
@@ -127,7 +127,7 @@ export const SpecialTeams = ({ clubStats, ranks }) => {
             <div className="text-[9px] font-mono text-white/35 mt-0.5">total PP assists + goals</div>
           </div>
           )}
-          <div className="bg-[#0A0A0A] px-3 py-2.5">
+          <div className="bg-ink px-3 py-2.5">
             <div className="flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#8AB4FF]" />
               <span className="text-[9px] font-mono text-white/40 uppercase tracking-wider">SH Goals</span>
@@ -135,7 +135,7 @@ export const SpecialTeams = ({ clubStats, ranks }) => {
             <div className="text-[18px] font-semibold tabular-nums tracking-tight text-[#8AB4FF] mt-1">{teamST.shGoals}</div>
             <div className="text-[9px] font-mono text-white/35 mt-0.5">shorthanded goals scored</div>
           </div>
-          <div className="bg-[#0A0A0A] px-3 py-2.5">
+          <div className="bg-ink px-3 py-2.5">
             <div className="flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#10B981]" />
               <span className="text-[9px] font-mono text-white/40 uppercase tracking-wider">EV Goals</span>

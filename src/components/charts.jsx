@@ -36,7 +36,7 @@ export const GoalDiffBars = ({ games, h = 56 }) => {
   const bw = 100 / Math.max(1, diffs.length);
   return (
     <svg width="100%" height={h} viewBox={`0 0 100 ${h}`} preserveAspectRatio="none">
-      <line x1="0" y1={h / 2} x2="100" y2={h / 2} stroke="rgba(255,255,255,0.08)" strokeDasharray="1 2" />
+      <line x1="0" y1={h / 2} x2="100" y2={h / 2} stroke="rgb(var(--paper)/0.08)" strokeDasharray="1 2" />
       {diffs.map((d, i) => {
         const barH = (Math.abs(d) / maxAbs) * (h / 2 - 3);
         const y = d >= 0 ? h / 2 - barH : h / 2;
@@ -45,7 +45,7 @@ export const GoalDiffBars = ({ games, h = 56 }) => {
             key={i}
             x={i * bw + 0.3} y={y}
             width={bw - 0.6} height={Math.max(barH, 1)}
-            fill={d > 0 ? 'var(--team-primary)' : d < 0 ? 'rgba(255,255,255,0.28)' : 'rgba(255,255,255,0.1)'}
+            fill={d > 0 ? 'var(--team-primary)' : d < 0 ? 'rgb(var(--paper)/0.28)' : 'rgb(var(--paper)/0.1)'}
           />
         );
       })}

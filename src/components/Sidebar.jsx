@@ -75,7 +75,7 @@ export const Sidebar = ({ page, setPage, team, liveGame, metro, roster, lastFetc
         width: collapsed && !mobileOpen ? 56 : 244,
       }}
       className={cx(
-        'flex flex-col shrink-0 border-r border-white/[0.08] bg-[#0A0A0A]/95 backdrop-blur-md',
+        'flex flex-col shrink-0 border-r border-white/[0.08] bg-ink/[0.95] backdrop-blur-md',
         'lg:sticky lg:top-0 lg:h-screen',
         'fixed lg:relative inset-y-0 left-0 h-screen z-50 transition-[width,transform] duration-300',
         mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0',

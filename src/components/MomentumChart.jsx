@@ -142,11 +142,11 @@ export function MomentumChart({ events, isHome, mode: initialMode, periods = 3 }
           </defs>
 
           {/* Zero line */}
-          <line x1={PAD.left} y1={midY} x2={PAD.left + plotW} y2={midY} stroke="rgba(255,255,255,0.12)" strokeDasharray="3 3" />
+          <line x1={PAD.left} y1={midY} x2={PAD.left + plotW} y2={midY} stroke="rgb(var(--paper)/0.12)" strokeDasharray="3 3" />
 
           {/* Period dividers */}
           {periodLines.map((sec) => (
-            <line key={sec} x1={x(sec)} y1={PAD.top} x2={x(sec)} y2={PAD.top + plotH} stroke="rgba(255,255,255,0.08)" />
+            <line key={sec} x1={x(sec)} y1={PAD.top} x2={x(sec)} y2={PAD.top + plotH} stroke="rgb(var(--paper)/0.08)" />
           ))}
 
           {/* Period labels */}
@@ -174,8 +174,8 @@ export function MomentumChart({ events, isHome, mode: initialMode, periods = 3 }
               cx={x(g.gameSeconds)}
               cy={y(g.diff)}
               r={4}
-              fill={g.us ? 'var(--team-primary)' : 'rgba(255,255,255,0.6)'}
-              stroke={g.us ? 'var(--team-accent)' : 'rgba(255,255,255,0.3)'}
+              fill={g.us ? 'var(--team-primary)' : 'rgb(var(--paper)/0.6)'}
+              stroke={g.us ? 'var(--team-accent)' : 'rgb(var(--paper)/0.3)'}
               strokeWidth="1.5"
             >
               <title>{g.summary}</title>

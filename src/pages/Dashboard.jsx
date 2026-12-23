@@ -1140,7 +1140,7 @@ const OutcomeSplitsPanel = ({ games }) => {
   const lowScore = split((g) => g.us + g.them <= 3);
 
   const Tile = ({ l, sub, w, l_, accent, n }) => (
-    <div className="bg-[#0A0A0A] px-3 py-3 border-r border-b border-white/[0.04]">
+    <div className="bg-ink px-3 py-3 border-r border-b border-white/[0.04]">
       <div className="flex items-center justify-between gap-1">
         <div className="text-[9px] font-mono text-white/40 uppercase tracking-wider">{l}</div>
         {n != null && <div className="text-[9px] font-mono text-white/30 tabular-nums">{n}G</div>}
@@ -1213,7 +1213,7 @@ const ScoringPanel = ({ games, us }) => {
     <Section title="Scoring & Rate Stats" action={<span className="text-[10px] font-mono text-white/40">season</span>}>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-px bg-white/[0.05]">
         {tiles.map((t) => (
-          <div key={t.l} className="bg-[#0A0A0A] px-3 py-3">
+          <div key={t.l} className="bg-ink px-3 py-3">
             <div className="flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full shrink-0" style={{ background: t.color }} />
               <span className="text-[9px] font-mono text-white/40 uppercase tracking-wider">{t.l}</span>
@@ -1426,7 +1426,7 @@ function pickLatestNhlGame(games) {
 const LatestNhlGameBanner = ({ game, onOpen }) => {
   if (!game) {
     return (
-      <div className="relative overflow-hidden rounded-lg border border-white/[0.08] bg-gradient-to-br from-[#101010] via-[#0B0B0B] to-[#070707] px-6 sm:px-8 py-8 sm:py-10">
+      <div className="relative overflow-hidden rounded-lg border border-white/[0.08] bg-gradient-to-br from-ink-raised via-ink-panel to-ink-deep px-6 sm:px-8 py-8 sm:py-10">
         <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.2em] text-white/45 mb-3">
           <span className="w-1.5 h-1.5 rounded-full bg-[var(--team-primary,var(--team-primary))]" />
           NHL · league-wide
@@ -1477,7 +1477,7 @@ const LatestNhlGameCard = ({ game, onOpen }) => {
       type="button"
       onClick={onOpen}
       aria-label={`Open ${game.away?.abbr} at ${game.home?.abbr} game tape`}
-      className="w-full text-left relative overflow-hidden rounded-lg border border-white/[0.08] hover:border-white/20 bg-gradient-to-br from-[#141414] via-[#0E0E0E] to-[#070707] px-6 sm:px-8 py-6 sm:py-8 shadow-[0_0_0_1px_rgba(255,255,255,0.02)_inset,0_24px_48px_-24px_rgba(0,0,0,0.9)] transition-colors group"
+      className="w-full text-left relative overflow-hidden rounded-lg border border-white/[0.08] hover:border-white/20 bg-gradient-to-br from-ink-raised via-ink-panel to-ink-deep px-6 sm:px-8 py-6 sm:py-8 shadow-[0_0_0_1px_rgb(var(--paper)/0.02)_inset,0_24px_48px_-24px_rgba(0,0,0,0.9)] transition-colors group"
     >
       <div className="flex items-center justify-between gap-4 flex-wrap mb-5">
         <div className="flex items-center gap-2 text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.22em] text-white/55">

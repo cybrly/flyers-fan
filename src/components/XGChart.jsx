@@ -117,7 +117,7 @@ export function XGChart({ events, oppAbbr = 'OPP', actualGoalsUs, actualGoalsThe
         </p>
         {/* Actual vs Expected comparison */}
         <div className="grid grid-cols-2 gap-px bg-white/[0.04] rounded-md overflow-hidden mb-3">
-          <div className="bg-[#0C0C0C] p-2.5">
+          <div className="bg-ink-panel p-2.5">
             <Label>{TEAM_ABBR}</Label>
             <div className="mt-1 flex items-baseline gap-2">
               <span className="text-[18px] font-semibold tabular-nums text-[var(--team-accent)]">{totalUs.toFixed(1)}</span>
@@ -133,7 +133,7 @@ export function XGChart({ events, oppAbbr = 'OPP', actualGoalsUs, actualGoalsThe
               )}
             </div>
           </div>
-          <div className="bg-[#0C0C0C] p-2.5">
+          <div className="bg-ink-panel p-2.5">
             <Label>{oppAbbr}</Label>
             <div className="mt-1 flex items-baseline gap-2">
               <span className="text-[18px] font-semibold tabular-nums text-white/70">{totalThem.toFixed(1)}</span>
@@ -161,7 +161,7 @@ export function XGChart({ events, oppAbbr = 'OPP', actualGoalsUs, actualGoalsThe
 
           {/* Period dividers */}
           {[1200, 2400].map((sec) => (
-            <line key={sec} x1={sx(sec)} y1={PAD.top} x2={sx(sec)} y2={PAD.top + plotH} stroke="rgba(255,255,255,0.08)" />
+            <line key={sec} x1={sx(sec)} y1={PAD.top} x2={sx(sec)} y2={PAD.top + plotH} stroke="rgb(var(--paper)/0.08)" />
           ))}
 
           {/* Period labels */}
@@ -176,7 +176,7 @@ export function XGChart({ events, oppAbbr = 'OPP', actualGoalsUs, actualGoalsThe
           <path d={usPath} fill="none" stroke="var(--team-primary)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
 
           {/* Opponent xG line */}
-          <path d={themPath} fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="4 3" />
+          <path d={themPath} fill="none" stroke="rgb(var(--paper)/0.35)" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" strokeDasharray="4 3" />
 
           {/* End labels */}
           <text x={sx(usLine[usLine.length - 1].gameSeconds) + 6} y={sy(totalUs) + 3} className="fill-[var(--team-accent)] text-[10px] font-mono font-medium">
@@ -193,7 +193,7 @@ export function XGChart({ events, oppAbbr = 'OPP', actualGoalsUs, actualGoalsThe
           {/* Legend */}
           <line x1={W - 55} y1={PAD.top + 4} x2={W - 40} y2={PAD.top + 4} stroke="var(--team-primary)" strokeWidth="2" />
           <text x={W - 36} y={PAD.top + 8} className="fill-[var(--team-accent)] text-[9px] font-mono">{TEAM_ABBR}</text>
-          <line x1={W - 55} y1={PAD.top + 18} x2={W - 40} y2={PAD.top + 18} stroke="rgba(255,255,255,0.35)" strokeWidth="1.5" strokeDasharray="4 3" />
+          <line x1={W - 55} y1={PAD.top + 18} x2={W - 40} y2={PAD.top + 18} stroke="rgb(var(--paper)/0.35)" strokeWidth="1.5" strokeDasharray="4 3" />
           <text x={W - 36} y={PAD.top + 22} className="fill-white/40 text-[9px] font-mono">{oppAbbr}</text>
         </svg>
 

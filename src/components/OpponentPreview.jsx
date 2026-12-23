@@ -115,7 +115,7 @@ export const OpponentPreview = ({ nextGame, standings }) => {
               { label: 'Goal Diff', us: usRow.diff, them: oppRow.diff, higher: true },
               { label: 'P%', us: (usRow.pct * 100).toFixed(1), them: (oppRow.pct * 100).toFixed(1), higher: true },
             ].map((s) => (
-              <div key={s.label} className="bg-[#0A0A0A] p-3 text-center">
+              <div key={s.label} className="bg-ink p-3 text-center">
                 <Label>{s.label}</Label>
                 <div className="flex items-center justify-center gap-3 mt-1.5">
                   <span className={cx('text-[16px] font-semibold tabular-nums',

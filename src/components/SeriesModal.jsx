@@ -28,7 +28,7 @@ export const SeriesModal = ({ letter, onClose }) => {
       style={{ animation: 'fadeIn 0.15s ease-out' }}
     >
       <div
-        className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto border border-white/10 bg-[#0C0D11] rounded-lg shadow-2xl"
+        className="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto border border-white/10 bg-ink-panel rounded-lg shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <button

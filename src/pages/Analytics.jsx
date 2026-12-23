@@ -92,14 +92,14 @@ const TrendChart = ({ games }) => {
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-auto" role="img" aria-label="Rolling 10-game 5v5 expected goal share and goal share">
         {ticks.map((t) => (
           <g key={t}>
-            <line x1={P.l} x2={W - P.r} y1={y(t)} y2={y(t)} stroke={t === 0.5 ? 'rgba(255,255,255,0.22)' : 'rgba(255,255,255,0.06)'} strokeDasharray={t === 0.5 ? '3 3' : undefined} />
-            <text x={P.l - 6} y={y(t) + 3} textAnchor="end" fontSize="10" fill="rgba(255,255,255,0.35)" fontFamily="ui-monospace,monospace">{Math.round(t * 100)}%</text>
+            <line x1={P.l} x2={W - P.r} y1={y(t)} y2={y(t)} stroke={t === 0.5 ? 'rgb(var(--paper)/0.22)' : 'rgb(var(--paper)/0.06)'} strokeDasharray={t === 0.5 ? '3 3' : undefined} />
+            <text x={P.l - 6} y={y(t) + 3} textAnchor="end" fontSize="10" fill="rgb(var(--paper)/0.35)" fontFamily="ui-monospace,monospace">{Math.round(t * 100)}%</text>
           </g>
         ))}
         {months.map((m) => (
-          <text key={m.i} x={x(m.i)} y={H - 6} fontSize="10" fill="rgba(255,255,255,0.35)" fontFamily="ui-monospace,monospace">{m.label}</text>
+          <text key={m.i} x={x(m.i)} y={H - 6} fontSize="10" fill="rgb(var(--paper)/0.35)" fontFamily="ui-monospace,monospace">{m.label}</text>
         ))}
-        <path d={path('evGfPct')} fill="none" stroke="rgba(255,255,255,0.35)" strokeWidth="1.5" strokeLinejoin="round" />
+        <path d={path('evGfPct')} fill="none" stroke="rgb(var(--paper)/0.35)" strokeWidth="1.5" strokeLinejoin="round" />
         <path d={path('evXgPct')} fill="none" stroke="var(--team-primary)" strokeWidth="2.25" strokeLinejoin="round" />
       </svg>
       <div className="flex gap-4 px-2 pb-2 text-[10px] font-mono text-white/45">

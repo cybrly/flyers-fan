@@ -8,7 +8,7 @@ import { Sparkline } from './charts.jsx';
 // when no override is provided. Keep these pre-computed so we don't churn
 // Tailwind class lookups inside the hot render path.
 const TONES = {
-  default: { wrap: 'border-white/[0.08] bg-[#0C0C0C]/60 hover:border-white/[0.15]',
+  default: { wrap: 'border-white/[0.08] bg-ink-panel/[0.60] hover:border-white/[0.15]',
              value: 'text-white', spark: 'var(--team-primary)', dot: null },
   good:    { wrap: 'border-emerald-500/15 bg-emerald-500/[0.04] hover:border-emerald-500/30',
              value: 'text-emerald-400', spark: '#10B981', dot: 'bg-emerald-400' },
@@ -28,7 +28,7 @@ export const KPI = ({ label, value, sub, delta, sparkData, trendColor, loading, 
   const sparkColor = trendColor || t.spark;
   return (
     <div className={cx(
-      'min-w-0 border backdrop-blur-sm rounded-lg px-3.5 py-3 hover:bg-[#0F0F10]/80 hover:-translate-y-px transition-all duration-200',
+      'min-w-0 border backdrop-blur-sm rounded-lg px-3.5 py-3 hover:bg-ink-panel/[0.80] hover:-translate-y-px transition-all duration-200',
       t.wrap,
     )}>
       <div className="flex items-start justify-between mb-1.5">

@@ -56,7 +56,7 @@ const GOAL_KINDS = new Set(['goal', 'shot-on-goal']);
 //  85%  → amber
 //  80%- → red
 const zoneFill = (svPct, shots) => {
-  if (shots < 1) return { fill: 'rgba(255,255,255,0.02)', stroke: 'rgba(255,255,255,0.10)' };
+  if (shots < 1) return { fill: 'rgb(var(--paper)/0.02)', stroke: 'rgb(var(--paper)/0.10)' };
   if (svPct >= 0.95) return { fill: 'rgba(16,185,129,0.20)', stroke: 'rgba(16,185,129,0.70)' };
   if (svPct >= 0.90) return { fill: 'rgba(16,185,129,0.12)', stroke: 'rgba(16,185,129,0.55)' };
   if (svPct >= 0.85) return { fill: 'rgba(245,158,11,0.18)', stroke: 'rgba(245,158,11,0.65)' };
@@ -154,7 +154,7 @@ export const GoalieHeatMap = ({ pbpRaw }) => {
           {(() => {
             const r = ftToX(28) - ftToX(0);
             const d = `M 0 0 L ${SVG_W - r} 0 A ${r} ${r} 0 0 1 ${SVG_W} ${r} L ${SVG_W} ${SVG_H - r} A ${r} ${r} 0 0 1 ${SVG_W - r} ${SVG_H} L 0 ${SVG_H} Z`;
-            return <path d={d} fill="#0E1015" stroke="rgba(255,255,255,0.08)" strokeWidth="1.2" />;
+            return <path d={d} fill="rgb(var(--ink-panel))" stroke="rgb(var(--paper)/0.08)" strokeWidth="1.2" />;
           })()}
 
           {/* Zone polygons — colored by zone's save% */}
@@ -171,7 +171,7 @@ export const GoalieHeatMap = ({ pbpRaw }) => {
                     <text x={cx} y={cy - 6} textAnchor="middle" fill="white" fontSize="14" fontWeight="600" fontFamily="ui-monospace, monospace">
                       {z.shots - z.goals}/{z.shots}
                     </text>
-                    <text x={cx} y={cy + 12} textAnchor="middle" fill="rgba(255,255,255,0.55)" fontSize="10" fontFamily="ui-monospace, monospace">
+                    <text x={cx} y={cy + 12} textAnchor="middle" fill="rgb(var(--paper)/0.55)" fontSize="10" fontFamily="ui-monospace, monospace">
                       {z.sv != null ? `${(z.sv * 100).toFixed(0)}%` : ''}
                     </text>
                   </>

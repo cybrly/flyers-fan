@@ -132,7 +132,7 @@ export const OpponentScout = ({ nextGame }) => {
           <TeamLogoBg abbr={opp} size={224} opacity={0.06} position="bottom-right" />
         <div className="relative grid grid-cols-1 md:grid-cols-3 gap-px bg-white/[0.04] z-10">
           {/* L5 form */}
-          <div className="bg-[#0C0C0C] p-4">
+          <div className="bg-ink-panel p-4">
             <div className="text-[9px] font-mono text-white/40 uppercase tracking-wider mb-2">Last 5</div>
             <div className="flex items-baseline gap-2">
               <span className="text-[22px] font-semibold tabular-nums tracking-tight">
@@ -179,7 +179,7 @@ export const OpponentScout = ({ nextGame }) => {
           </div>
 
           {/* Top scorers */}
-          <div className="bg-[#0C0C0C] p-4">
+          <div className="bg-ink-panel p-4">
             <div className="text-[9px] font-mono text-white/40 uppercase tracking-wider mb-2">Top Scorers</div>
             {topScorers.length === 0 ? (
               <div className="text-[10px] font-mono text-white/30 mt-2">No data</div>
@@ -208,7 +208,7 @@ export const OpponentScout = ({ nextGame }) => {
           </div>
 
           {/* Hot goalie */}
-          <div className="bg-[#0C0C0C] p-4">
+          <div className="bg-ink-panel p-4">
             <div className="flex items-center justify-between mb-2">
               <span className="text-[9px] font-mono text-white/40 uppercase tracking-wider">Hot Goalie</span>
               <Chip tone="muted">likely starter</Chip>

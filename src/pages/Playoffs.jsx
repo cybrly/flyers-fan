@@ -77,7 +77,7 @@ const SeriesCell = ({ s, onOpen }) => {
         'group block w-full text-left border rounded-md overflow-hidden transition-all',
         s.hasUs
           ? 'border-[var(--team-primary)]/40 bg-[var(--team-primary)]/[0.04] hover:bg-[var(--team-primary)]/[0.08] hover:border-[var(--team-primary)]/60'
-          : 'border-white/[0.08] bg-[#0E0E0E]/80 hover:bg-[#141414] hover:border-white/20',
+          : 'border-white/[0.08] bg-ink-panel/[0.80] hover:bg-ink-raised hover:border-white/20',
       )}
     >
       <div className="divide-y divide-white/[0.05]">
@@ -150,7 +150,7 @@ const ScfCell = ({ s, onOpen }) => {
                 'w-full block text-left border rounded-md overflow-hidden transition-all',
                 champ?.abbr === TEAM_ABBR
                   ? 'border-[var(--team-primary)]/60 bg-[var(--team-primary)]/[0.10] hover:bg-[var(--team-primary)]/[0.15]'
-                  : 'border-[var(--team-primary)]/30 bg-gradient-to-br from-[#1A1208] via-[#141414] to-[#0E0E0E] hover:border-[var(--team-primary)]/50',
+                  : 'border-[var(--team-primary)]/30 bg-gradient-to-br from-ink-raised via-ink-raised to-ink-panel hover:border-[var(--team-primary)]/50',
               )}
             >
               <div className="px-2.5 py-1 border-b border-white/[0.08] flex items-center justify-between">
@@ -245,7 +245,7 @@ export const Playoffs = ({ bracket, onOpenSeries }) => {
       </div>
 
       {!hasAny && (
-        <div className="border border-white/[0.06] bg-[#0C0C0C]/60 rounded-md p-10 text-center">
+        <div className="border border-white/[0.06] bg-ink-panel/[0.60] rounded-md p-10 text-center">
           <Trophy size={24} className="text-[var(--team-primary)]/40 mx-auto mb-3" />
           <div className="text-[14px] text-white/85">Bracket not yet set</div>
           <div className="text-[11px] font-mono text-white/40 mt-1">
@@ -257,7 +257,7 @@ export const Playoffs = ({ bracket, onOpenSeries }) => {
       {hasAny && (
         <>
           {/* Desktop / tablet — full traditional bracket layout */}
-          <div className="hidden md:block border border-white/[0.06] bg-[#0C0C0C]/40 rounded-md p-4 lg:p-5">
+          <div className="hidden md:block border border-white/[0.06] bg-ink-panel/[0.40] rounded-md p-4 lg:p-5">
             <div
               className="grid gap-2 lg:gap-3"
               style={{ gridTemplateColumns: '1fr 1fr 1fr 1.4fr 1fr 1fr 1fr', minHeight: 560 }}

@@ -117,7 +117,7 @@ const RinkSVG = ({ children, ariaLabel }) => (
   >
     <defs>
       <pattern id="rinkPaint" patternUnits="userSpaceOnUse" width={SVG_W} height={SVG_H}>
-        <rect width={SVG_W} height={SVG_H} fill="#0E1015" />
+        <rect width={SVG_W} height={SVG_H} fill="rgb(var(--ink-panel))" />
       </pattern>
     </defs>
 
@@ -127,7 +127,7 @@ const RinkSVG = ({ children, ariaLabel }) => (
       const r = ftToX(28) - ftToX(0);
       const d = `M 0 0 L ${SVG_W - r} 0 A ${r} ${r} 0 0 1 ${SVG_W} ${r} L ${SVG_W} ${SVG_H - r} A ${r} ${r} 0 0 1 ${SVG_W - r} ${SVG_H} L 0 ${SVG_H} Z`;
       return (
-        <path d={d} fill="url(#rinkPaint)" stroke="rgba(255,255,255,0.08)" strokeWidth="1.2" />
+        <path d={d} fill="url(#rinkPaint)" stroke="rgb(var(--paper)/0.08)" strokeWidth="1.2" />
       );
     })()}
 
@@ -232,7 +232,7 @@ const ShotTooltip = ({ hover, oppAbbr, containerW }) => {
 
   return (
     <div
-      className="absolute pointer-events-none rounded-md border border-white/[0.12] bg-[#0C0D11]/96 backdrop-blur-md shadow-2xl"
+      className="absolute pointer-events-none rounded-md border border-white/[0.12] bg-ink-panel/[0.96] backdrop-blur-md shadow-2xl"
       style={{ left, top, width: TOOLTIP_W, zIndex: 5 }}
     >
       <div className="px-3 py-2 border-b border-white/[0.06] flex items-center justify-between">

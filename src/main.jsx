@@ -3,6 +3,10 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 import { TeamProvider } from './teamContext.jsx'
+import { getHostScope } from './host.js'
+
+// index.html sets this for the real domains; this also covers ?scope= previews.
+document.documentElement.dataset.scope = getHostScope()
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

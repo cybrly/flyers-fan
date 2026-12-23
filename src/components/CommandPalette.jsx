@@ -129,7 +129,7 @@ export const CommandPalette = ({ open, onClose, setPage, schedule, roster, clubS
       style={{ animation: 'fadeIn 0.12s ease-out' }}
     >
       <div
-        className="w-full max-w-xl border border-white/10 bg-[#0C0D11] rounded-lg shadow-2xl overflow-hidden"
+        className="w-full max-w-xl border border-white/10 bg-ink-panel rounded-lg shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center gap-2 px-3 h-11 border-b border-white/[0.06]">

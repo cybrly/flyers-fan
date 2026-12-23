@@ -134,7 +134,7 @@ export const PlayerProfile = ({ playerId }) => {
   if (error && !data) {
     return (
       <div className="p-4 md:p-6">
-        <div className="border border-[var(--team-primary)]/[0.18] bg-[#0C0C0C]/60 rounded-md p-10 text-center">
+        <div className="border border-[var(--team-primary)]/[0.18] bg-ink-panel/[0.60] rounded-md p-10 text-center">
           <AlertCircle size={20} className="text-red-400 mx-auto mb-2" />
           <div className="text-[13px] text-white/70">Couldn't load player.</div>
           <div className="text-[11px] font-mono text-white/40 mt-1">{error}</div>
@@ -180,9 +180,9 @@ export const PlayerProfile = ({ playerId }) => {
       </div>
 
       {/* Hero — headshot, name, bio, draft */}
-      <div className="border border-[var(--team-primary)]/[0.20] bg-gradient-to-br from-[#141414] via-[#101010] to-[#0A0A0A] rounded-md p-5 sm:p-6 relative overflow-hidden">
+      <div className="border border-[var(--team-primary)]/[0.20] bg-gradient-to-br from-ink-raised via-ink-raised to-ink rounded-md p-5 sm:p-6 relative overflow-hidden">
         <div className="absolute -top-16 -right-16 w-72 h-72 rounded-full pointer-events-none opacity-50"
-          style={{ background: 'radial-gradient(circle, rgba(255,255,255,0.03), transparent 65%)' }} />
+          style={{ background: 'radial-gradient(circle, rgb(var(--paper)/0.03), transparent 65%)' }} />
         <TeamLogoBg abbr={data.currentTeamAbbrev} size={260} opacity={0.06} position="top-right" />
         <div className="relative flex flex-col sm:flex-row gap-5 items-start">
           {data.headshot && (
@@ -640,9 +640,9 @@ const CareerArc = ({ seasons, isSkater }) => {
           {ticksY.map((t) => (
             <g key={t}>
               <line x1={PAD.left} y1={y(t)} x2={PAD.left + PW} y2={y(t)}
-                stroke="rgba(255,255,255,0.05)" strokeDasharray="2 4" />
+                stroke="rgb(var(--paper)/0.05)" strokeDasharray="2 4" />
               <text x={PAD.left - 6} y={y(t) + 3} textAnchor="end"
-                fontSize="9" fill="rgba(255,255,255,0.35)" fontFamily="ui-monospace, monospace">
+                fontSize="9" fill="rgb(var(--paper)/0.35)" fontFamily="ui-monospace, monospace">
                 {isSkater ? Math.round(t) : (t * 100).toFixed(0) + '%'}
               </text>
             </g>
@@ -691,7 +691,7 @@ const CareerArc = ({ seasons, isSkater }) => {
               <path d={linePath('p')} fill="none" stroke="var(--team-primary)" strokeWidth="2.4" strokeLinejoin="round" />
               {rows.map((r, i) => (
                 <g key={`pt-${r.season}`}>
-                  <circle cx={x(i)} cy={y(r.p)} r="3.2" fill="var(--team-primary)" stroke="#0A0A0A" strokeWidth="1.5">
+                  <circle cx={x(i)} cy={y(r.p)} r="3.2" fill="var(--team-primary)" stroke="rgb(var(--ink))" strokeWidth="1.5">
                     <title>{seasonLabel(r.season)} · {r.p} pts in {r.gp} GP</title>
                   </circle>
                 </g>
@@ -701,7 +701,7 @@ const CareerArc = ({ seasons, isSkater }) => {
             <>
               <path d={linePath('savePctg')} fill="none" stroke="var(--team-primary)" strokeWidth="2.4" strokeLinejoin="round" />
               {rows.map((r, i) => r.savePctg != null && (
-                <circle key={`sv-${r.season}`} cx={x(i)} cy={y(r.savePctg)} r="3.2" fill="var(--team-primary)" stroke="#0A0A0A" strokeWidth="1.5">
+                <circle key={`sv-${r.season}`} cx={x(i)} cy={y(r.savePctg)} r="3.2" fill="var(--team-primary)" stroke="rgb(var(--ink))" strokeWidth="1.5">
                   <title>{seasonLabel(r.season)} · SV% {(r.savePctg * 100).toFixed(1)}</title>
                 </circle>
               ))}
@@ -711,9 +711,9 @@ const CareerArc = ({ seasons, isSkater }) => {
           {/* X-axis season labels */}
           {rows.map((r, i) => (
             <g key={`x-${r.season}`}>
-              <line x1={x(i)} y1={PAD.top + PH} x2={x(i)} y2={PAD.top + PH + 4} stroke="rgba(255,255,255,0.15)" />
+              <line x1={x(i)} y1={PAD.top + PH} x2={x(i)} y2={PAD.top + PH + 4} stroke="rgb(var(--paper)/0.15)" />
               <text x={x(i)} y={PAD.top + PH + 16} textAnchor="middle"
-                fontSize="9" fill="rgba(255,255,255,0.45)" fontFamily="ui-monospace, monospace">
+                fontSize="9" fill="rgb(var(--paper)/0.45)" fontFamily="ui-monospace, monospace">
                 {seasonLabel(r.season)}
               </text>
             </g>
@@ -768,7 +768,7 @@ const CareerArc = ({ seasons, isSkater }) => {
           const top = Math.max(8, tipPos.y - 8);
           return (
             <div
-              className="absolute pointer-events-none rounded-md border border-white/[0.12] bg-[#0C0D11]/96 backdrop-blur-md shadow-2xl"
+              className="absolute pointer-events-none rounded-md border border-white/[0.12] bg-ink-panel/[0.96] backdrop-blur-md shadow-2xl"
               style={{ left, top, width: TIP_W, zIndex: 5 }}
             >
               <div className="px-3 py-2 border-b border-white/[0.06] flex items-center justify-between">
@@ -951,7 +951,7 @@ const PlayerGameLog = ({ playerId, isSkater }) => {
           )}
           <div className="overflow-x-auto max-h-[520px] overflow-y-auto">
             <table className="w-full">
-              <thead className="sticky top-0 bg-[#0C0C0C]/95 backdrop-blur-sm z-[1]">
+              <thead className="sticky top-0 bg-ink-panel/[0.95] backdrop-blur-sm z-[1]">
                 <tr className="text-[10px] font-mono text-white/35 uppercase tracking-wider border-b border-white/[0.06]">
                   <th className="font-normal text-left px-4 h-8 w-[40px]">#</th>
                   <th className="font-normal text-left px-2 h-8 w-[80px]">Date</th>

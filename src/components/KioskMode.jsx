@@ -102,7 +102,7 @@ export const KioskMode = ({ liveGame, liveDetail, liveSnap, game, onClose }) => 
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[60] bg-[#050505] text-white overflow-hidden"
+      className="fixed inset-0 z-[60] bg-ink-deep text-white overflow-hidden"
       style={{ animation: 'fadeIn 0.18s ease-out' }}
       role="dialog"
       aria-label="Broadcast view"
@@ -114,7 +114,7 @@ export const KioskMode = ({ liveGame, liveDetail, liveSnap, game, onClose }) => 
         {/* Vertical seam — colored hairline split between the two halves. */}
         <div
           className="absolute top-0 bottom-0 left-1/2 w-px"
-          style={{ background: 'linear-gradient(180deg, transparent 0%, rgba(255,255,255,0.08) 25%, rgba(255,255,255,0.08) 75%, transparent 100%)' }}
+          style={{ background: 'linear-gradient(180deg, transparent 0%, rgb(var(--paper)/0.08) 25%, rgb(var(--paper)/0.08) 75%, transparent 100%)' }}
         />
 
         {/* Faint ice-rink line pattern — horizontal scan lines that read as
@@ -123,7 +123,7 @@ export const KioskMode = ({ liveGame, liveDetail, liveSnap, game, onClose }) => 
         <div
           className="absolute inset-0 opacity-[0.08]"
           style={{
-            backgroundImage: 'repeating-linear-gradient(0deg, rgba(255,255,255,0.45) 0 1px, transparent 1px 84px)',
+            backgroundImage: 'repeating-linear-gradient(0deg, rgb(var(--paper)/0.45) 0 1px, transparent 1px 84px)',
             maskImage: 'radial-gradient(ellipse at center, black 25%, transparent 80%)',
             WebkitMaskImage: 'radial-gradient(ellipse at center, black 25%, transparent 80%)',
           }}
@@ -456,7 +456,7 @@ const BroadcastGoalBlast = ({ goal, oppAbbr, oppFull, usFull }) => {
 // red-amber when the opp is (so PK reads as a threat color).
 const PPLogoFrame = ({ on, forUs, children }) => {
   if (!on) return <>{children}</>;
-  const ring = forUs ? 'shadow-[0_0_0_4px_rgba(247,73,2,0.55),0_0_60px_rgba(247,73,2,0.45)]'
+  const ring = forUs ? 'shadow-[0_0_0_4px_rgb(var(--glow)/0.55),0_0_60px_rgb(var(--glow)/0.45)]'
                      : 'shadow-[0_0_0_4px_rgba(245,158,11,0.55),0_0_60px_rgba(220,38,38,0.45)]';
   return (
     <div className={cx('rounded-full animate-pulse', ring)}>

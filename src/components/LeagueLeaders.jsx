@@ -74,8 +74,8 @@ export const LeagueLeaders = ({ data }) => {
             className={cx(
               'px-3 h-8 text-[11px] font-mono whitespace-nowrap transition-colors',
               cat === t.id
-                ? 'bg-[#0A0A0A] text-[var(--team-accent)]'
-                : 'bg-[#0C0C0C]/40 text-white/55 hover:text-white/80'
+                ? 'bg-ink text-[var(--team-accent)]'
+                : 'bg-ink-panel/[0.40] text-white/55 hover:text-white/80'
             )}
           >{t.label}</button>
         ))}

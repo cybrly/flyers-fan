@@ -8,7 +8,7 @@ export const Statusbar = ({ lastFetch, error, refresh }) => {
   const status = connStatus(lastFetch, error);
   const isLeague = getHostScope() === 'league';
   return (
-    <div className="h-7 border-t bg-[#080808] flex items-center justify-between px-4 md:px-6 text-[10px] font-mono text-white/45" style={{ borderColor: 'color-mix(in srgb, var(--team-primary) 22%, transparent)' }}>
+    <div className="h-7 border-t bg-ink-deep flex items-center justify-between px-4 md:px-6 text-[10px] font-mono text-white/45" style={{ borderColor: 'color-mix(in srgb, var(--team-primary) 22%, transparent)' }}>
       <div className="flex items-center gap-4">
         <span className={cx('flex items-center gap-1.5',
           status.tone === 'red' && 'text-red-400',

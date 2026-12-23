@@ -75,7 +75,7 @@ export const Hometowns = ({ roster }) => {
     >
       <div className="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/[0.04]">
         {/* Country breakdown — stacked horizontal bars */}
-        <div className="bg-[#0A0A0A] p-3">
+        <div className="bg-ink p-3">
           <div className="text-[10px] font-mono text-white/40 uppercase tracking-wider mb-2">By Country</div>
           <div className="space-y-1.5">
             {countries.map((c) => (
@@ -97,7 +97,7 @@ export const Hometowns = ({ roster }) => {
         </div>
 
         {/* Top hometowns — cities with multiple players, then everyone else */}
-        <div className="bg-[#0A0A0A] p-3">
+        <div className="bg-ink p-3">
           <div className="text-[10px] font-mono text-white/40 uppercase tracking-wider mb-2">Top Hometown Cities</div>
           <div className="space-y-1.5 max-h-[240px] overflow-y-auto pr-1">
             {cities.slice(0, 14).map((c, i) => (

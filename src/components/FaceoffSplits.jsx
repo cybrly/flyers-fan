@@ -83,7 +83,7 @@ export const FaceoffSplits = ({ pbpRaw }) => {
             t === 'amber' ? 'bg-amber-500/70' :
             'bg-red-500/70';
           return (
-            <div key={z} className="bg-[#0A0A0A] px-3 py-3">
+            <div key={z} className="bg-ink px-3 py-3">
               <div className="text-[10px] font-mono text-white/40 uppercase tracking-wider">
                 {ZONE_LABEL[z]} zone
               </div>

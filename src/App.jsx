@@ -453,7 +453,7 @@ export default function App() {
       Skip to main content
     </a>
     <div
-      className="min-h-screen bg-[#0A0A0A] text-white/90 relative"
+      className="min-h-screen bg-ink text-white/90 relative"
       style={{
         '--team-primary': teamColors.primary,
         '--team-accent': teamColors.accent,
@@ -485,22 +485,20 @@ export default function App() {
       )}
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap');
-        html, body { background: #0A0A0A; color-scheme: dark; }
-        select option { background: #0E0E0E; color: rgba(255,255,255,0.85); }
-        select optgroup { background: #0A0A0A; color: rgba(255,255,255,0.45); font-weight: 500; }
+        html, body { background: rgb(var(--ink)); color-scheme: dark; }
+        select option { background: rgb(var(--ink-panel)); color: rgb(var(--paper)/0.85); }
+        select optgroup { background: rgb(var(--ink)); color: rgb(var(--paper)/0.45); font-weight: 500; }
         * { font-family: 'Geist', system-ui, -apple-system, sans-serif; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
         .font-mono, code, kbd { font-family: 'Geist Mono', ui-monospace, SF Mono, monospace !important; }
         .tabular-nums { font-variant-numeric: tabular-nums; }
-        /* Flat neutral charcoal — no color tints, no radial gradients. Matches
-           the sidebar/topbar surface so panels disappear into the background
-           without seams. Any colored overlay shifts perception (blue → navy,
-           orange → brown), so we keep it pure. */
-        body { background: #0A0A0A; background-attachment: fixed; }
+        /* Flat surface, no gradients, so panels sit on it without seams. The
+           colors are set per site in index.css. */
+        body { background: rgb(var(--ink)); background-attachment: fixed; }
         ::selection { background: var(--team-primary); color: #000; }
         ::-webkit-scrollbar { width: 8px; height: 8px; }
         ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.06); border-radius: 4px; }
-        ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.12); }
+        ::-webkit-scrollbar-thumb { background: rgb(var(--paper)/0.06); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: rgb(var(--paper)/0.12); }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
         @keyframes pulseRow { 0% { background-color: color-mix(in srgb, var(--team-primary) 18%, transparent); } 100% { background-color: transparent; } }
         .pulse-row { animation: pulseRow 1.4s ease-out; }
@@ -513,7 +511,7 @@ export default function App() {
         /* These tables sit in overflow-x-auto wrappers, which are their own
            scroll containers, so the offset is relative to the wrapper. Any
            other value pushes the header down over the first row. */
-        thead.sticky th { position: sticky; top: 0; background: rgba(10,10,12,0.92); z-index: 1; backdrop-filter: blur(6px); }
+        thead.sticky th { position: sticky; top: 0; background: rgb(var(--ink)/0.92); z-index: 1; backdrop-filter: blur(6px); }
         /* A11y — visible focus ring for keyboard nav, mouse clicks stay clean. */
         :focus { outline: none; }
         :focus-visible { outline: 2px solid var(--team-accent); outline-offset: 2px; border-radius: 3px; }

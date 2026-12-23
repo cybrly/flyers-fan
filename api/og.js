@@ -80,12 +80,19 @@ const fetchPlayer = async (id) => {
 // Resolve host context from the incoming request. Mirrors src/host.js
 // logic but is duplicated here because functions under api/
 // don't import from src/.
+// Same palettes as src/index.css and src/teamContext.jsx.
+const PALETTES = {
+  team: { bg: '#151E25', text: '#F5EAD6', accent: '#E5552B', accentLite: '#F5976F', accentWash: 'rgba(229,85,43,0.16)' },
+  league: { bg: '#050505', text: '#E8E8E8', accent: '#F74902', accentLite: '#FF8A4C', accentWash: 'rgba(247,73,2,0.12)' },
+};
+
 const resolveHost = (req) => {
   const url = new URL(req.url);
   const host = (url.hostname || '').toLowerCase();
   const isLeague = host === 'scumbag.hockey' || host.endsWith('.scumbag.hockey');
   return {
     scope: isLeague ? 'league' : 'team',
+    ...PALETTES[isLeague ? 'league' : 'team'],
     brand: isLeague ? 'scumbag.hockey' : 'flyers.fan',
     brandUpper: isLeague ? 'SCUMBAG.HOCKEY' : 'FLYERS.FAN',
     focalTeam: isLeague ? null : 'PHI', // null = no team bias
@@ -93,8 +100,6 @@ const resolveHost = (req) => {
   };
 };
 
-const SITE_ACCENT = '#F74902';
-const SITE_ACCENT_LITE = '#FF8A4C';
 
 export async function GET(req) {
   try {
@@ -149,10 +154,10 @@ const pickAccent = (game, hostInfo) => {
   const a = game.awayTeam;
   const h = game.homeTeam;
   if (hostInfo.scope === 'team' && hostInfo.focalTeam) {
-    if (h.abbrev === hostInfo.focalTeam) return { side: 'home', awayAccent: '#FFFFFF', homeAccent: SITE_ACCENT_LITE };
-    if (a.abbrev === hostInfo.focalTeam) return { side: 'away', awayAccent: SITE_ACCENT_LITE, homeAccent: '#FFFFFF' };
+    if (h.abbrev === hostInfo.focalTeam) return { side: 'home', awayAccent: '#FFFFFF', homeAccent: hostInfo.accentLite };
+    if (a.abbrev === hostInfo.focalTeam) return { side: 'away', awayAccent: hostInfo.accentLite, homeAccent: '#FFFFFF' };
   }
-  return { side: null, awayAccent: 'rgba(255,255,255,0.92)', homeAccent: SITE_ACCENT_LITE };
+  return { side: null, awayAccent: 'rgba(255,255,255,0.92)', homeAccent: hostInfo.accentLite };
 };
 
 function gameCard(game, hostInfo) {
@@ -188,23 +193,23 @@ function gameCard(game, hostInfo) {
   // Big background letters — split L/R so the eye reads "AWAY vs HOME".
   // On team scope the focal team's side gets the orange tint to anchor
   // the share image; on league scope both sides stay neutral.
-  const leftBgColor = acc.side === 'away' ? SITE_ACCENT : '#FFFFFF';
+  const leftBgColor = acc.side === 'away' ? hostInfo.accent : '#FFFFFF';
   const leftBgOpacity = acc.side === 'away' ? 0.18 : 0.08;
-  const rightBgColor = acc.side === 'home' ? SITE_ACCENT : '#FFFFFF';
+  const rightBgColor = acc.side === 'home' ? hostInfo.accent : '#FFFFFF';
   const rightBgOpacity = acc.side === 'home' ? 0.18 : 0.08;
 
   return div(
     {
       style: {
         height: '100%', width: '100%', display: 'flex', flexDirection: 'column',
-        background: '#050505',
-        color: '#E8E8E8',
+        background: hostInfo.bg,
+        color: hostInfo.text,
         fontFamily: sysFont,
         position: 'relative',
       },
     },
     // Top accent bar
-    div({ style: { display: 'flex', position: 'absolute', top: 0, left: 0, right: 0, height: 8, background: SITE_ACCENT } }),
+    div({ style: { display: 'flex', position: 'absolute', top: 0, left: 0, right: 0, height: 8, background: hostInfo.accent } }),
 
     // Huge stylized AWAY abbr on the left half
     div(
@@ -242,7 +247,7 @@ function gameCard(game, hostInfo) {
         },
       },
       div({ style: { display: 'flex' } }, `${hostInfo.brandUpper} · GAME RECAP`),
-      div({ style: { display: 'flex', color: SITE_ACCENT_LITE } }, stateLabel),
+      div({ style: { display: 'flex', color: hostInfo.accentLite } }, stateLabel),
     ),
 
     // Center score readout
@@ -313,14 +318,14 @@ function brandCard(hostInfo) {
     {
       style: {
         height: '100%', width: '100%', display: 'flex', flexDirection: 'column',
-        background: '#050505', color: '#E8E8E8',
+        background: hostInfo.bg, color: hostInfo.text,
         fontFamily: sysFont, position: 'relative',
         alignItems: 'center', justifyContent: 'center', gap: 24,
       },
     },
-    div({ style: { display: 'flex', position: 'absolute', top: 0, left: 0, right: 0, height: 8, background: SITE_ACCENT } }),
-    div({ style: { display: 'flex', fontSize: 360, fontWeight: 900, color: SITE_ACCENT, letterSpacing: -16, lineHeight: 1, opacity: hostInfo.scope === 'league' ? 0.6 : 1 } }, giant),
-    div({ style: { display: 'flex', fontSize: 88, fontWeight: 700, color: SITE_ACCENT_LITE, letterSpacing: -2, marginTop: -32 } }, hostInfo.brand),
+    div({ style: { display: 'flex', position: 'absolute', top: 0, left: 0, right: 0, height: 8, background: hostInfo.accent } }),
+    div({ style: { display: 'flex', fontSize: 360, fontWeight: 900, color: hostInfo.accent, letterSpacing: -16, lineHeight: 1, opacity: hostInfo.scope === 'league' ? 0.6 : 1 } }, giant),
+    div({ style: { display: 'flex', fontSize: 88, fontWeight: 700, color: hostInfo.accentLite, letterSpacing: -2, marginTop: -32 } }, hostInfo.brand),
     div({ style: { display: 'flex', fontSize: 22, color: 'rgba(255,255,255,0.55)', letterSpacing: 4 } }, hostInfo.tagline),
     div({ style: { display: 'flex', position: 'absolute', bottom: 36, fontSize: 14, color: 'rgba(255,255,255,0.35)', letterSpacing: 2 } }, 'UNOFFICIAL · NOT AFFILIATED WITH THE NHL'),
   );
@@ -338,10 +343,10 @@ function standingsCard(raw, hostInfo) {
   const sysFont = 'system-ui, -apple-system, sans-serif';
 
   return div(
-    { style: { height: '100%', width: '100%', display: 'flex', flexDirection: 'column', background: '#050505', color: '#E8E8E8', fontFamily: sysFont, position: 'relative' } },
-    div({ style: { display: 'flex', position: 'absolute', top: 0, left: 0, right: 0, height: 8, background: SITE_ACCENT } }),
+    { style: { height: '100%', width: '100%', display: 'flex', flexDirection: 'column', background: hostInfo.bg, color: hostInfo.text, fontFamily: sysFont, position: 'relative' } },
+    div({ style: { display: 'flex', position: 'absolute', top: 0, left: 0, right: 0, height: 8, background: hostInfo.accent } }),
     div({ style: { display: 'flex', justifyContent: 'space-between', padding: '36px 56px 24px', fontSize: 22, letterSpacing: 2 } },
-      div({ style: { display: 'flex', color: SITE_ACCENT_LITE, fontWeight: 700 } }, `${conf.toUpperCase()} CONFERENCE`),
+      div({ style: { display: 'flex', color: hostInfo.accentLite, fontWeight: 700 } }, `${conf.toUpperCase()} CONFERENCE`),
       div({ style: { display: 'flex', color: 'rgba(255,255,255,0.45)' } }, hostInfo.brandUpper),
     ),
     div({ style: { display: 'flex', flexDirection: 'column', padding: '0 56px', gap: 6, flex: 1 } },
@@ -349,11 +354,11 @@ function standingsCard(raw, hostInfo) {
         const abbr = t.teamAbbrev?.default || '???';
         const isFocal = focal && abbr === focal;
         return div(
-          { style: { display: 'flex', alignItems: 'center', gap: 16, padding: '10px 16px', borderRadius: 8, background: isFocal ? 'rgba(247,73,2,0.12)' : 'transparent' } },
-          div({ style: { display: 'flex', width: 32, fontSize: 18, fontWeight: 600, color: isFocal ? SITE_ACCENT_LITE : i < 3 ? 'rgba(255,255,255,0.7)' : 'rgba(255,255,255,0.3)' } }, String(i + 1)),
-          div({ style: { display: 'flex', fontSize: 20, fontWeight: 700, color: isFocal ? SITE_ACCENT_LITE : 'rgba(255,255,255,0.85)', width: 64 } }, abbr),
+          { style: { display: 'flex', alignItems: 'center', gap: 16, padding: '10px 16px', borderRadius: 8, background: isFocal ? hostInfo.accentWash : 'transparent' } },
+          div({ style: { display: 'flex', width: 32, fontSize: 18, fontWeight: 600, color: isFocal ? hostInfo.accentLite : i < 3 ? 'rgba(255,255,255,0.7)' : 'rgba(255,255,255,0.3)' } }, String(i + 1)),
+          div({ style: { display: 'flex', fontSize: 20, fontWeight: 700, color: isFocal ? hostInfo.accentLite : 'rgba(255,255,255,0.85)', width: 64 } }, abbr),
           div({ style: { display: 'flex', fontSize: 18, color: 'rgba(255,255,255,0.55)', flex: 1 } }, `${t.wins}-${t.losses}-${t.otLosses || 0}`),
-          div({ style: { display: 'flex', fontSize: 24, fontWeight: 700, color: isFocal ? SITE_ACCENT_LITE : 'rgba(255,255,255,0.9)' } }, `${t.points} pts`),
+          div({ style: { display: 'flex', fontSize: 24, fontWeight: 700, color: isFocal ? hostInfo.accentLite : 'rgba(255,255,255,0.9)' } }, `${t.points} pts`),
         );
       }),
     ),
@@ -372,13 +377,13 @@ function playerCard(player, hostInfo) {
   const bgAbbr = player.currentTeamAbbrev || hostInfo.focalTeam || 'NHL';
 
   return div(
-    { style: { height: '100%', width: '100%', display: 'flex', flexDirection: 'column', background: '#050505', color: '#E8E8E8', fontFamily: sysFont, position: 'relative', alignItems: 'center', justifyContent: 'center', gap: 16 } },
-    div({ style: { display: 'flex', position: 'absolute', top: 0, left: 0, right: 0, height: 8, background: SITE_ACCENT } }),
-    div({ style: { display: 'flex', position: 'absolute', left: -20, top: 60, fontSize: 400, fontWeight: 900, color: SITE_ACCENT, opacity: 0.1, lineHeight: 1, letterSpacing: -16 } }, bgAbbr),
-    div({ style: { display: 'flex', fontSize: 28, color: SITE_ACCENT_LITE, fontWeight: 600, letterSpacing: 4, zIndex: 1 } }, `${hostInfo.brandUpper} · PLAYER`),
+    { style: { height: '100%', width: '100%', display: 'flex', flexDirection: 'column', background: hostInfo.bg, color: hostInfo.text, fontFamily: sysFont, position: 'relative', alignItems: 'center', justifyContent: 'center', gap: 16 } },
+    div({ style: { display: 'flex', position: 'absolute', top: 0, left: 0, right: 0, height: 8, background: hostInfo.accent } }),
+    div({ style: { display: 'flex', position: 'absolute', left: -20, top: 60, fontSize: 400, fontWeight: 900, color: hostInfo.accent, opacity: 0.1, lineHeight: 1, letterSpacing: -16 } }, bgAbbr),
+    div({ style: { display: 'flex', fontSize: 28, color: hostInfo.accentLite, fontWeight: 600, letterSpacing: 4, zIndex: 1 } }, `${hostInfo.brandUpper} · PLAYER`),
     div({ style: { display: 'flex', fontSize: 100, fontWeight: 800, color: 'rgba(255,255,255,0.95)', letterSpacing: -4, zIndex: 1 } }, name),
     div({ style: { display: 'flex', fontSize: 18, color: 'rgba(255,255,255,0.55)', zIndex: 1 } }, `${player.position || '?'} · #${player.sweaterNumber || '?'} · ${bgAbbr}`),
-    stats && div({ style: { display: 'flex', fontSize: 36, fontWeight: 700, color: SITE_ACCENT_LITE, zIndex: 1, marginTop: 8 } }, stats),
+    stats && div({ style: { display: 'flex', fontSize: 36, fontWeight: 700, color: hostInfo.accentLite, zIndex: 1, marginTop: 8 } }, stats),
     div({ style: { display: 'flex', position: 'absolute', bottom: 36, fontSize: 14, color: 'rgba(255,255,255,0.3)', letterSpacing: 2 } }, 'UNOFFICIAL · NOT AFFILIATED WITH THE NHL'),
   );
 }
@@ -389,10 +394,10 @@ function verdictCard(v, hostInfo) {
     div({ style: { display: 'flex', fontSize: 40, color: 'rgba(255,255,255,0.7)' } }, abbr),
     div({ style: { display: 'flex', fontSize: 104, lineHeight: 1, color: win ? '#FFFFFF' : 'rgba(255,255,255,0.5)' } }, String(n)));
   return div(
-    { style: { height: '100%', width: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: '#050505', color: '#F0F0F0', fontFamily: 'system-ui, -apple-system, sans-serif', padding: '48px 56px 34px', position: 'relative' } },
-    div({ style: { display: 'flex', position: 'absolute', top: 0, left: 0, right: 0, height: 10, background: SITE_ACCENT } }),
+    { style: { height: '100%', width: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: hostInfo.bg, color: hostInfo.text, fontFamily: 'system-ui, -apple-system, sans-serif', padding: '48px 56px 34px', position: 'relative' } },
+    div({ style: { display: 'flex', position: 'absolute', top: 0, left: 0, right: 0, height: 10, background: hostInfo.accent } }),
     div({ style: { display: 'flex', justifyContent: 'space-between', fontSize: 24 } },
-      div({ style: { display: 'flex', color: SITE_ACCENT_LITE } }, `Why the ${v.team} ${v.won ? 'won' : 'lost'}`),
+      div({ style: { display: 'flex', color: hostInfo.accentLite } }, `Why the ${v.team} ${v.won ? 'won' : 'lost'}`),
       div({ style: { display: 'flex', color: 'rgba(255,255,255,0.65)' } }, longDate(v.date)),
     ),
     div({ style: { display: 'flex', gap: 64, alignItems: 'baseline' } },
@@ -409,7 +414,7 @@ function verdictCard(v, hostInfo) {
     ),
     div({ style: { display: 'flex', justifyContent: 'space-between', fontSize: 19, color: 'rgba(255,255,255,0.6)' } },
       div({ style: { display: 'flex' } }, 'Measured in goals, using expected goals (how often shots like these go in).'),
-      div({ style: { display: 'flex', color: SITE_ACCENT_LITE, fontSize: 26 } }, hostInfo.brand),
+      div({ style: { display: 'flex', color: hostInfo.accentLite, fontSize: 26 } }, hostInfo.brand),
     ),
   );
 }
@@ -417,9 +422,9 @@ function verdictCard(v, hostInfo) {
 function reportCard(report, hostInfo) {
   const color = (p) => (p >= 75 ? '#34D399' : p <= 25 ? '#F87171' : 'rgba(255,255,255,0.55)');
   return div(
-    { style: { height: '100%', width: '100%', display: 'flex', flexDirection: 'column', background: '#050505', color: '#E8E8E8', fontFamily: 'system-ui, -apple-system, sans-serif', padding: '44px 56px 32px', position: 'relative' } },
-    div({ style: { display: 'flex', position: 'absolute', top: 0, left: 0, right: 0, height: 8, background: SITE_ACCENT } }),
-    div({ style: { display: 'flex', justifyContent: 'space-between', fontSize: 20, color: SITE_ACCENT_LITE, letterSpacing: 2 } },
+    { style: { height: '100%', width: '100%', display: 'flex', flexDirection: 'column', background: hostInfo.bg, color: hostInfo.text, fontFamily: 'system-ui, -apple-system, sans-serif', padding: '44px 56px 32px', position: 'relative' } },
+    div({ style: { display: 'flex', position: 'absolute', top: 0, left: 0, right: 0, height: 8, background: hostInfo.accent } }),
+    div({ style: { display: 'flex', justifyContent: 'space-between', fontSize: 20, color: hostInfo.accentLite, letterSpacing: 2 } },
       div({ style: { display: 'flex' } }, `REPORT CARD · ${report.team}`),
       div({ style: { display: 'flex', color: 'rgba(255,255,255,0.6)' } }, hostInfo.brand),
     ),
@@ -446,12 +451,12 @@ function errorCard(msg, hostInfo) {
     {
       style: {
         height: '100%', width: '100%', display: 'flex', flexDirection: 'column',
-        background: '#050505', color: '#E8E8E8',
+        background: hostInfo.bg, color: hostInfo.text,
         fontFamily: 'system-ui, -apple-system, sans-serif',
         alignItems: 'center', justifyContent: 'center', gap: 16, padding: 64,
       },
     },
-    div({ style: { display: 'flex', fontSize: 64, fontWeight: 700, color: SITE_ACCENT } }, hostInfo?.brand || 'flyers.fan'),
+    div({ style: { display: 'flex', fontSize: 64, fontWeight: 700, color: hostInfo.accent } }, hostInfo.brand),
     div({ style: { display: 'flex', fontSize: 22, color: 'rgba(255,255,255,0.55)' } }, 'OG image failed to render'),
     div({ style: { display: 'flex', fontSize: 18, color: 'rgba(255,255,255,0.35)', maxWidth: 1000, textAlign: 'center' } }, String(msg).slice(0, 200)),
   );

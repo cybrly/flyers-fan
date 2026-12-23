@@ -314,7 +314,7 @@ export const Forecast = ({ standings }) => {
 };
 
 const SeasonOverBanner = () => (
-  <div className="border border-white/[0.08] bg-[#0C0C0C]/60 rounded-md p-4">
+  <div className="border border-white/[0.08] bg-ink-panel/[0.60] rounded-md p-4">
     <div className="text-[13px] text-white/85 font-medium">Regular season complete</div>
     <div className="text-[11px] font-mono text-white/55 mt-1 leading-relaxed">
       Standings are locked — there are no remaining regular-season games to simulate.
@@ -324,7 +324,7 @@ const SeasonOverBanner = () => (
 );
 
 const ForecastRunBar = ({ running, pct, progress, onClickRun, canRun, hasResult }) => (
-  <div className="border border-white/[0.08] bg-[#0C0C0C]/60 rounded-md p-4">
+  <div className="border border-white/[0.08] bg-ink-panel/[0.60] rounded-md p-4">
     <div className="flex items-center gap-4 flex-wrap">
       <button
         onClick={onClickRun}
@@ -332,7 +332,7 @@ const ForecastRunBar = ({ running, pct, progress, onClickRun, canRun, hasResult 
         className={cx(
           'flex items-center justify-center gap-2 h-11 px-5 rounded-md text-[13px] font-semibold tracking-tight transition-colors shrink-0',
           canRun
-            ? 'bg-[var(--team-primary)] hover:bg-[#FF5A1F] text-white cursor-pointer'
+            ? 'bg-[var(--team-primary)] hover:bg-hot text-white cursor-pointer'
             : 'bg-[var(--team-primary)]/40 text-white/70 cursor-not-allowed',
         )}
       >
@@ -373,7 +373,7 @@ const PhiHeadline = ({ us, running }) => {
     : playoff >= 0.20 ? 'text-amber-300'
     : 'text-red-400';
   return (
-    <div className="relative overflow-hidden border border-white/[0.08] bg-[#0C0C0C]/60 rounded-md p-5">
+    <div className="relative overflow-hidden border border-white/[0.08] bg-ink-panel/[0.60] rounded-md p-5">
       <TeamLogoBg abbr={TEAM_ABBR} size={220} opacity={0.06} position="bottom-right" />
       <div className="relative grid grid-cols-1 md:grid-cols-[auto_1fr_auto] items-center gap-6">
         <div className="flex items-center gap-3">
@@ -416,7 +416,7 @@ const PhiBreakdown = ({ us }) => {
   return (
     <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
       {cells.map((c) => (
-        <div key={c.label} className="border border-white/[0.06] bg-[#0C0C0C]/60 rounded-md p-3">
+        <div key={c.label} className="border border-white/[0.06] bg-ink-panel/[0.60] rounded-md p-3">
           <div className="text-[10px] font-mono text-white/40 uppercase tracking-wider">{c.label}</div>
           <div className="text-[26px] font-semibold tabular-nums mt-1 transition-colors duration-200" style={{ color: c.tone }}>
             {(c.pct * 100).toFixed(1)}%

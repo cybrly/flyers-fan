@@ -14,7 +14,7 @@ export const SignaturePanel = ({ playerId, fullName }) => {
   const sig = getSignature(playerId);
 
   return (
-    <div className="border border-white/[0.08] bg-[#0C0C0C]/60 rounded-md p-4">
+    <div className="border border-white/[0.08] bg-ink-panel/[0.60] rounded-md p-4">
       <div className="flex items-center gap-2 mb-3">
         <PenLine size={12} className="text-white/55" />
         <span className="text-[10px] font-mono text-white/55 uppercase tracking-wider">

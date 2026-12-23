@@ -89,7 +89,7 @@ const CompareRow = ({ label, us, them, higherBetter = true, suffix = '', format 
             style={{
               width: `${usShare}%`,
               background: tied
-                ? 'rgba(255,255,255,0.20)'
+                ? 'rgb(var(--paper)/0.20)'
                 : 'linear-gradient(to left, color-mix(in srgb, var(--team-primary) 95%, transparent), color-mix(in srgb, var(--team-primary) 55%, transparent))',
             }}
           />
@@ -124,7 +124,7 @@ const CompareRow = ({ label, us, them, higherBetter = true, suffix = '', format 
             style={{
               width: `${themShare}%`,
               background: tied
-                ? 'rgba(255,255,255,0.20)'
+                ? 'rgb(var(--paper)/0.20)'
                 : 'linear-gradient(to right, rgba(226,232,240,0.85), rgba(148,163,184,0.45))',
             }}
           />
@@ -295,9 +295,9 @@ export const GameTape = ({ game, loading, pbp, pbpRaw, liveSnap, liveConnected, 
   if (!game) {
     return (
       <div className="p-4 md:p-6">
-        <div className="border border-[var(--team-primary)]/[0.18] bg-[#0C0C0C]/60 rounded-md p-10 text-center relative overflow-hidden">
+        <div className="border border-[var(--team-primary)]/[0.18] bg-ink-panel/[0.60] rounded-md p-10 text-center relative overflow-hidden">
           <div className="absolute -top-20 -right-20 w-60 h-60 rounded-full pointer-events-none"
-            style={{ background: 'radial-gradient(circle, rgba(255,255,255,0.03), transparent 60%)' }} />
+            style={{ background: 'radial-gradient(circle, rgb(var(--paper)/0.03), transparent 60%)' }} />
           <div className="flex justify-center"><TeamLogo abbr={TEAM_ABBR} size={28} /></div>
           <div className="text-[14px] text-white/85 mt-4">Between periods.</div>
           <div className="text-[11px] font-mono text-white/40 mt-1">No game in progress. Tape will populate after the next puck drop.</div>
@@ -453,7 +453,7 @@ export const GameTape = ({ game, loading, pbp, pbpRaw, liveSnap, liveConnected, 
       {/* Periods strip — kept under the Hero since it's a Game Tape
           specific surface (scoring by period across the full game) and
           doesn't live on the Dashboard Hero. */}
-      <div className="border border-[var(--team-primary)]/[0.18] bg-[#0C0C0C]/60 rounded-md p-4 relative overflow-hidden">
+      <div className="border border-[var(--team-primary)]/[0.18] bg-ink-panel/[0.60] rounded-md p-4 relative overflow-hidden">
         {periods.length > 0 && (
           <div className="relative grid grid-cols-4 gap-2">
             {periods.map((p) => {

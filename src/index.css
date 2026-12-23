@@ -2,16 +2,47 @@
 @tailwind components;
 @tailwind utilities;
 
+/* Site palettes (RGB triples, so Tailwind opacity modifiers work).
+   flyers.fan wears the NHL Hometown Remix jersey: poster navy, slate, burnt
+   orange and cream. scumbag.hockey keeps neutral charcoal and white. The
+   matching team accent is in teamContext.jsx; share cards are in api/og.js. */
+:root {
+  --ink-deep: 15 22 28;
+  --ink: 21 30 37;
+  --ink-panel: 29 41 49;
+  --ink-raised: 44 55 63;
+  --paper: 245 234 214;
+  --glow: 229 85 43;
+  --hot: 240 106 64;
+  --bad: 248 113 113;
+  /* Slate is lighter than charcoal, so dim text needs more opacity. */
+  --dim-25: 0.57; --dim-30: 0.59; --dim-35: 0.62; --dim-40: 0.64;
+  --dim-45: 0.67; --dim-50: 0.69; --dim-55: 0.71; --dim-60: 0.73;
+}
+:root[data-scope='league'] {
+  --ink-deep: 7 7 7;
+  --ink: 10 10 10;
+  --ink-panel: 12 12 12;
+  --ink-raised: 20 20 20;
+  --paper: 255 255 255;
+  --glow: 247 73 2;
+  --hot: 255 92 31;
+  --bad: 239 68 68;
+  --dim-25: 0.47; --dim-30: 0.50; --dim-35: 0.53; --dim-40: 0.56;
+  --dim-45: 0.59; --dim-50: 0.62; --dim-55: 0.65; --dim-60: 0.60;
+}
+
 /* Readability: the dimmest text shades fall below the 4.5:1 contrast minimum on
    this background, and 8-9px text is too small. Lift them in one place, keeping
    their order. white/15 and white/20 are left alone; they're only separators. */
 @layer utilities {
-  .text-white\/25 { color: rgb(255 255 255 / 0.47); }
-  .text-white\/28, .text-white\/30 { color: rgb(255 255 255 / 0.50); }
-  .text-white\/35 { color: rgb(255 255 255 / 0.53); }
-  .text-white\/40 { color: rgb(255 255 255 / 0.56); }
-  .text-white\/45 { color: rgb(255 255 255 / 0.59); }
-  .text-white\/50 { color: rgb(255 255 255 / 0.62); }
-  .text-white\/55 { color: rgb(255 255 255 / 0.65); }
+  .text-white\/25 { color: rgb(var(--paper) / var(--dim-25)); }
+  .text-white\/28, .text-white\/30 { color: rgb(var(--paper) / var(--dim-30)); }
+  .text-white\/35 { color: rgb(var(--paper) / var(--dim-35)); }
+  .text-white\/40 { color: rgb(var(--paper) / var(--dim-40)); }
+  .text-white\/45 { color: rgb(var(--paper) / var(--dim-45)); }
+  .text-white\/50 { color: rgb(var(--paper) / var(--dim-50)); }
+  .text-white\/55 { color: rgb(var(--paper) / var(--dim-55)); }
+  .text-white\/60 { color: rgb(var(--paper) / var(--dim-60)); }
   .text-\[8px\], .text-\[9px\] { font-size: 10px; }
 }

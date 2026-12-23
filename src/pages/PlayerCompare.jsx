@@ -91,7 +91,7 @@ const PlayerSearch = ({ onPick, label }) => {
         )}
       </div>
       {open && (q.length >= 2) && (
-        <div className="absolute left-0 right-0 mt-1 z-10 max-h-72 overflow-y-auto border border-white/[0.1] bg-[#0C0D11]/96 backdrop-blur-md rounded-md shadow-2xl">
+        <div className="absolute left-0 right-0 mt-1 z-10 max-h-72 overflow-y-auto border border-white/[0.1] bg-ink-panel/[0.96] backdrop-blur-md rounded-md shadow-2xl">
           {loading && <div className="px-3 py-2 text-[11px] font-mono text-white/40">Searching…</div>}
           {!loading && results.length === 0 && (
             <div className="px-3 py-2 text-[11px] font-mono text-white/40">No matches.</div>
@@ -132,7 +132,7 @@ const PlayerCard = ({ slotKey, playerId, label, onClear, onPick }) => {
 
   if (loading && !data) {
     return (
-      <div className="border border-white/[0.08] bg-[#0C0C0C]/60 rounded-md p-4 space-y-3">
+      <div className="border border-white/[0.08] bg-ink-panel/[0.60] rounded-md p-4 space-y-3">
         <Skeleton height={32} />
         <Skeleton height={80} />
       </div>
@@ -140,7 +140,7 @@ const PlayerCard = ({ slotKey, playerId, label, onClear, onPick }) => {
   }
   if (error && !data) {
     return (
-      <div className="border border-white/[0.08] bg-[#0C0C0C]/60 rounded-md p-4 text-center">
+      <div className="border border-white/[0.08] bg-ink-panel/[0.60] rounded-md p-4 text-center">
         <AlertCircle size={16} className="text-red-400 mx-auto mb-2" />
         <div className="text-[10px] font-mono text-white/55">{error}</div>
       </div>
@@ -150,7 +150,7 @@ const PlayerCard = ({ slotKey, playerId, label, onClear, onPick }) => {
 
   const fullName = `${data.firstName?.default || ''} ${data.lastName?.default || ''}`.trim();
   return (
-    <div className="border border-white/[0.08] bg-[#0C0C0C]/60 rounded-md overflow-hidden">
+    <div className="border border-white/[0.08] bg-ink-panel/[0.60] rounded-md overflow-hidden">
       <div className="px-3 pt-2 pb-2 border-b border-white/[0.06]">
         <PlayerSearch onPick={onPick} label={label} />
       </div>

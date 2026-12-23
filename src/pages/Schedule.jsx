@@ -123,7 +123,7 @@ export const Schedule = ({ schedule, monthSchedule, onOpenGame, scoreboard, stan
           { l: 'Goals Ag.', v: ga, sub: filtered.length ? (ga / filtered.length).toFixed(2) + ' /gm' : '' },
           { l: 'Diff', v: `${gf - ga >= 0 ? '+' : ''}${gf - ga}`, tone: gf - ga >= 0 ? 'up' : 'down' },
         ].map((s) => (
-          <div key={s.l} className="border border-white/[0.06] bg-[#0C0C0C]/60 rounded-md p-3">
+          <div key={s.l} className="border border-white/[0.06] bg-ink-panel/[0.60] rounded-md p-3">
             <Label>{s.l}</Label>
             <div className={cx('text-[20px] font-semibold mt-1 tabular-nums',
               s.tone === 'orange' ? 'text-[var(--team-accent)]' : s.tone === 'up' ? 'text-[var(--team-accent)]' : s.tone === 'down' ? 'text-red-400' : ''
@@ -389,19 +389,19 @@ const CalendarView = ({ monthSchedule, onOpenGame }) => {
     >
       <div className="grid grid-cols-7 gap-px bg-white/[0.05] border-b border-white/[0.05]">
         {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((d) => (
-          <div key={d} className="bg-[#0A0A0A] px-2 h-7 flex items-center text-[10px] font-mono uppercase tracking-wider text-white/40">
+          <div key={d} className="bg-ink px-2 h-7 flex items-center text-[10px] font-mono uppercase tracking-wider text-white/40">
             {d}
           </div>
         ))}
       </div>
       <div className="grid grid-cols-7 gap-px bg-white/[0.04]">
         {cells.map((c, i) => {
-          if (c.empty) return <div key={i} className="bg-[#070707] min-h-[88px]" />;
+          if (c.empty) return <div key={i} className="bg-ink-deep min-h-[88px]" />;
           const isToday = c.dateStr === todayStr;
           return (
             <div key={i} className={cx(
               'min-h-[88px] p-1.5',
-              isToday ? 'bg-[var(--team-primary)]/[0.08] ring-1 ring-[var(--team-primary)]/30 ring-inset' : 'bg-[#0A0A0A]',
+              isToday ? 'bg-[var(--team-primary)]/[0.08] ring-1 ring-[var(--team-primary)]/30 ring-inset' : 'bg-ink',
             )}>
               <div className="flex items-center justify-between mb-1">
                 <span className={cx('text-[10px] font-mono tabular-nums',
@@ -573,7 +573,7 @@ const BroadcastCell = ({ broadcasts }) => {
 };
 
 const Tile = ({ label, value, sub, color, tone }) => (
-  <div className="bg-[#0A0A0A] px-3 py-3">
+  <div className="bg-ink px-3 py-3">
     <div className="flex items-center gap-1.5">
       <span className="w-1.5 h-1.5 rounded-full" style={{ background: color }} />
       <span className="text-[9px] font-mono text-white/40 uppercase tracking-wider">{label}</span>

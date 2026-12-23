@@ -31,7 +31,7 @@ export const VerdictCard = ({ v }) => (
   <a
     href={gameHref(v.id)}
     onClick={(e) => { if (!e.metaKey && !e.ctrlKey && !e.shiftKey) { e.preventDefault(); navigate(gameHref(v.id)); } }}
-    className="block rounded-lg border border-white/[0.08] bg-[#0C0C0C]/60 hover:border-white/20 px-4 py-3.5 transition-colors"
+    className="block rounded-lg border border-white/[0.08] bg-ink-panel/[0.60] hover:border-white/20 px-4 py-3.5 transition-colors"
   >
     <div className="flex items-start justify-between gap-3">
       <div className="min-w-0">

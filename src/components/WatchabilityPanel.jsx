@@ -112,7 +112,7 @@ export const WatchabilityPanel = ({ scoreboard, standings, leagueLeaders, ourTea
             : g.period?.periodType === 'SO' ? 'SO'
             : g.period?.number ? `P${g.period.number}` : null;
           return (
-            <div key={g.id} className="bg-[#0A0A0A] p-4 flex flex-col gap-2.5">
+            <div key={g.id} className="bg-ink p-4 flex flex-col gap-2.5">
               <div className="flex items-center justify-between gap-2">
                 {live ? (
                   <Chip tone="live" pulse>LIVE</Chip>

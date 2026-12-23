@@ -5,6 +5,9 @@
 import { createContext, useContext, useState, useMemo, useCallback } from 'react';
 import { getHostScope } from './host.js';
 
+// flyers.fan wears the Hometown Remix jersey colors; surfaces are in index.css.
+const REMIX_COLORS = { primary: '#E5552B', accent: '#F5976F', name: 'Philadelphia Flyers' };
+
 const STORAGE_KEY = 'flyersfan.selected-team';
 
 // 32-team color map: primary (strong accent) + accent (lighter text).
@@ -71,7 +74,7 @@ export const TeamProvider = ({ children }) => {
     try { localStorage.setItem(STORAGE_KEY, abbr); } catch { /* ignore */ }
   }, [lockedToPHI]);
 
-  const colors = TEAM_COLORS[teamAbbr] || TEAM_COLORS.PHI;
+  const colors = lockedToPHI ? REMIX_COLORS : TEAM_COLORS[teamAbbr] || TEAM_COLORS.PHI;
   const teamName = colors.name;
   const isPHI = teamAbbr === 'PHI';
 

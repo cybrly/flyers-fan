@@ -110,7 +110,7 @@ const SummaryTile = ({ label, value, sub, tone }) => {
     tone === 'cool' ? 'bg-sky-400' :
     'bg-white/40';
   return (
-    <div className="border border-[var(--team-primary)]/[0.18] bg-[#0C0C0C]/60 rounded-md px-3 py-2.5">
+    <div className="border border-[var(--team-primary)]/[0.18] bg-ink-panel/[0.60] rounded-md px-3 py-2.5">
       <div className="flex items-center gap-1.5">
         <span className={cx('w-1.5 h-1.5 rounded-full', dot)} />
         <span className="text-[10px] font-mono text-white/40 uppercase tracking-wider">{label}</span>
@@ -157,7 +157,7 @@ const CoachCard = ({ c }) => {
   return (
     <div className={cx(
       'relative overflow-hidden p-4 transition-colors',
-      isUs ? 'bg-[var(--team-primary)]/[0.06]' : 'bg-[#0A0A0A] hover:bg-[#0E0E0E]',
+      isUs ? 'bg-[var(--team-primary)]/[0.06]' : 'bg-ink hover:bg-ink-panel',
     )}>
       <TeamLogoBg abbr={c.abbr} size={180} opacity={isUs ? 0.10 : 0.08} position="bottom-right" />
       <div className="relative flex items-start gap-3">

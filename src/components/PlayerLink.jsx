@@ -44,7 +44,7 @@ const HoverCard = ({ playerId, anchorRect }) => {
   return createPortal(
     <div
       role="tooltip"
-      className="fixed z-[200] rounded-lg border border-white/[0.10] bg-[#0C0C0C]/96 backdrop-blur-md shadow-[0_18px_42px_-12px_rgba(0,0,0,0.85)]"
+      className="fixed z-[200] rounded-lg border border-white/[0.10] bg-ink-panel/[0.96] backdrop-blur-md shadow-[0_18px_42px_-12px_rgba(0,0,0,0.85)]"
       style={{ top, left, width: W }}
     >
       <div className="px-3 py-3 flex items-start gap-3">

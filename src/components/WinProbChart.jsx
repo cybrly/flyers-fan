@@ -89,15 +89,15 @@ export function WinProbChart({ events, gameInfo, oppAbbr = 'OPP' }) {
           </defs>
 
           {/* 50% baseline */}
-          <line x1={PAD.left} y1={midY} x2={PAD.left + plotW} y2={midY} stroke="rgba(255,255,255,0.15)" strokeDasharray="4 4" />
+          <line x1={PAD.left} y1={midY} x2={PAD.left + plotW} y2={midY} stroke="rgb(var(--paper)/0.15)" strokeDasharray="4 4" />
 
           {/* Reference lines at 25% and 75% */}
-          <line x1={PAD.left} y1={y(0.75)} x2={PAD.left + plotW} y2={y(0.75)} stroke="rgba(255,255,255,0.05)" />
-          <line x1={PAD.left} y1={y(0.25)} x2={PAD.left + plotW} y2={y(0.25)} stroke="rgba(255,255,255,0.05)" />
+          <line x1={PAD.left} y1={y(0.75)} x2={PAD.left + plotW} y2={y(0.75)} stroke="rgb(var(--paper)/0.05)" />
+          <line x1={PAD.left} y1={y(0.25)} x2={PAD.left + plotW} y2={y(0.25)} stroke="rgb(var(--paper)/0.05)" />
 
           {/* Period dividers */}
           {[1200, 2400].map((sec) => (
-            <line key={sec} x1={x(sec)} y1={PAD.top} x2={x(sec)} y2={PAD.top + plotH} stroke="rgba(255,255,255,0.08)" />
+            <line key={sec} x1={x(sec)} y1={PAD.top} x2={x(sec)} y2={PAD.top + plotH} stroke="rgb(var(--paper)/0.08)" />
           ))}
 
           {/* Period labels */}
@@ -122,8 +122,8 @@ export function WinProbChart({ events, gameInfo, oppAbbr = 'OPP' }) {
                 cx={x(g.gameSeconds)}
                 cy={y(g.wp)}
                 r={4.5}
-                fill={g.us ? 'var(--team-primary)' : 'rgba(255,255,255,0.5)'}
-                stroke={g.us ? 'var(--team-accent)' : 'rgba(255,255,255,0.3)'}
+                fill={g.us ? 'var(--team-primary)' : 'rgb(var(--paper)/0.5)'}
+                stroke={g.us ? 'var(--team-accent)' : 'rgb(var(--paper)/0.3)'}
                 strokeWidth="1.5"
               />
               <text

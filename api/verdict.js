@@ -1,8 +1,9 @@
 // api/verdict.js — plain-English reasons games were won or lost.
 //   GET /api/verdict?game=2026020587      one game (null until it's final)
 //   GET /api/verdict?latest=10[&team=PHI] recent games, newest first
+//   GET /api/verdict?month=2026-12[&team=PHI] one month of this season
 //   GET /feed.xml                         the same as an RSS feed
-import { getVerdict, latestVerdicts, longDate } from './_lib/verdict.js';
+import { getVerdict, latestVerdicts, longDate, monthVerdicts } from './_lib/verdict.js';
 import { siteFor } from '../src/lib/pageMeta.js';
 
 export const config = { runtime: 'edge' };
@@ -33,6 +34,14 @@ export default async function handler(req) {
       if (!/^\d{10}$/.test(game)) return json({ error: 'bad game' }, 'no-store', 400);
       const v = await getVerdict(game, team);
       return json(v, v ? 'public, s-maxage=86400' : 'public, s-maxage=20');
+    }
+    const month = q.get('month');
+    if (month) {
+      if (!/^\d{4}-\d{2}$/.test(month)) return json({ error: 'bad month' }, 'no-store', 400);
+      const { list, complete } = await monthVerdicts(team, month);
+      // A month that ended over two days ago won't change.
+      const over = month < new Date(Date.now() - 2 * 86400000).toISOString().slice(0, 7);
+      return json(list, !complete ? 'public, s-maxage=30' : over ? 'public, s-maxage=86400' : 'public, s-maxage=120, stale-while-revalidate=3600');
     }
     const count = Math.min(20, Math.max(1, Number(q.get('latest')) || 10));
     return json(await latestVerdicts(team, count), 'public, s-maxage=120, stale-while-revalidate=86400');

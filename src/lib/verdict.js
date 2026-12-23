@@ -38,7 +38,7 @@ export function gameVerdict({ us, them, xgUs, xgThem, shootout = false }, team =
     if (main === 'chances') headline = `${team} lost because they were outchanced.`;
     else headline = side === 'more' ? `${team} had the better chances but lost ${how}.` : `${team} lost ${how}.`;
   }
-  return { headline, parts, diff: gUs - gThem };
+  return { headline, parts, diff: gUs - gThem, cause: shootout ? 'shootout' : main };
 }
 
 // "Philadelphia Flyers" -> "Flyers", "Columbus Blue Jackets" -> "Blue Jackets".
@@ -53,3 +53,21 @@ export const signedGoals = (v) => `${v > 0 ? '+' : ''}${v.toFixed(1)}`;
 /** Ready-to-post text for social apps. */
 export const verdictPost = ({ title, headline, parts }) =>
   `${title}:\n\n${headline}\n\n${parts.map((p) => `${p.label} ${signedGoals(p.value)}`).join(' · ')} (in goals)`;
+
+// A verdict stays on the Dashboard until two days after the game (a Monday
+// game moves on Wednesday, Eastern time), then lives in the season history.
+export const DASHBOARD_DAYS = 2;
+export const easternToday = (now = new Date()) => now.toLocaleDateString('en-CA', { timeZone: 'America/New_York' });
+export const onDashboard = (date, today = easternToday()) => (Date.parse(today) - Date.parse(date)) / 86400000 < DASHBOARD_DAYS;
+
+/** Season totals: { wins, losses, won: {cause: n}, lost: {cause: n}, unlucky } */
+export function verdictTally(list) {
+  const t = { wins: 0, losses: 0, won: {}, lost: {}, unlucky: 0 };
+  for (const v of list) {
+    const side = v.won ? t.won : t.lost;
+    if (v.won) t.wins++; else t.losses++;
+    side[v.cause] = (side[v.cause] || 0) + 1;
+    if (!v.won && v.parts.find((p) => p.key === 'chances').value >= 0.5) t.unlucky++;
+  }
+  return t;
+}

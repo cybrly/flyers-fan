@@ -583,7 +583,7 @@ export default function App() {
                 {page === 'forecast'  && <Forecast standings={standings} />}
                 {page === 'analytics' && <TeamAssessment key={TEAM_ABBR} />}
                 {page === 'definitions' && <Definitions />}
-                {page === 'verdicts'  && <Verdicts key={TEAM_ABBR} />}
+                {page === 'verdicts'  && <Verdicts key={TEAM_ABBR} schedule={schedule} />}
               </Suspense>
             </ErrorBoundary>
           </main>

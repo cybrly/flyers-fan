@@ -57,3 +57,12 @@ export async function latestVerdicts(team = 'PHI', count = 10) {
   const all = await Promise.all(games.map((g) => getVerdict(g.id, team).catch(() => null)));
   return all.filter(Boolean);
 }
+
+// Every verdict from one month ("2026-12"), newest first. `complete` is false
+// when a game couldn't be loaded, so the caller can avoid caching the gap.
+export async function monthVerdicts(team, month) {
+  const games = (await finishedGames(team)).filter((g) => g.gameDate.startsWith(month));
+  let complete = true;
+  const all = await Promise.all(games.map((g) => getVerdict(g.id, team).catch(() => { complete = false; return null; })));
+  return { list: all.filter(Boolean), complete };
+}

@@ -1,19 +1,26 @@
 import { useEffect, useState } from 'react';
 import { ChevronRight } from 'lucide-react';
 import { cx, TEAM_ABBR, fmtDate } from '../config.js';
-import { signedGoals } from '../lib/verdict.js';
+import { onDashboard, signedGoals } from '../lib/verdict.js';
 import { gameHref, navigate } from '../router.js';
 
-export const useVerdicts = (count) => {
+const load = (query) => fetch(`/api/verdict?${query}&team=${TEAM_ABBR}`)
+  .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))));
+
+// The whole season, one request per month. `months` is a comma-separated
+// string so it can be compared between renders.
+export const useSeasonVerdicts = (months) => {
   const [state, setState] = useState({ list: null, failed: false });
   useEffect(() => {
+    if (!months) return undefined;
     let alive = true;
-    fetch(`/api/verdict?latest=${count}&team=${TEAM_ABBR}`)
-      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(r.status))))
-      .then((list) => alive && setState({ list, failed: false }))
-      .catch(() => alive && setState({ list: null, failed: true }));
+    Promise.allSettled(months.split(',').map((m) => load(`month=${m}`))).then((res) => {
+      if (!alive) return;
+      const list = res.flatMap((x) => (x.status === 'fulfilled' ? x.value : []));
+      setState({ list: list.sort((a, b) => b.date.localeCompare(a.date)), failed: res.some((x) => x.status === 'rejected') });
+    });
     return () => { alive = false; };
-  }, [count]);
+  }, [months]);
   return state;
 };
 
@@ -41,8 +48,13 @@ export const VerdictCard = ({ v }) => (
   </a>
 );
 
-// Dashboard: the most recent game's verdict. Shows nothing until it's ready.
+// Dashboard: the most recent game's verdict, for two days after the game.
 export const LatestVerdict = () => {
-  const { list } = useVerdicts(1);
-  return list?.[0] ? <VerdictCard v={list[0]} /> : null;
+  const [v, setV] = useState(null);
+  useEffect(() => {
+    let alive = true;
+    load('latest=1').then((list) => alive && setV(list[0] || null)).catch(() => {});
+    return () => { alive = false; };
+  }, []);
+  return v && onDashboard(v.date) ? <VerdictCard v={v} /> : null;
 };

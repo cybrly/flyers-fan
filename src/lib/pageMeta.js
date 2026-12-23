@@ -9,7 +9,7 @@ export const siteFor = (host) => (/(^|\.)scumbag\.hockey$/.test((host || '').toL
 
 const PAGES = {
   dashboard: ['Live Stats, Scores & Standings', 'Live {who} stats, scores, schedule and standings, with plain-English explanations of why games are won and lost.'],
-  verdicts: ['Game Verdicts: Why They Won or Lost', 'Why the {short} won or lost each game, in plain English: scoring chances, finishing and goaltending.'],
+  verdicts: ['Game Verdicts: Why They Won or Lost', 'Why the {short} won or lost every game this season, in plain English: scoring chances, finishing and goaltending.'],
   game: ['Game Tape: Latest Game', 'Shot map, expected goals, line combinations and the verdict from the latest {short} game.'],
   schedule: ['Schedule & Results', '{who} schedule, results, rest days and travel miles.'],
   standings: ['Standings', 'Current NHL standings with points percentage, goal difference and tiebreakers.'],

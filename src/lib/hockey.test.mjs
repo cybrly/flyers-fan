@@ -139,3 +139,9 @@ test('shotTeamId credits blocked shots to the shooter', () => {
   assert.equal(shotTeamId({ details: { ...details, eventOwnerTeamId: 6 } }, roster), 6);
   assert.equal(shotTeamId({ details: { ...details, eventOwnerTeamId: 4 } }, roster), 6);
 });
+
+test('a multi-day break with a game coming up is not the offseason', () => {
+  const now = Date.UTC(2026, 11, 24, 17, 0, 0); // holiday break: last game Dec 21, next Dec 27
+  const games = [{ startUTC: '2026-12-22T00:00:00Z', w: false, gameType: 2 }];
+  assert.equal(scheduleLooksOffseason({ nextGame: { id: 1, startUTC: '2026-12-28T01:00:00Z' }, games }, now), false);
+});

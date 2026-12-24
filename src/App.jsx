@@ -257,22 +257,22 @@ export default function App() {
     // Offseason guard: the scoreboard pins to the last game played (a June Cup
     // Final). Don't headline a months-old game as "what's on now" — let the
     // Game Tape fall through to its offseason empty state instead.
-    if (top && isStaleAsOf(top.startUTC)) return null;
+    // Ten days, so the holiday and All-Star breaks don't count as offseason.
+    if (top && isStaleAsOf(top.startUTC, Date.now(), 240)) return null;
     return top?.id || null;
   }, [isLeague, scoreboard]);
 
   // Pick game ID for Game Tape: explicit selection (URL /game/:id) wins,
   // then league-wide latest on scumbag.hockey, then the locked-team's
   // live game, then their most recent finished game.
-  // In the offseason the most recent finished game is a months-old playoff
-  // final — opening Game Tape to it makes the whole site look stale. So once
-  // an explicit selection and any live game are ruled out, fall back to the
-  // last finished game only when it isn't stale.
+  // In the offseason the last finished game is months old and opening it makes
+  // the site look stale, so show the empty state. `offseason` already allows for
+  // breaks: a team with a game coming up is never in the offseason.
   const mostRecentFinished = schedule.games[0];
   const gameId = routeGameId
     || (isLeague ? leagueLatestGameId : null)
     || schedule.liveGame?.id
-    || (offseason || isStaleAsOf(mostRecentFinished?.startUTC) ? null : mostRecentFinished?.id)
+    || (offseason ? null : mostRecentFinished?.id)
     || null;
 
   const boxscore = useNHL(gameId ? `v1/gamecenter/${gameId}/boxscore` : null,

@@ -5,5 +5,10 @@
     "gaa": 2.95,
     "shPct": 0.114
   },
-  "coaches": {}
+  "coaches": {
+    "TOR": {
+      "name": "Gerard Gallant",
+      "since": "2026-12"
+    }
+  }
 }
